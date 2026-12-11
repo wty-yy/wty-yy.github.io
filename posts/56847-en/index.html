@@ -1,0 +1,1428 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="https://s4.ax1x.com/2021/12/22/TQjIaQ.png">
+  <link rel="icon" href="https://s4.ax1x.com/2021/12/22/TQjIaQ.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="wty">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="Common APIs in JAX, Flax, and Optax  Test environment for the code below: CPU R7-4800U, no GPU.   JAX  jax.jit jax.jit(func, static_argnums&#x3D;None, static_argnames&#x3D;None) -&gt; jit_func compiles a pure">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Common APIs in JAX, Flax, and Optax">
+<meta property="og:url" content="https://wty-yy.top/posts/56847-en/index.html">
+<meta property="og:site_name" content="wty&#39;s blog">
+<meta property="og:description" content="Common APIs in JAX, Flax, and Optax  Test environment for the code below: CPU R7-4800U, no GPU.   JAX  jax.jit jax.jit(func, static_argnums&#x3D;None, static_argnames&#x3D;None) -&gt; jit_func compiles a pure">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2023-09-03T01:49:08.000Z">
+<meta property="article:modified_time" content="2024-12-29T05:55:54.000Z">
+<meta property="article:author" content="wty">
+<meta property="article:tag" content="Jax">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+    <style>#toc-body .toc-list-item{display:block;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial;}#toc-body .tocbot-link{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}#toc-body .tocbot-is-collapsed{overflow:hidden;}.markdown-body table th,.markdown-body table td>a{word-break:keep-all;}</style>
+  
+  <title>Common APIs in JAX, Flax, and Optax - wty&#39;s blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/KaTeX/0.15.2/katex.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/fold_code.css">
+<link rel="stylesheet" href="/css/spoiler.css">
+<link rel="stylesheet" href="/css/bilingual.css">
+<link rel="stylesheet" href="//at.alicdn.com/t/font_3429772_kq6ntj4nzdo.css">
+<link rel="stylesheet" href="//fastly.jsdelivr.net/gh/bynotes/texiao/source/css/toubudaziji.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"wty-yy.top","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":false,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":"843a38ffdc8864dd30e250b723a1a8ca","google":null,"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":"https://cloud.umami.is/script.js","website_id":"5067d511-aff8-431a-9490-1832615d5000","domains":"wty-yy.top,www.wty-yy.top,wty-yy.github.io","start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null,"enable":true,"share_url":"https://cloud.umami.is/share/0bfYbtyDX4FH3sYt"},"gtag":null,"woyaola":null,"cnzz":null},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+
+  <link rel="alternate" hreflang="zh-CN" href="https://wty-yy.top/posts/56847/">
+  <link rel="alternate" hreflang="en" href="https://wty-yy.top/posts/56847-en/">
+  <link rel="alternate" hreflang="x-default" href="https://wty-yy.top/posts/56847/">
+
+
+  <script id="bilingual-config" type="application/json">{"pageType":"post","pageLang":"en","showNavToggle":true,"pair":{"zhUrl":"/posts/56847/","enUrl":"/posts/56847-en/"},"mapUrl":null}</script>
+
+
+  <script>document.documentElement.lang='en';document.documentElement.setAttribute('data-blog-lang','en');try{localStorage.setItem('blog_lang','en');}catch(e){}</script>
+<!-- Umami Analytics -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="5067d511-aff8-431a-9490-1832615d5000" data-domains="wty-yy.top,www.wty-yy.top,wty-yy.github.io"></script>
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/katex@0.11.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 6.3.0"></head>
+
+
+<body>
+  
+
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Home</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>Home</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>Archives</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>Categories</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>Tags</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>About</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/" target="_self">
+                <i class="iconfont icon-link-fill"></i>
+                <span>Links</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-books"></i>
+                <span>文档</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/18857/" target="_self">
+                    
+                    <span>模板&dotfiles</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/64648/" target="_self">
+                    
+                    <span>常用命令及函数</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/57899/" target="_self">
+                    
+                    <span>算法总结</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/20023/" target="_self">
+                    
+                    <span>Linux杂记</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>Home</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>Archives</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>Categories</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>Tags</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>About</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/links/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-link-fill"></i>
+                  <span>Links</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            
+            <div class="col-12 mobile-grid-group-header">
+              <i class="iconfont icon-books"></i>
+              <span>文档</span>
+            </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/18857/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>模板&dotfiles</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/64648/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>常用命令及函数</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/57899/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>算法总结</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/20023/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>Linux杂记</span>
+                  </div>
+                </a>
+              </div>
+            
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>Search</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="Light"
+               data-label-dark="Dark">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">Dark</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://s4.ax1x.com/2021/12/22/TQOxyT.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="Common APIs in JAX, Flax, and Optax"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2023-09-03 09:49" pubdate>
+          September 3, 2023 am
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          16k words
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          132 mins
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> views
+        </span>
+        
+
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">Common APIs in JAX, Flax, and Optax</h1>
+            
+              <p id="updated-time" class="note note-info" style="">
+                
+                  
+                    <!-- compatible with older versions-->
+                    最新更新于: December 29, 2024 1:55 PM
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="common-apis-in-jax-flax-and-optax"><a class="markdownIt-Anchor" href="#common-apis-in-jax-flax-and-optax"></a> Common APIs in JAX, Flax, and Optax</h2>
+<blockquote>
+<p>Test environment for the code below: CPU R7-4800U, no GPU.</p>
+</blockquote>
+<h3 id="jax"><a class="markdownIt-Anchor" href="#jax"></a> JAX</h3>
+<h4 id="jaxjit"><a class="markdownIt-Anchor" href="#jaxjit"></a> jax.jit</h4>
+<p><a target="_blank" rel="noopener" href="https://jax.readthedocs.io/en/latest/_autosummary/jax.jit.html"><code>jax.jit(func, static_argnums=None, static_argnames=None) -&gt; jit_func</code></a> compiles a pure function <code>func</code> whose <strong>input arguments are array-like</strong> and returns a wrapped function <code>jit_func</code>. The parameters <code>static_argnums</code> and <code>static_argnames</code> take <code>int/list[int]</code> and <code>str/list[str]</code>, specifying the zero-based argument indices and parameter names to treat as static constants, respectively. Both serve the same purpose of marking certain inputs as compile-time constants.</p>
+<blockquote>
+<p>How calling <code>jit_func</code> works: it first checks whether a compiled version for the <strong>same input specification</strong> already exists in the cache. If found, it directly invokes the cached compiled function with the input values. Otherwise, using the current inputs, it lowers the Python code into JAX’s specialized lower-level <code>jaxpr</code> representation (inspectable via <code>print(jax.make_jaxpr(func)(*args))</code>). Generating <code>jaxpr</code> requires tracing through the Python code once while <strong>ignoring</strong> any <strong>functions with side effects</strong> (such as <code>print()</code> or operations that mutate external state). The resulting <code>jaxpr</code> contains no side effects—functions satisfying this property are called <strong>pure functions</strong>. Once <code>jaxpr</code> is generated, it is compiled with <code>XLA</code>, and the inputs are passed into the compiled function.</p>
+<p>Therefore, code with side effects can be thought of as executing only once at compile time, and not on subsequent calls with matching argument shapes/dtypes.</p>
+<p><strong>Inputs do not have to be single arrays—they can also be <code>pytree</code>s</strong>: in <code>JAX</code>, inputs are abstracted as <code>ShapedArray</code>s, meaning only each array’s <code>shape</code> and <code>dtype</code> are checked to determine whether a cached compiled function can be reused. These arrays can be leaf nodes inside a <code>pytree</code>, which typically refers to containers such as <code>dict</code>, <code>list</code>, <code>tuple</code>, <code>NamedTuple</code>, etc.</p>
+</blockquote>
+<h5 id="using-static-arguments"><a class="markdownIt-Anchor" href="#using-static-arguments"></a> Using Static Arguments</h5>
+<p>A common place where static arguments are needed is class methods (functions defined inside a class), because the first argument passed to a method is <code>self</code> by default rather than an <strong>array-like</strong> object. Thus, you must specify <code>static_argnums</code> or <code>static_argnames</code>. In the code below, I implement a simple MLP using the <code>apply</code> method and reference instance attributes <code>self.a</code> and <code>self.b</code>, which are baked directly into the compiled computation as the constants <code>1.0, 2.0</code>. Comparing execution speed with and without <code>jax.jit</code>, running <code>1e5</code> iterations takes <code>1s</code> with compilation versus <code>24.4s</code> without it.</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> jax<span class="token punctuation">,</span> time
+<span class="token keyword">import</span> jax<span class="token punctuation">.</span>numpy <span class="token keyword">as</span> jnp
+<span class="token keyword">from</span> functools <span class="token keyword">import</span> partial
+
+N <span class="token operator">=</span> <span class="token builtin">int</span><span class="token punctuation">(</span><span class="token number">1e5</span><span class="token punctuation">)</span>
+<span class="token keyword">class</span> <span class="token class-name">Foo</span><span class="token punctuation">:</span>
+    <span class="token keyword">def</span> <span class="token function">__init__</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">></span> <span class="token boolean">None</span><span class="token punctuation">:</span>
+        self<span class="token punctuation">.</span>a <span class="token operator">=</span> <span class="token number">1</span>
+        self<span class="token punctuation">.</span>b <span class="token operator">=</span> <span class="token number">2</span>
+
+    <span class="token decorator annotation punctuation">@partial</span><span class="token punctuation">(</span>jax<span class="token punctuation">.</span>jit<span class="token punctuation">,</span> static_argnums<span class="token operator">=</span><span class="token number">0</span><span class="token punctuation">)</span>  <span class="token comment"># let `self` be static const</span>
+    <span class="token comment"># @partial(jax.jit, static_argnames='self')  # same as above line</span>
+    <span class="token keyword">def</span> <span class="token function">apply</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> params<span class="token punctuation">,</span> x<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token operator">*</span>layers<span class="token punctuation">,</span> output <span class="token operator">=</span> params
+        <span class="token keyword">for</span> layer <span class="token keyword">in</span> layers<span class="token punctuation">:</span>
+            x <span class="token operator">=</span> jax<span class="token punctuation">.</span>nn<span class="token punctuation">.</span>relu<span class="token punctuation">(</span>x @ layer<span class="token punctuation">[</span><span class="token string">'w'</span><span class="token punctuation">]</span> <span class="token operator">+</span> layer<span class="token punctuation">[</span><span class="token string">'b'</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token operator">+</span> self<span class="token punctuation">.</span>a
+        <span class="token keyword">return</span> x @ output<span class="token punctuation">[</span><span class="token string">'w'</span><span class="token punctuation">]</span> <span class="token operator">+</span> output<span class="token punctuation">[</span><span class="token string">'b'</span><span class="token punctuation">]</span> <span class="token operator">+</span> self<span class="token punctuation">.</span>b
+    
+shapes <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">32</span><span class="token punctuation">,</span> <span class="token number">32</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">]</span>
+params <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">&#123;</span><span class="token string">'w'</span><span class="token punctuation">:</span> jnp<span class="token punctuation">.</span>ones<span class="token punctuation">(</span><span class="token punctuation">(</span>i<span class="token punctuation">,</span>j<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">'b'</span><span class="token punctuation">:</span> jnp<span class="token punctuation">.</span>zeros<span class="token punctuation">(</span><span class="token punctuation">(</span>j<span class="token punctuation">,</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">&#125;</span> <span class="token keyword">for</span> i<span class="token punctuation">,</span> j <span class="token keyword">in</span> <span class="token builtin">zip</span><span class="token punctuation">(</span>shapes<span class="token punctuation">,</span> shapes<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">:</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
+x <span class="token operator">=</span> jnp<span class="token punctuation">.</span>ones<span class="token punctuation">(</span>shape<span class="token operator">=</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+foo <span class="token operator">=</span> Foo<span class="token punctuation">(</span><span class="token punctuation">)</span>
+foo<span class="token punctuation">.</span><span class="token builtin">apply</span><span class="token punctuation">(</span>params<span class="token punctuation">,</span> x<span class="token punctuation">)</span>  <span class="token comment"># convert to jaxpr and compile in XLA</span>
+st <span class="token operator">=</span> time<span class="token punctuation">.</span>time<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">for</span> _ <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>N<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    foo<span class="token punctuation">.</span><span class="token builtin">apply</span><span class="token punctuation">(</span>params<span class="token punctuation">,</span> x<span class="token punctuation">)</span>  <span class="token comment"># use compiled func in cache</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"time:"</span><span class="token punctuation">,</span> time<span class="token punctuation">.</span>time<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">-</span> st<span class="token punctuation">)</span>  <span class="token comment"># 1s</span>
+<span class="token comment"># without jax.jit: 24.4s</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>To verify that <code>self.a</code> and <code>self.b</code> are indeed treated as static constants, we can modify one of them before each call: if the runtime increases, it means recompilation is triggered every time. In the test below, total execution time increases from <code>1s</code> to <code>2s</code>, confirming that recompilation occurred (you can also inspect the generated <code>jaxpr</code> directly with <code>jax.make_jaxpr</code> for an even clearer view).</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">for</span> i <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>N<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    foo<span class="token punctuation">.</span>a <span class="token operator">=</span> i  <span class="token comment"># change the static const</span>
+    foo<span class="token punctuation">.</span><span class="token builtin">apply</span><span class="token punctuation">(</span>params<span class="token punctuation">,</span> x<span class="token punctuation">)</span>  <span class="token comment"># recompile the func</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"time:"</span><span class="token punctuation">,</span> time<span class="token punctuation">.</span>time<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">-</span> st<span class="token punctuation">)</span>  <span class="token comment"># 2s</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h5 id="using-for-loops-with-caution"><a class="markdownIt-Anchor" href="#using-for-loops-with-caution"></a> Using <code>for</code> Loops with Caution</h5>
+<p>Using a <code>for</code> loop inside <code>jax.jit</code> is allowed, but the loop length should not be too large (generally under 100 iterations). Because <code>jax.jit</code> unrolls every step of a Python <code>for</code> loop during tracing, too many iterations will make compilation extremely slow and is not recommended. The standard practice is that using <code>for</code> for forward passes across layers (as shown above) is fine, whereas looping over thousands of <code>batch</code>es during model training should not be placed inside <code>jit</code>. Instead, you <code>jit</code>-compile the single-batch gradient update function—commonly named <code>train_step</code> (a convention from TF2)—and pass each <code>batch</code> into <code>train_step</code> to obtain the updated parameters. A simple example is shown below:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">train_step</span><span class="token punctuation">(</span>params<span class="token punctuation">,</span> batch<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">def</span> <span class="token function">loss_fn</span><span class="token punctuation">(</span>params<span class="token punctuation">,</span> x<span class="token punctuation">,</span> y<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span> calc loss <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+        <span class="token keyword">return</span> loss
+    params <span class="token operator">=</span> params <span class="token operator">-</span> lr <span class="token operator">*</span> jax<span class="token punctuation">.</span>grad<span class="token punctuation">(</span>loss_fn<span class="token punctuation">)</span><span class="token punctuation">(</span>batch<span class="token punctuation">.</span>x<span class="token punctuation">,</span> batch<span class="token punctuation">.</span>y<span class="token punctuation">)</span>
+    <span class="token keyword">return</span> params
+
+dataset <span class="token operator">=</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+<span class="token keyword">for</span> batch <span class="token keyword">in</span> dataset<span class="token punctuation">:</span>
+    params <span class="token operator">=</span> jax<span class="token punctuation">.</span>jit<span class="token punctuation">(</span>train_step<span class="token punctuation">(</span>params<span class="token punctuation">,</span> batch<span class="token punctuation">)</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<blockquote>
+<p>To achieve better speedups, split large <code>for</code> loops into smaller loop segments whenever possible during training.</p>
+</blockquote>
+<h5 id="data-dependent-if-and-while-statements-are-not-supported"><a class="markdownIt-Anchor" href="#data-dependent-if-and-while-statements-are-not-supported"></a> Data-Dependent <code>if</code> and <code>while</code> Statements Are Not Supported</h5>
+<p>Because code compiled in <code>XLA</code> must be straight-line (static) computation, all branch conditions must resolve to compile-time constants to produce a unique compiled graph. In the example below, the function checks whether <code>x</code> is a vector or a matrix: if it is a vector, it expands a dimension before matrix multiplication; if it is a matrix, it multiplies directly. As you can see, the two <strong>calls with different input shapes</strong> produce different <code>jaxpr</code> programs, and neither <code>jaxpr</code> contains any <code>if</code> conditional statement.</p>
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        jaxpr Code Generation
+    </div>
+    <div class='spoiler-content'>
+        <figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> jax
+<span class="token keyword">import</span> jax<span class="token punctuation">.</span>numpy <span class="token keyword">as</span> jnp
+
+<span class="token decorator annotation punctuation">@jax<span class="token punctuation">.</span>jit</span>
+<span class="token keyword">def</span> <span class="token function">foo</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span> w<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">if</span> x<span class="token punctuation">.</span>ndim <span class="token operator">==</span> <span class="token number">1</span><span class="token punctuation">:</span>  <span class="token comment"># since input variables are default ShapedArray, x.shape, x.ndim is ok</span>
+        x <span class="token operator">=</span> x<span class="token punctuation">.</span>reshape<span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span>
+    <span class="token keyword">return</span> x @ w
+
+x1<span class="token punctuation">,</span> w <span class="token operator">=</span> jnp<span class="token punctuation">.</span>ones<span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">,</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span> jnp<span class="token punctuation">.</span>ones<span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">8</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>jax<span class="token punctuation">.</span>make_jaxpr<span class="token punctuation">(</span>foo<span class="token punctuation">)</span><span class="token punctuation">(</span>x1<span class="token punctuation">,</span> w<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token triple-quoted-string string">"""
+&#123; lambda ; a:f32[10] b:f32[10,8]. let
+    c:f32[1,8] = pjit[
+      jaxpr=&#123; lambda ; d:f32[10] e:f32[10,8]. let
+          f:f32[1,10] = reshape[dimensions=None new_sizes=(1, 10)] d
+          g:f32[1,8] = dot_general[dimension_numbers=(([1], [0]), ([], []))] f e
+        in (g,) &#125;
+      name=foo
+    ] a b
+  in (c,) &#125;
+"""</span>
+x2<span class="token punctuation">,</span> w <span class="token operator">=</span> jnp<span class="token punctuation">.</span>ones<span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span> jnp<span class="token punctuation">.</span>ones<span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">8</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>jax<span class="token punctuation">.</span>make_jaxpr<span class="token punctuation">(</span>foo<span class="token punctuation">)</span><span class="token punctuation">(</span>x2<span class="token punctuation">,</span> w<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token triple-quoted-string string">"""
+&#123; lambda ; a:f32[1,10] b:f32[10,8]. let
+    c:f32[1,8] = pjit[
+      jaxpr=&#123; lambda ; d:f32[1,10] e:f32[10,8]. let
+          f:f32[1,8] = dot_general[dimension_numbers=(([1], [0]), ([], []))] d e
+        in (f,) &#125;
+      name=foo
+    ] a b
+  in (c,) &#125;
+"""</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+
+    </div>
+</div>
+<h4 id="jaxgrad"><a class="markdownIt-Anchor" href="#jaxgrad"></a> jax.grad</h4>
+<p><a target="_blank" rel="noopener" href="https://jax.readthedocs.io/en/latest/_autosummary/jax.grad.html"><code>jax.grad(func, argnums=0, has_aux=False) -&gt; grad_func</code></a> computes the derivative values (via the chain rule) of a pure function <code>func</code> with respect to the argument(s) specified by <code>argnums</code>. <code>has_aux</code> indicates whether the function output includes auxiliary data.</p>
+<p>Denote the inputs to <code>func</code> as <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>x</mi><mn>2</mn></msub><mo separator="true">,</mo><mo>⋯</mo></mrow><annotation encoding="application/x-tex">x_1,x_2,\cdots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.19444em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="minner">⋯</span></span></span></span>. If <code>func</code> has a single scalar output <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.19444em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span></span></span>, then <code>grad_func</code> returns <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">∇</mi><msub><mi>x</mi><mn>1</mn></msub></msub><mi>y</mi></mrow><annotation encoding="application/x-tex">\nabla_{x_1}y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.93343em;vertical-align:-0.2501em;"></span><span class="mord"><span class="mord">∇</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.15139199999999997em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31731428571428577em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.07142857142857144em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span></span></span>. To differentiate with respect to multiple variables, such as <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">x_1,x_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.19444em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, set <code>argnums=[0, 1]</code>, and the output will be <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi mathvariant="normal">∇</mi><msub><mi>x</mi><mn>1</mn></msub></msub><mi>y</mi><mo separator="true">,</mo><msub><mi mathvariant="normal">∇</mi><msub><mi>x</mi><mn>2</mn></msub></msub><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\nabla_{x_1}y, \nabla_{x_2}y)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0001em;vertical-align:-0.2501em;"></span><span class="mopen">(</span><span class="mord"><span class="mord">∇</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.15139199999999997em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31731428571428577em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.07142857142857144em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord">∇</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.15139199999999997em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31731428571428577em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.07142857142857144em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mclose">)</span></span></span></span>, as shown below:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> jax
+
+<span class="token keyword">def</span> <span class="token function">foo</span><span class="token punctuation">(</span>x1<span class="token punctuation">,</span> x2<span class="token punctuation">,</span> a<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">return</span> <span class="token number">0.5</span> <span class="token operator">*</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>x1 <span class="token operator">-</span> a<span class="token punctuation">)</span> <span class="token operator">**</span> <span class="token number">2</span> <span class="token operator">+</span> <span class="token punctuation">(</span>x2 <span class="token operator">-</span> a<span class="token punctuation">)</span> <span class="token operator">**</span> <span class="token number">2</span><span class="token punctuation">)</span>
+
+grad_foo_x1 <span class="token operator">=</span> jax<span class="token punctuation">.</span>jit<span class="token punctuation">(</span>jax<span class="token punctuation">.</span>grad<span class="token punctuation">(</span>foo<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>grad_foo_x1<span class="token punctuation">(</span><span class="token number">5.</span><span class="token punctuation">,</span> <span class="token number">4.</span><span class="token punctuation">,</span> <span class="token number">1.</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># 4.0</span>
+grad_foo_x1_x2 <span class="token operator">=</span> jax<span class="token punctuation">.</span>jit<span class="token punctuation">(</span>jax<span class="token punctuation">.</span>grad<span class="token punctuation">(</span>foo<span class="token punctuation">,</span> argnums<span class="token operator">=</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>jax<span class="token punctuation">.</span>device_get<span class="token punctuation">(</span>grad_foo_x1_x2<span class="token punctuation">(</span><span class="token number">5.</span><span class="token punctuation">,</span> <span class="token number">4.</span><span class="token punctuation">,</span> <span class="token number">1.</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token comment"># (array(4., dtype=float32), array(3., dtype=float32))</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>If <code>func</code> returns multiple outputs <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>y</mi><mn>2</mn></msub><mo separator="true">,</mo><mo>⋯</mo></mrow><annotation encoding="application/x-tex">y_1,y_2,\cdots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.19444em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.03588em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.03588em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="minner">⋯</span></span></span></span>, since <code>grad</code> only differentiates a single scalar output at a time, you need to set <code>has_aux=True</code>. This differentiates only with respect to the first output and treats the remaining outputs as auxiliary values returned directly without differentiation.</p>
+<h4 id="jaxvalue_and_grad"><a class="markdownIt-Anchor" href="#jaxvalue_and_grad"></a> jax.value_and_grad</h4>
+<p>The usage is identical to <code>jax.grad</code>, except it returns a <code>tuple</code> containing both the <strong>function return value</strong> and the <strong>gradients</strong>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> jax
+
+<span class="token keyword">def</span> <span class="token function">foo</span><span class="token punctuation">(</span>x1<span class="token punctuation">,</span> x2<span class="token punctuation">,</span> a<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    loss1 <span class="token operator">=</span> <span class="token punctuation">(</span>x1 <span class="token operator">-</span> a<span class="token punctuation">)</span> <span class="token operator">**</span> <span class="token number">2</span> <span class="token operator">/</span> <span class="token number">2</span>
+    loss2 <span class="token operator">=</span> <span class="token punctuation">(</span>x2 <span class="token operator">-</span> a<span class="token punctuation">)</span> <span class="token operator">**</span> <span class="token number">2</span> <span class="token operator">/</span> <span class="token number">2</span>
+    <span class="token keyword">return</span> loss1 <span class="token operator">+</span> loss2<span class="token punctuation">,</span> <span class="token punctuation">(</span>loss1<span class="token punctuation">,</span> loss2<span class="token punctuation">)</span>
+
+grad_foo <span class="token operator">=</span> jax<span class="token punctuation">.</span>jit<span class="token punctuation">(</span>jax<span class="token punctuation">.</span>value_and_grad<span class="token punctuation">(</span>foo<span class="token punctuation">,</span> has_aux<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token punctuation">(</span>loss<span class="token punctuation">,</span> <span class="token punctuation">(</span>loss1<span class="token punctuation">,</span> loss2<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span> grads <span class="token operator">=</span> grad_foo<span class="token punctuation">(</span><span class="token number">5.</span><span class="token punctuation">,</span> <span class="token number">4.</span><span class="token punctuation">,</span> <span class="token number">1.</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>loss<span class="token punctuation">,</span> loss1<span class="token punctuation">,</span> loss2<span class="token punctuation">,</span> grads<span class="token punctuation">)</span>  <span class="token comment"># 12.5 8.0 4.5 4.0</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h4 id="jaxrandom"><a class="markdownIt-Anchor" href="#jaxrandom"></a> jax.random</h4>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://jax.readthedocs.io/en/latest/_autosummary/jax.random.PRNGKey.html"><code>jax.random.PRNGKey(seed) -&gt; KeyArray</code></a>: creates a <code>jax.random.KeyArray</code> (similar to a length-2 array) from a random seed for random number generation in <code>JAX</code>. All random number generation functions in <code>JAX</code> require passing this key.</li>
+<li><a target="_blank" rel="noopener" href="https://jax.readthedocs.io/en/latest/_autosummary/jax.random.normal.html"><code>jax.random.normal(key, shape)</code></a>: generates an array of shape <code>shape</code> sampled from <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{N}(0,1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathcal" style="margin-right:0.14736em;">N</span></span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> using the PRNG key <code>key</code>.</li>
+<li><a target="_blank" rel="noopener" href="https://jax.readthedocs.io/en/latest/_autosummary/jax.random.uniform.html"><code>jax.random.uniform(key, shape, minval=0.0, maxval=1.0)</code></a>: generates an array of shape <code>shape</code> sampled from <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false">(</mo><mtext>minval</mtext><mo separator="true">,</mo><mtext>maxval</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">U(\text{minval}, \text{maxval})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">U</span><span class="mopen">(</span><span class="mord text"><span class="mord">minval</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord text"><span class="mord">maxval</span></span><span class="mclose">)</span></span></span></span> using the PRNG key <code>key</code>.</li>
+</ul>
+<h4 id="pytree"><a class="markdownIt-Anchor" href="#pytree"></a> pytree</h4>
+<p>In <code>JAX</code>, any nested hierarchical data structure built from <code>list</code>, <code>dict</code>, <code>namedtuple</code>, etc. is treated as a <code>pytree</code>. The most common <code>pytree</code> is a neural network parameter dictionary—for example, <code>params = &#123;'Dense1': &#123;'w': ..., 'b': ...&#125;, 'Dense2': &#123;'w': ..., 'b': ...&#125;&#125;</code> is a classic <code>pytree</code>. During gradient descent, we typically obtain gradients <code>grads</code> with the exact same tree structure as <code>params</code> and apply updates across the tree.</p>
+<p><a target="_blank" rel="noopener" href="https://jax.readthedocs.io/en/latest/_autosummary/jax.tree_util.tree_map.html"><code>jax.tree_map(func, trees = pytree | list[pytree])</code></a>: the number of arguments accepted by <code>func</code> matches the number of trees in <code>trees</code> (all trees in <code>trees</code> must share the exact same tree structure). It applies <code>func</code> to the corresponding leaf nodes across each tree and returns a new <code>pytree</code> with the same structure, where each leaf holds the result returned by <code>func</code>.</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> jax<span class="token punctuation">,</span> jax<span class="token punctuation">.</span>numpy <span class="token keyword">as</span> jnp
+<span class="token keyword">from</span> typing <span class="token keyword">import</span> NamedTuple
+
+<span class="token keyword">class</span> <span class="token class-name">Foo</span><span class="token punctuation">(</span>NamedTuple<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    a<span class="token punctuation">:</span> <span class="token builtin">int</span>
+    b<span class="token punctuation">:</span> <span class="token builtin">float</span>
+
+tree <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> Foo<span class="token punctuation">(</span>a<span class="token operator">=</span><span class="token number">123</span><span class="token punctuation">,</span> b<span class="token operator">=</span><span class="token number">1.23</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">&#123;</span><span class="token string">'w'</span><span class="token punctuation">:</span> jnp<span class="token punctuation">.</span>ones<span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">'b'</span><span class="token punctuation">:</span> jnp<span class="token punctuation">.</span>zeros<span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">&#125;</span><span class="token punctuation">]</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>jax<span class="token punctuation">.</span>tree_map<span class="token punctuation">(</span><span class="token keyword">lambda</span> x<span class="token punctuation">:</span> x <span class="token operator">*</span> <span class="token number">2</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">,</span> tree<span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># 作用于每个叶子节点上</span>
+tree2 <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">,</span> Foo<span class="token punctuation">(</span>a<span class="token operator">=</span><span class="token number">321</span><span class="token punctuation">,</span> b<span class="token operator">=</span><span class="token number">3.21</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">&#123;</span><span class="token string">'w'</span><span class="token punctuation">:</span> jnp<span class="token punctuation">.</span>ones<span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">'b'</span><span class="token punctuation">:</span> jnp<span class="token punctuation">.</span>zeros<span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">&#125;</span><span class="token punctuation">]</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>jax<span class="token punctuation">.</span>tree_map<span class="token punctuation">(</span><span class="token keyword">lambda</span> x<span class="token punctuation">,</span> y<span class="token punctuation">:</span> x <span class="token operator">+</span> y<span class="token punctuation">,</span> tree<span class="token punctuation">,</span> tree2<span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># 将两颗子树对应节点直接求和</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h3 id="flax"><a class="markdownIt-Anchor" href="#flax"></a> Flax</h3>
+<blockquote>
+<p>Common import alias: <code>import flax.linen as nn</code></p>
+</blockquote>
+<p>Common functions in <code>flax.linen</code>: <code>nn.relu(x)</code>, <code>nn.max_pool(x, windows_shape, strides)</code>, <code>nn.softmax(x)</code>.</p>
+<h4 id="flaxlineninitializers"><a class="markdownIt-Anchor" href="#flaxlineninitializers"></a> flax.linen.initializers</h4>
+<p>Functions/subclasses in <code>flax.linen.initializers</code> return parameter initializer generators (<code>flax.linen.initializers.Initializer</code>). Commonly used initializers include:</p>
+<ul>
+<li><code>nn.initializers.constant(value)</code>: initializes parameters with the fixed constant <code>value</code>.</li>
+<li><code>nn.initializers.orthogonal(scale=1.0, column_axis=-1)</code>: generates an orthogonal matrix scaled by <code>scale</code> (originally sampled from <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false">(</mo><mo>−</mo><mtext>scale</mtext><mo separator="true">,</mo><mtext>scale</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">U(-\text{scale},\text{scale})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">U</span><span class="mopen">(</span><span class="mord">−</span><span class="mord text"><span class="mord">scale</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord text"><span class="mord">scale</span></span><span class="mclose">)</span></span></span></span> before orthogonalization), where vectors along the last axis (<code>column_axis</code>) are pairwise orthogonal.</li>
+</ul>
+<h4 id="flaxlinenmodule"><a class="markdownIt-Anchor" href="#flaxlinenmodule"></a> flax.linen.Module</h4>
+<p><code>flax.linen.Module</code> is the base class for all deep learning layers. Commonly used layers include:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://flax.readthedocs.io/en/latest/api_reference/flax.linen/_autosummary/flax.linen.Dense.html"><code>nn.Dense(features, kernel_init=None, bias_init=None)</code></a>: <code>features</code> is the number of output units, while <code>kernel_init</code> and <code>bias_init</code> are the initializers for the weight matrix and bias vector, respectively.</li>
+<li><a target="_blank" rel="noopener" href="https://flax.readthedocs.io/en/latest/api_reference/flax.linen/_autosummary/flax.linen.Conv.html"><code>nn.Conv(features, kernel_size, strides=1, padding='SAME', kernel_init=None, bias_init=None)</code></a>: <code>features</code> is the number of output channels (filters), <code>kernel_size</code> is the convolution kernel size, <code>strides</code> is the stride, and <code>padding</code> can be <code>SAME</code>, <code>VALID</code>, or a <code>Sequence</code>—corresponding to same-size padding, no padding, or explicit zero-padding per dimension specified by the <code>Sequence</code>.</li>
+</ul>
+<p>When building models by subclassing <code>nn.Module</code>, there is both a PyTorch-like approach and a TensorFlow-style functional API approach; see <a href="/posts/8349-en/">JAX Notes - MNIST Training (Model Building)</a> for details. Assuming the constructed model is <code>model</code>, it provides the following APIs:</p>
+<ul>
+<li><code>params = model.init(rng_key, inputs)</code>: initializes all required model parameters using sample <code>inputs</code> and random key <code>rng_key</code>. Note that only the shape (and dtype) of <code>inputs</code> is used here—the actual values do not matter.</li>
+<li><code>y_pred = model.apply(params, X)</code>: passes model parameters <code>params</code> and input features <code>X</code> to compute the model predictions <code>y_pred</code>.</li>
+<li><code>print(model.tabulate(rng_key, inputs))</code>: prints the model architecture, parameter counts, and memory footprint.</li>
+</ul>
+<p>A simple example using the APIs above:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> jax<span class="token punctuation">,</span> jax<span class="token punctuation">.</span>numpy <span class="token keyword">as</span> jnp
+<span class="token keyword">import</span> flax<span class="token punctuation">.</span>linen <span class="token keyword">as</span> nn
+<span class="token keyword">from</span> flax<span class="token punctuation">.</span>linen<span class="token punctuation">.</span>initializers <span class="token keyword">import</span> constant<span class="token punctuation">,</span> orthogonal
+
+<span class="token keyword">class</span> <span class="token class-name">Model</span><span class="token punctuation">(</span>nn<span class="token punctuation">.</span>Module<span class="token punctuation">)</span><span class="token punctuation">:</span>
+
+    <span class="token decorator annotation punctuation">@nn<span class="token punctuation">.</span>compact</span>
+    <span class="token keyword">def</span> <span class="token function">__call__</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> inputs<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        x <span class="token operator">=</span> nn<span class="token punctuation">.</span>relu<span class="token punctuation">(</span>
+            nn<span class="token punctuation">.</span>Conv<span class="token punctuation">(</span>
+                <span class="token number">64</span><span class="token punctuation">,</span>
+                kernel_size<span class="token operator">=</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+                kernel_init<span class="token operator">=</span>orthogonal<span class="token punctuation">(</span>jnp<span class="token punctuation">.</span>sqrt<span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+                bias_init<span class="token operator">=</span>constant<span class="token punctuation">(</span><span class="token number">0.0</span><span class="token punctuation">)</span>
+            <span class="token punctuation">)</span><span class="token punctuation">(</span>inputs<span class="token punctuation">)</span>
+        <span class="token punctuation">)</span>
+        x <span class="token operator">=</span> nn<span class="token punctuation">.</span>max_pool<span class="token punctuation">(</span>x<span class="token punctuation">,</span> window_shape<span class="token operator">=</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">,</span> strides<span class="token operator">=</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        x <span class="token operator">=</span> nn<span class="token punctuation">.</span>relu<span class="token punctuation">(</span>nn<span class="token punctuation">.</span>Conv<span class="token punctuation">(</span><span class="token number">128</span><span class="token punctuation">,</span> kernel_size<span class="token operator">=</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        x <span class="token operator">=</span> nn<span class="token punctuation">.</span>max_pool<span class="token punctuation">(</span>x<span class="token punctuation">,</span> window_shape<span class="token operator">=</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">,</span> strides<span class="token operator">=</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        x <span class="token operator">=</span> x<span class="token punctuation">.</span>reshape<span class="token punctuation">(</span>x<span class="token punctuation">.</span>shape<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span>
+        x <span class="token operator">=</span> nn<span class="token punctuation">.</span>relu<span class="token punctuation">(</span>nn<span class="token punctuation">.</span>Dense<span class="token punctuation">(</span><span class="token number">64</span><span class="token punctuation">)</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token keyword">return</span> nn<span class="token punctuation">.</span>Dense<span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span>
+    
+model <span class="token operator">=</span> Model<span class="token punctuation">(</span><span class="token punctuation">)</span>
+batch_size<span class="token punctuation">,</span> img_shape <span class="token operator">=</span> <span class="token number">32</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token number">84</span><span class="token punctuation">,</span> <span class="token number">84</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">)</span>
+key<span class="token punctuation">,</span> X_key<span class="token punctuation">,</span> m_key <span class="token operator">=</span> jax<span class="token punctuation">.</span>random<span class="token punctuation">.</span>split<span class="token punctuation">(</span>jax<span class="token punctuation">.</span>random<span class="token punctuation">.</span>PRNGKey<span class="token punctuation">(</span><span class="token number">42</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">)</span>
+jax<span class="token punctuation">.</span>random<span class="token punctuation">.</span>KeyArray
+X <span class="token operator">=</span> jax<span class="token punctuation">.</span>random<span class="token punctuation">.</span>normal<span class="token punctuation">(</span>X_key<span class="token punctuation">,</span> <span class="token punctuation">(</span>batch_size<span class="token punctuation">,</span> <span class="token operator">*</span>img_shape<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>X<span class="token punctuation">.</span>shape<span class="token punctuation">)</span>
+params <span class="token operator">=</span> model<span class="token punctuation">.</span>init<span class="token punctuation">(</span>jax<span class="token punctuation">.</span>random<span class="token punctuation">.</span>PRNGKey<span class="token punctuation">(</span><span class="token number">42</span><span class="token punctuation">)</span><span class="token punctuation">,</span> jnp<span class="token punctuation">.</span>empty<span class="token punctuation">(</span><span class="token punctuation">(</span>batch_size<span class="token punctuation">,</span> <span class="token operator">*</span>img_shape<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>jax<span class="token punctuation">.</span>tree_map<span class="token punctuation">(</span><span class="token keyword">lambda</span> x<span class="token punctuation">:</span> x<span class="token punctuation">.</span>shape<span class="token punctuation">,</span> params<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>model<span class="token punctuation">.</span>tabulate<span class="token punctuation">(</span>jax<span class="token punctuation">.</span>random<span class="token punctuation">.</span>PRNGKey<span class="token punctuation">(</span><span class="token number">42</span><span class="token punctuation">)</span><span class="token punctuation">,</span> jnp<span class="token punctuation">.</span>empty<span class="token punctuation">(</span><span class="token punctuation">(</span>batch_size<span class="token punctuation">,</span> <span class="token operator">*</span>img_shape<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h3 id="optax"><a class="markdownIt-Anchor" href="#optax"></a> Optax</h3>
+<p>Optax mainly provides <a target="_blank" rel="noopener" href="https://optax.readthedocs.io/en/latest/api.html">optimizers</a>. Using an optimizer is similar to <code>flax.nn.Module</code>: you first instantiate it, then initialize its internal optimizer state (such as first- and second-order gradient moments for each parameter).</p>
+<h4 id="optimizer-update-method-1"><a class="markdownIt-Anchor" href="#optimizer-update-method-1"></a> Optimizer Update Method 1</h4>
+<ul>
+<li><code>tx = optax.adam(learning_rate)</code>: creates an <code>adam</code> optimizer with learning rate <code>learning_rate</code>.</li>
+<li><code>opt_state = tx.init(params: pytree)</code>: initializes the optimizer state with zeros matching the <strong>network model parameters</strong> <code>params</code>; each pytree inside <code>opt_state</code> has the same tree structure as <code>params</code>.</li>
+<li><code>updates, opt_state = tx.update(grads, opt_state)</code>: updates <code>opt_state</code> using the gradients <code>grads</code>, returning the new optimizer state <code>opt_state</code> and the parameter updates <code>updates</code>.</li>
+<li><code>params = optax.apply_updates(params, updates)</code>: equivalent to <code>params = jax.tree_map(lambda p, q: p + q, params, updates)</code>, adding <code>updates</code> element-wise to <code>params</code>.</li>
+</ul>
+<p>Below is a linear regression example demonstrating how to update parameters with an optimizer:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> numpy <span class="token keyword">as</span> np
+<span class="token keyword">import</span> matplotlib<span class="token punctuation">.</span>pyplot <span class="token keyword">as</span> plt
+<span class="token keyword">import</span> jax<span class="token punctuation">,</span> jax<span class="token punctuation">.</span>numpy <span class="token keyword">as</span> jnp
+<span class="token keyword">import</span> flax<span class="token punctuation">.</span>linen <span class="token keyword">as</span> nn
+<span class="token keyword">import</span> optax
+
+np<span class="token punctuation">.</span>random<span class="token punctuation">.</span>seed<span class="token punctuation">(</span><span class="token number">42</span><span class="token punctuation">)</span>
+model <span class="token operator">=</span> nn<span class="token punctuation">.</span>Sequential<span class="token punctuation">(</span><span class="token punctuation">[</span>nn<span class="token punctuation">.</span>Dense<span class="token punctuation">(</span><span class="token number">128</span><span class="token punctuation">)</span><span class="token punctuation">,</span> nn<span class="token punctuation">.</span>Dense<span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+params <span class="token operator">=</span> model<span class="token punctuation">.</span>init<span class="token punctuation">(</span>jax<span class="token punctuation">.</span>random<span class="token punctuation">.</span>PRNGKey<span class="token punctuation">(</span><span class="token number">42</span><span class="token punctuation">)</span><span class="token punctuation">,</span> jnp<span class="token punctuation">.</span>empty<span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+tx <span class="token operator">=</span> optax<span class="token punctuation">.</span>adam<span class="token punctuation">(</span>learning_rate<span class="token operator">=</span><span class="token number">1e-3</span><span class="token punctuation">)</span>
+opt_state <span class="token operator">=</span> tx<span class="token punctuation">.</span>init<span class="token punctuation">(</span>params<span class="token punctuation">)</span>
+x <span class="token operator">=</span> np<span class="token punctuation">.</span>random<span class="token punctuation">.</span>normal<span class="token punctuation">(</span>size<span class="token operator">=</span><span class="token punctuation">(</span><span class="token number">100</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+y <span class="token operator">=</span> x <span class="token operator">*</span> <span class="token number">2</span> <span class="token operator">+</span> <span class="token number">1</span> <span class="token operator">+</span> np<span class="token punctuation">.</span>random<span class="token punctuation">.</span>normal<span class="token punctuation">(</span>scale<span class="token operator">=</span><span class="token number">0.2</span><span class="token punctuation">,</span> size<span class="token operator">=</span><span class="token punctuation">(</span><span class="token number">100</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token decorator annotation punctuation">@jax<span class="token punctuation">.</span>jit</span>
+<span class="token keyword">def</span> <span class="token function">train_step</span><span class="token punctuation">(</span>params<span class="token punctuation">,</span> opt_state<span class="token punctuation">,</span> x<span class="token punctuation">,</span> y<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    loss<span class="token punctuation">,</span> grads <span class="token operator">=</span> jax<span class="token punctuation">.</span>value_and_grad<span class="token punctuation">(</span><span class="token keyword">lambda</span> params<span class="token punctuation">,</span> x<span class="token punctuation">,</span> y<span class="token punctuation">:</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>model<span class="token punctuation">.</span><span class="token builtin">apply</span><span class="token punctuation">(</span>params<span class="token punctuation">,</span> x<span class="token punctuation">)</span> <span class="token operator">-</span> y<span class="token punctuation">)</span> <span class="token operator">**</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">.</span>mean<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token builtin">sum</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">(</span>params<span class="token punctuation">,</span> x<span class="token punctuation">,</span> y<span class="token punctuation">)</span>
+    updates<span class="token punctuation">,</span> opt_state <span class="token operator">=</span> tx<span class="token punctuation">.</span>update<span class="token punctuation">(</span>grads<span class="token punctuation">,</span> opt_state<span class="token punctuation">)</span>
+    params <span class="token operator">=</span> optax<span class="token punctuation">.</span>apply_updates<span class="token punctuation">(</span>params<span class="token punctuation">,</span> updates<span class="token punctuation">)</span>
+    <span class="token keyword">return</span> params<span class="token punctuation">,</span> opt_state<span class="token punctuation">,</span> loss
+
+<span class="token keyword">for</span> epoch <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token number">200</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    params<span class="token punctuation">,</span> opt_state<span class="token punctuation">,</span> loss <span class="token operator">=</span> train_step<span class="token punctuation">(</span>params<span class="token punctuation">,</span> opt_state<span class="token punctuation">,</span> x<span class="token punctuation">,</span> y<span class="token punctuation">)</span>
+    <span class="token keyword">if</span> epoch <span class="token operator">%</span> <span class="token number">20</span> <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">:</span> <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"loss:"</span><span class="token punctuation">,</span> loss<span class="token punctuation">)</span>
+
+plt<span class="token punctuation">.</span>scatter<span class="token punctuation">(</span>x<span class="token punctuation">,</span> y<span class="token punctuation">,</span> label<span class="token operator">=</span><span class="token string">'data'</span><span class="token punctuation">)</span>
+plt<span class="token punctuation">.</span>plot<span class="token punctuation">(</span>x<span class="token punctuation">,</span> model<span class="token punctuation">.</span><span class="token builtin">apply</span><span class="token punctuation">(</span>params<span class="token punctuation">,</span> x<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">'r'</span><span class="token punctuation">,</span> label<span class="token operator">=</span><span class="token string">'predict'</span><span class="token punctuation">)</span>
+plt<span class="token punctuation">.</span>legend<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> plt<span class="token punctuation">.</span>show<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h4 id="optimizer-update-method-2"><a class="markdownIt-Anchor" href="#optimizer-update-method-2"></a> Optimizer Update Method 2</h4>
+<p>Managing optimizer updates manually as above can be tedious and repetitive. <code>from flax.training.train_state import TrainState</code> provides a much cleaner way to manage model updates:</p>
+<ul>
+<li>
+<p><code>state = TrainState.create(apply_fn, params, tx)</code>: initializes <code>TrainState</code> with three arguments—the model’s forward function <code>apply_fn</code> (this can be <code>None</code> if unspecified, in which case you can call <code>model.apply</code> directly), the model parameters <code>params</code>, and the optimizer <code>tx</code>. The returned object is a <code>NamedTuple</code> subclass, so you can access its stored fields directly via <code>state.apply_fn</code>, <code>state.params</code>, and <code>state.tx</code>.</p>
+<blockquote>
+<p><code>TrainState</code> automatically initializes the optimizer state <code>opt_state</code> from <code>params</code> and <code>tx</code>, which you can access via <code>state.opt_state</code>.</p>
+</blockquote>
+</li>
+<li>
+<p><code>state = state.apply_gradients(grads=grads)</code>: passing <code>grads</code> directly returns an updated <code>TrainState</code> with the new parameters and optimizer state, eliminating the need to manually compute <code>updates</code> and apply them separately.</p>
+</li>
+</ul>
+<p>Here is the same linear regression example implemented with <code>TrainState</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> numpy <span class="token keyword">as</span> np
+<span class="token keyword">import</span> matplotlib<span class="token punctuation">.</span>pyplot <span class="token keyword">as</span> plt
+<span class="token keyword">import</span> jax<span class="token punctuation">,</span> jax<span class="token punctuation">.</span>numpy <span class="token keyword">as</span> jnp
+<span class="token keyword">import</span> flax<span class="token punctuation">.</span>linen <span class="token keyword">as</span> nn
+<span class="token keyword">import</span> optax
+<span class="token keyword">from</span> flax<span class="token punctuation">.</span>training<span class="token punctuation">.</span>train_state <span class="token keyword">import</span> TrainState
+
+np<span class="token punctuation">.</span>random<span class="token punctuation">.</span>seed<span class="token punctuation">(</span><span class="token number">42</span><span class="token punctuation">)</span>
+model <span class="token operator">=</span> nn<span class="token punctuation">.</span>Sequential<span class="token punctuation">(</span><span class="token punctuation">[</span>nn<span class="token punctuation">.</span>Dense<span class="token punctuation">(</span><span class="token number">128</span><span class="token punctuation">)</span><span class="token punctuation">,</span> nn<span class="token punctuation">.</span>Dense<span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+state <span class="token operator">=</span> TrainState<span class="token punctuation">.</span>create<span class="token punctuation">(</span>
+    apply_fn<span class="token operator">=</span>model<span class="token punctuation">.</span><span class="token builtin">apply</span><span class="token punctuation">,</span>
+    params<span class="token operator">=</span>model<span class="token punctuation">.</span>init<span class="token punctuation">(</span>jax<span class="token punctuation">.</span>random<span class="token punctuation">.</span>PRNGKey<span class="token punctuation">(</span><span class="token number">42</span><span class="token punctuation">)</span><span class="token punctuation">,</span> jnp<span class="token punctuation">.</span>empty<span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    tx <span class="token operator">=</span> optax<span class="token punctuation">.</span>adam<span class="token punctuation">(</span>learning_rate<span class="token operator">=</span><span class="token number">1e-3</span><span class="token punctuation">)</span>
+<span class="token punctuation">)</span>
+x <span class="token operator">=</span> np<span class="token punctuation">.</span>random<span class="token punctuation">.</span>normal<span class="token punctuation">(</span>size<span class="token operator">=</span><span class="token punctuation">(</span><span class="token number">100</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+y <span class="token operator">=</span> x <span class="token operator">*</span> <span class="token number">2</span> <span class="token operator">+</span> <span class="token number">1</span> <span class="token operator">+</span> np<span class="token punctuation">.</span>random<span class="token punctuation">.</span>normal<span class="token punctuation">(</span>scale<span class="token operator">=</span><span class="token number">0.2</span><span class="token punctuation">,</span> size<span class="token operator">=</span><span class="token punctuation">(</span><span class="token number">100</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token decorator annotation punctuation">@jax<span class="token punctuation">.</span>jit</span>
+<span class="token keyword">def</span> <span class="token function">train_step</span><span class="token punctuation">(</span>state<span class="token punctuation">:</span> TrainState<span class="token punctuation">,</span> x<span class="token punctuation">,</span> y<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">def</span> <span class="token function">loss_fn</span><span class="token punctuation">(</span>params<span class="token punctuation">,</span> x<span class="token punctuation">,</span> y<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token keyword">return</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>state<span class="token punctuation">.</span>apply_fn<span class="token punctuation">(</span>params<span class="token punctuation">,</span> x<span class="token punctuation">)</span> <span class="token operator">-</span> y<span class="token punctuation">)</span> <span class="token operator">**</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">.</span>mean<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token builtin">sum</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    loss<span class="token punctuation">,</span> grads <span class="token operator">=</span> jax<span class="token punctuation">.</span>value_and_grad<span class="token punctuation">(</span>loss_fn<span class="token punctuation">)</span><span class="token punctuation">(</span>state<span class="token punctuation">.</span>params<span class="token punctuation">,</span> x<span class="token punctuation">,</span> y<span class="token punctuation">)</span>
+    state <span class="token operator">=</span> state<span class="token punctuation">.</span>apply_gradients<span class="token punctuation">(</span>grads<span class="token operator">=</span>grads<span class="token punctuation">)</span>
+    <span class="token keyword">return</span> state<span class="token punctuation">,</span> loss
+
+<span class="token keyword">for</span> epoch <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token number">200</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    state<span class="token punctuation">,</span> loss <span class="token operator">=</span> train_step<span class="token punctuation">(</span>state<span class="token punctuation">,</span> x<span class="token punctuation">,</span> y<span class="token punctuation">)</span>
+    <span class="token keyword">if</span> epoch <span class="token operator">%</span> <span class="token number">20</span> <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">:</span> <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"loss:"</span><span class="token punctuation">,</span> loss<span class="token punctuation">)</span>
+
+plt<span class="token punctuation">.</span>scatter<span class="token punctuation">(</span>x<span class="token punctuation">,</span> y<span class="token punctuation">,</span> label<span class="token operator">=</span><span class="token string">'data'</span><span class="token punctuation">)</span>
+plt<span class="token punctuation">.</span>plot<span class="token punctuation">(</span>x<span class="token punctuation">,</span> model<span class="token punctuation">.</span><span class="token builtin">apply</span><span class="token punctuation">(</span>state<span class="token punctuation">.</span>params<span class="token punctuation">,</span> x<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">'r'</span><span class="token punctuation">,</span> label<span class="token operator">=</span><span class="token string">'predict'</span><span class="token punctuation">)</span>
+plt<span class="token punctuation">.</span>legend<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> plt<span class="token punctuation">.</span>show<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h4 id="saving-and-loading-model-parameters"><a class="markdownIt-Anchor" href="#saving-and-loading-model-parameters"></a> Saving and Loading Model Parameters</h4>
+<p>To cleanly save all parameters, you can simply serialize <code>TrainState</code> into binary bytes and write it out using <code>file.write</code>:</p>
+<ul>
+<li><code>flax.serialization.to_bytes(state)</code>: serializes <code>state</code> into a binary byte string for saving.</li>
+<li><code>state = flax.serialization.from_bytes(state, bytes)</code>: deserializes the binary data <code>bytes</code> back into <code>state</code>. Note that <code>state</code> must have the exact same tree structure as the serialized data.</li>
+</ul>
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        An Example
+    </div>
+    <div class='spoiler-content'>
+        <figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> jax
+<span class="token keyword">import</span> jax<span class="token punctuation">.</span>numpy <span class="token keyword">as</span> jnp
+<span class="token keyword">import</span> flax
+<span class="token keyword">from</span> flax<span class="token punctuation">.</span>training<span class="token punctuation">.</span>train_state <span class="token keyword">import</span> TrainState
+<span class="token keyword">import</span> flax<span class="token punctuation">.</span>linen <span class="token keyword">as</span> nn
+<span class="token keyword">import</span> optax
+<span class="token keyword">from</span> pathlib <span class="token keyword">import</span> Path
+
+<span class="token keyword">class</span> <span class="token class-name">Model</span><span class="token punctuation">(</span>nn<span class="token punctuation">.</span>Module<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    
+    <span class="token decorator annotation punctuation">@nn<span class="token punctuation">.</span>compact</span>
+    <span class="token keyword">def</span> <span class="token function">__call__</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> inputs<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        x <span class="token operator">=</span> nn<span class="token punctuation">.</span>Dense<span class="token punctuation">(</span><span class="token number">128</span><span class="token punctuation">)</span><span class="token punctuation">(</span>inputs<span class="token punctuation">)</span>
+        x <span class="token operator">=</span> nn<span class="token punctuation">.</span>relu<span class="token punctuation">(</span>x<span class="token punctuation">)</span>
+        x <span class="token operator">=</span> nn<span class="token punctuation">.</span>Dense<span class="token punctuation">(</span><span class="token number">128</span><span class="token punctuation">)</span><span class="token punctuation">(</span>inputs<span class="token punctuation">)</span>
+        x <span class="token operator">=</span> nn<span class="token punctuation">.</span>relu<span class="token punctuation">(</span>x<span class="token punctuation">)</span>
+        <span class="token keyword">return</span> nn<span class="token punctuation">.</span>Dense<span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span>
+
+model <span class="token operator">=</span> Model<span class="token punctuation">(</span><span class="token punctuation">)</span>
+x <span class="token operator">=</span> jnp<span class="token punctuation">.</span>ones<span class="token punctuation">(</span>shape<span class="token operator">=</span><span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">16</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+state <span class="token operator">=</span> TrainState<span class="token punctuation">.</span>create<span class="token punctuation">(</span>
+    apply_fn<span class="token operator">=</span>model<span class="token punctuation">.</span><span class="token builtin">apply</span><span class="token punctuation">,</span>
+    params<span class="token operator">=</span>model<span class="token punctuation">.</span>init<span class="token punctuation">(</span>jax<span class="token punctuation">.</span>random<span class="token punctuation">.</span>PRNGKey<span class="token punctuation">(</span><span class="token number">42</span><span class="token punctuation">)</span><span class="token punctuation">,</span> x<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    tx<span class="token operator">=</span>optax<span class="token punctuation">.</span>adam<span class="token punctuation">(</span>learning_rate<span class="token operator">=</span><span class="token number">1e-4</span><span class="token punctuation">)</span>
+<span class="token punctuation">)</span>
+
+path <span class="token operator">=</span> Path<span class="token punctuation">(</span>__file__<span class="token punctuation">)</span><span class="token punctuation">.</span>parent<span class="token punctuation">.</span>joinpath<span class="token punctuation">(</span><span class="token string">'model-0001'</span><span class="token punctuation">)</span>
+<span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span>path<span class="token punctuation">,</span> <span class="token string">'wb'</span><span class="token punctuation">)</span> <span class="token keyword">as</span> <span class="token builtin">file</span><span class="token punctuation">:</span>
+    <span class="token builtin">file</span><span class="token punctuation">.</span>write<span class="token punctuation">(</span>flax<span class="token punctuation">.</span>serialization<span class="token punctuation">.</span>to_bytes<span class="token punctuation">(</span>state<span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># save the state</span>
+
+state_ <span class="token operator">=</span> TrainState<span class="token punctuation">.</span>create<span class="token punctuation">(</span>
+    apply_fn<span class="token operator">=</span>model<span class="token punctuation">.</span><span class="token builtin">apply</span><span class="token punctuation">,</span>
+    params<span class="token operator">=</span>model<span class="token punctuation">.</span>init<span class="token punctuation">(</span>jax<span class="token punctuation">.</span>random<span class="token punctuation">.</span>PRNGKey<span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">,</span> x<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    tx<span class="token operator">=</span>optax<span class="token punctuation">.</span>adam<span class="token punctuation">(</span>learning_rate<span class="token operator">=</span><span class="token number">1e-4</span><span class="token punctuation">)</span>
+<span class="token punctuation">)</span>
+
+<span class="token keyword">print</span><span class="token punctuation">(</span>state_<span class="token punctuation">.</span>params<span class="token punctuation">)</span>
+
+<span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span>path<span class="token punctuation">,</span> <span class="token string">'rb'</span><span class="token punctuation">)</span> <span class="token keyword">as</span> <span class="token builtin">file</span><span class="token punctuation">:</span>
+    state_ <span class="token operator">=</span> flax<span class="token punctuation">.</span>serialization<span class="token punctuation">.</span>from_bytes<span class="token punctuation">(</span>state_<span class="token punctuation">,</span> <span class="token builtin">file</span><span class="token punctuation">.</span>read<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># load the state</span>
+
+<span class="token keyword">print</span><span class="token punctuation">(</span>state<span class="token punctuation">.</span>params<span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>state_<span class="token punctuation">.</span>params<span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+
+    </div>
+</div>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E6%A1%86%E6%9E%B6/" class="category-chain-item">神经网络框架</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E6%A1%86%E6%9E%B6/Jax/" class="category-chain-item">Jax</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/Jax/" class="print-no-link">#Jax</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>Common APIs in JAX, Flax, and Optax</div>
+      <div>https://wty-yy.top/posts/56847-en/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>Author</div>
+          <div>wty</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>Posted on</div>
+          <div>September 3, 2023</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>Licensed under</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - Attribution">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+    <div id="giscus" class="giscus"></div>
+    <script type="text/javascript">
+      Fluid.utils.loadComments('#giscus', function() {
+        var options = {"repo":"wty-yy/wty-yy.github.io","repo-id":"MDEwOlJlcG9zaXRvcnkzODk4MDg2MzY=","category":"Announcements","category-id":"DIC_kwDOFzwB_M4C46GK","theme-light":"light","theme-dark":"dark","mapping":"pathname","reactions-enabled":1,"emit-metadata":0,"input-position":"top","lang":"zh-CN","strict":0,"loading":"lazy"};
+        var attributes = {};
+        for (let option in options) {
+          if (!option.startsWith('theme-')) {
+            var key = option.startsWith('data-') ? option : 'data-' + option;
+            attributes[key] = options[option];
+          }
+        }
+        var light = 'light';
+        var dark = 'dark';
+        window.GiscusThemeLight = light;
+        window.GiscusThemeDark = dark;
+        attributes['data-theme'] = document.documentElement.getAttribute('data-user-color-scheme') === 'dark' ? dark : light;
+        for (let attribute in attributes) {
+          var value = attributes[attribute];
+          if (value === undefined || value === null || value === '') {
+            delete attributes[attribute];
+          }
+        }
+        var s = document.createElement('script');
+        s.setAttribute('src', 'https://giscus.app/client.js');
+        s.setAttribute('crossorigin', 'anonymous');
+        for (let attribute in attributes) {
+          s.setAttribute(attribute, attributes[attribute]);
+        }
+        var ss = document.getElementsByTagName('script');
+        var e = ss.length > 0 ? ss[ss.length - 1] : document.head || document.documentElement;
+        e.parentNode.insertBefore(s, e.nextSibling);
+      });
+    </script>
+    <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>Table of Contents</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">Keyword</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    
+<div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> <br> Enjoy sharing! <br> <span id="runtime_span"></span> <script type="text/javascript">function show_runtime(){if(window.__rtTimer)clearTimeout(window.__rtTimer);window.__rtTimer=window.setTimeout(show_runtime,1000);var X=new Date("3/19/2021 00:00:00");var Y=new Date();var T=Y.getTime()-X.getTime();var M=24*60*60*1000;var a=T/M;var A=Math.floor(a);var b=(a-A)*24;var B=Math.floor(b);var c=(b-B)*60;var C=Math.floor(c);var D=Math.floor((c-C)*60);var el=document.getElementById("runtime_span");if(!el)return;if(document.documentElement.getAttribute("data-blog-lang")==="en"){el.textContent="Site uptime: "+A+"d "+B+"h "+C+"m "+D+"s";}else{el.textContent="小站已运行"+A+"天"+B+"小时"+C+"分"+D+"秒";}}show_runtime();</script> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        Views: 
+        <span id="busuanzi_value_site_pv"></span>
+        
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        Visitors: 
+        <span id="busuanzi_value_site_uv"></span>
+        
+      </span>
+    
+    
+
+  
+
+</div>
+
+  
+  
+  
+  <div class="site-summary">
+    <span>共 170 篇文章</span><span class="mx-1">·</span><span>共 52.6 万字</span>
+    <span class="mx-1">|</span>
+    <a href="https://cloud.umami.is/share/0bfYbtyDX4FH3sYt" target="_blank" rel="nofollow noopener">访问统计详情</a>
+  </div>
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.0/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script  src="https://lib.baomitu.com/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.js" ></script>
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.10/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://cn.vercount.one/js" ></script>
+
+
+
+
+  
+<script src="/js/spoiler.js"></script>
+<script src="/js/bilingual.js"></script>
+<script src="//fastly.jsdelivr.net/gh/bynotes/texiao/source/js/caidai.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">Blog works best with JavaScript enabled</div>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,1199 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="https://s4.ax1x.com/2021/12/22/TQjIaQ.png">
+  <link rel="icon" href="https://s4.ax1x.com/2021/12/22/TQjIaQ.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="wty">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="Development is carried out on the Jetson Orin NX dock of the Unitree Go2-Edu. Since the official JetPack 5.1.1 image runs Ubuntu 20.04, many recent ROS 2 Humble features cannot be installed natively,">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Installing RTAB-Map Visual SLAM and elevation_mapping_cupy on Unitree Go2">
+<meta property="og:url" content="https://wty-yy.top/posts/43205-en/index.html">
+<meta property="og:site_name" content="wty&#39;s blog">
+<meta property="og:description" content="Development is carried out on the Jetson Orin NX dock of the Unitree Go2-Edu. Since the official JetPack 5.1.1 image runs Ubuntu 20.04, many recent ROS 2 Humble features cannot be installed natively,">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-07-03T12:33:16.000Z">
+<meta property="article:modified_time" content="2026-08-13T13:37:47.000Z">
+<meta property="article:author" content="wty">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+    <style>#toc-body .toc-list-item{display:block;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial;}#toc-body .tocbot-link{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}#toc-body .tocbot-is-collapsed{overflow:hidden;}.markdown-body table th,.markdown-body table td>a{word-break:keep-all;}</style>
+  
+  <title>Installing RTAB-Map Visual SLAM and elevation_mapping_cupy on Unitree Go2 - wty&#39;s blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/KaTeX/0.15.2/katex.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/fold_code.css">
+<link rel="stylesheet" href="/css/spoiler.css">
+<link rel="stylesheet" href="/css/bilingual.css">
+<link rel="stylesheet" href="//at.alicdn.com/t/font_3429772_kq6ntj4nzdo.css">
+<link rel="stylesheet" href="//fastly.jsdelivr.net/gh/bynotes/texiao/source/css/toubudaziji.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"wty-yy.top","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":false,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":"843a38ffdc8864dd30e250b723a1a8ca","google":null,"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":"https://cloud.umami.is/script.js","website_id":"5067d511-aff8-431a-9490-1832615d5000","domains":"wty-yy.top,www.wty-yy.top,wty-yy.github.io","start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null,"enable":true,"share_url":"https://cloud.umami.is/share/0bfYbtyDX4FH3sYt"},"gtag":null,"woyaola":null,"cnzz":null},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+
+  <link rel="alternate" hreflang="zh-CN" href="https://wty-yy.top/posts/43205/">
+  <link rel="alternate" hreflang="en" href="https://wty-yy.top/posts/43205-en/">
+  <link rel="alternate" hreflang="x-default" href="https://wty-yy.top/posts/43205/">
+
+
+  <script id="bilingual-config" type="application/json">{"pageType":"post","pageLang":"en","showNavToggle":true,"pair":{"zhUrl":"/posts/43205/","enUrl":"/posts/43205-en/"},"mapUrl":null}</script>
+
+
+  <script>document.documentElement.lang='en';document.documentElement.setAttribute('data-blog-lang','en');try{localStorage.setItem('blog_lang','en');}catch(e){}</script>
+<!-- Umami Analytics -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="5067d511-aff8-431a-9490-1832615d5000" data-domains="wty-yy.top,www.wty-yy.top,wty-yy.github.io"></script>
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/katex@0.11.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 6.3.0"></head>
+
+
+<body>
+  
+
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Home</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>Home</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>Archives</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>Categories</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>Tags</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>About</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/" target="_self">
+                <i class="iconfont icon-link-fill"></i>
+                <span>Links</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-books"></i>
+                <span>文档</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/18857/" target="_self">
+                    
+                    <span>模板&dotfiles</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/64648/" target="_self">
+                    
+                    <span>常用命令及函数</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/57899/" target="_self">
+                    
+                    <span>算法总结</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/20023/" target="_self">
+                    
+                    <span>Linux杂记</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>Home</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>Archives</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>Categories</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>Tags</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>About</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/links/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-link-fill"></i>
+                  <span>Links</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            
+            <div class="col-12 mobile-grid-group-header">
+              <i class="iconfont icon-books"></i>
+              <span>文档</span>
+            </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/18857/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>模板&dotfiles</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/64648/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>常用命令及函数</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/57899/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>算法总结</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/20023/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>Linux杂记</span>
+                  </div>
+                </a>
+              </div>
+            
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>Search</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="Light"
+               data-label-dark="Dark">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">Dark</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://s4.ax1x.com/2021/12/22/TQOxyT.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="Installing RTAB-Map Visual SLAM and elevation_mapping_cupy on Unitree Go2"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-07-03 20:33" pubdate>
+          July 3, 2026 pm
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          6.2k words
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          52 mins
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> views
+        </span>
+        
+
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">Installing RTAB-Map Visual SLAM and elevation_mapping_cupy on Unitree Go2</h1>
+            
+              <p id="updated-time" class="note note-info" style="">
+                
+                  
+                    <!-- compatible with older versions-->
+                    最新更新于: August 13, 2026 9:37 PM
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <p>Development is carried out on the Jetson Orin NX dock of the Unitree Go2-Edu. Since the official JetPack 5.1.1 image runs Ubuntu 20.04, many recent ROS 2 Humble features cannot be installed natively, so we use a Docker-based setup instead.</p>
+<p>You can directly pull my pre-configured Docker image <a target="_blank" rel="noopener" href="https://hub.docker.com/repository/docker/wtyyy/jetson/general">wtyyy/jetson:cuda11.4-20.04-humble-desktop</a>, which is built on top of <a target="_blank" rel="noopener" href="https://hub.docker.com/layers/dustynv/ros/humble-desktop-l4t-r35.4.1/">dustynv/ros:humble-desktop-l4t-r35.4.1</a> with <code>tmux</code> and <code>zsh</code> added, or use the original upstream image directly. It comes with CUDA, cuDNN, TensorRT, and ROS 2 Humble pre-installed, preparing the environment for <code>cupy</code> later on.</p>
+<h2 id="launching-the-container"><a class="markdownIt-Anchor" href="#launching-the-container"></a> Launching the Container</h2>
+<p>We place the workspace under <code>/home/unitree/Coding</code> on the host and mount it directly to <code>/Coding</code> inside the Docker container, so the ROS 2 workspace resides at <code>/Coding/ros2_humble_ws</code>.</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># Start the container</span>
+<span class="token function">docker</span> run <span class="token parameter variable">-it</span> <span class="token parameter variable">--name</span> ros-humble <span class="token punctuation">\</span>
+  <span class="token parameter variable">--runtime</span><span class="token operator">=</span>nvidia <span class="token punctuation">\</span>
+  <span class="token parameter variable">-e</span> <span class="token environment constant">DISPLAY</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">-v</span> <span class="token string">"/tmp/.X11-unix:/tmp/.X11-unix"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--net</span><span class="token operator">=</span>host <span class="token punctuation">\</span>
+  <span class="token parameter variable">--privileged</span> <span class="token parameter variable">-v</span> /dev:/dev <span class="token punctuation">\</span>
+  <span class="token parameter variable">-v</span> /home/unitree/Coding:/Coding <span class="token punctuation">\</span>
+  wtyyy/jetson:cuda11.4-20.04-humble-desktop
+
+<span class="token comment"># In a new terminal, you can use this alias to source ROS 2</span>
+source_ros_humble<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h2 id="building"><a class="markdownIt-Anchor" href="#building"></a> Building</h2>
+<p>On Ubuntu 20.04, because ROS 2 Humble is built from source, its installation prefix differs from standard <code>apt</code> packages—it lives under <code>/opt/ros/humble/install</code>. Additionally, some <code>tf2_ros</code> and <code>message_filters</code> headers still use legacy <code>*.h</code> extensions, requiring a few include path fixes that are handled via Git patches.</p>
+<h3 id="one-click-installation-script"><a class="markdownIt-Anchor" href="#one-click-installation-script"></a> One-Click Installation Script</h3>
+<p>I have already prepared the complete ROS workspace in my <a target="_blank" rel="noopener" href="https://github.com/wty-yy/elevation_ws">elevation_ws</a> repository, along with a <code>scripts/setup_go2.sh</code> script that installs all system-level and ROS-level dependencies in one go:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">bash</span> scripts/setup_go2.sh<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></div></figure>
+<p>Below is a breakdown of everything the script performs (recorded here to document how the workspace was constructed; all versions and patches are already configured in the repo, so running the script directly is sufficient).</p>
+<h3 id="rtabmap"><a class="markdownIt-Anchor" href="#rtabmap"></a> rtabmap</h3>
+<p>First, switch <code>gcc</code> and <code>g++</code> to version 11—Ubuntu 20.04 defaults to version 9, which causes compilation errors when building <code>nav2</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># Add the official toolchain PPA</span>
+<span class="token function">sudo</span> add-apt-repository ppa:ubuntu-toolchain-r/test
+<span class="token function">sudo</span> <span class="token function">apt</span> update
+
+<span class="token comment"># Install gcc-11 and g++-11</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> gcc-11 g++-11
+
+<span class="token comment"># Manage gcc and g++ versions with update-alternatives</span>
+<span class="token function">sudo</span> update-alternatives <span class="token parameter variable">--install</span> /usr/bin/gcc gcc /usr/bin/gcc-9 <span class="token number">90</span>
+<span class="token function">sudo</span> update-alternatives <span class="token parameter variable">--install</span> /usr/bin/gcc gcc /usr/bin/gcc-11 <span class="token number">110</span>
+
+<span class="token function">sudo</span> update-alternatives <span class="token parameter variable">--install</span> /usr/bin/g++ g++ /usr/bin/g++-9 <span class="token number">90</span>
+<span class="token function">sudo</span> update-alternatives <span class="token parameter variable">--install</span> /usr/bin/g++ g++ /usr/bin/g++-11 <span class="token number">110</span>
+
+<span class="token function">sudo</span> update-alternatives <span class="token parameter variable">--install</span> /usr/bin/cc cc /usr/bin/gcc <span class="token number">30</span>
+<span class="token function">sudo</span> update-alternatives <span class="token parameter variable">--install</span> /usr/bin/c++ c++ /usr/bin/g++ <span class="token number">30</span>
+
+<span class="token comment"># Switch to version 11:</span>
+<span class="token function">sudo</span> update-alternatives <span class="token parameter variable">--set</span> gcc /usr/bin/gcc-11
+<span class="token function">sudo</span> update-alternatives <span class="token parameter variable">--set</span> g++ /usr/bin/g++-11
+<span class="token function">sudo</span> update-alternatives <span class="token parameter variable">--set</span> cc /usr/bin/gcc
+<span class="token function">sudo</span> update-alternatives <span class="token parameter variable">--set</span> c++ /usr/bin/g++<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Apply the Go2 Humble Git patches:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> <span class="token parameter variable">-C</span> src/navigation2 apply <span class="token punctuation">..</span>/<span class="token punctuation">..</span>/patches/go2/navigation2.diff
+<span class="token function">git</span> <span class="token parameter variable">-C</span> src/rtabmap_ros apply <span class="token punctuation">..</span>/<span class="token punctuation">..</span>/patches/go2/rtabmap_ros.diff<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<p>We need the following ROS packages:</p>
+<ul>
+<li><code>rtabmap</code>, <code>rtabmap_ros</code>: Visual odometry and SLAM mapping</li>
+<li>Dependencies for <code>rtabmap_ros</code>: <code>bondcpp</code>, <code>nav2</code></li>
+</ul>
+<p>And several system-level dependencies (<code>xtl</code>, <code>xtensor</code>, <code>xsimd</code>):</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">source_ros_humble  <span class="token comment"># source ros2 humble</span>
+<span class="token builtin class-name">cd</span> /Coding/ros2_humble_ws  <span class="token comment"># enter workspace</span>
+<span class="token function">mkdir</span> src
+<span class="token function">mkdir</span> third_party
+
+<span class="token comment"># System-level dependencies</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> libompl-dev
+<span class="token function">git</span> clone <span class="token parameter variable">-b</span> <span class="token number">0.7</span>.2 https://github.com/xtensor-stack/xtl.git third_party/xtl
+<span class="token function">git</span> clone <span class="token parameter variable">-b</span> <span class="token number">7.6</span>.0 https://github.com/xtensor-stack/xsimd.git third_party/xsimd
+<span class="token function">git</span> clone <span class="token parameter variable">-b</span> <span class="token number">0.23</span>.10 https://github.com/xtensor-stack/xtensor.git third_party/xtensor
+<span class="token function">git</span> clone https://github.com/jlblancoc/nanoflann.git third_party/nanoflann
+<span class="token builtin class-name">cd</span> third_party/xtl
+cmake <span class="token parameter variable">-B</span> build <span class="token operator">&amp;&amp;</span> <span class="token function">sudo</span> cmake <span class="token parameter variable">--build</span> build <span class="token parameter variable">--target</span> <span class="token function">install</span>
+<span class="token builtin class-name">cd</span> <span class="token punctuation">..</span>/<span class="token punctuation">..</span>
+<span class="token builtin class-name">cd</span> third_party/xsimd
+cmake <span class="token parameter variable">-B</span> build <span class="token operator">&amp;&amp;</span> <span class="token function">sudo</span> cmake <span class="token parameter variable">--build</span> build <span class="token parameter variable">--target</span> <span class="token function">install</span>
+<span class="token builtin class-name">cd</span> <span class="token punctuation">..</span>/<span class="token punctuation">..</span>
+<span class="token builtin class-name">cd</span> third_party/xtensor
+cmake <span class="token parameter variable">-B</span> build <span class="token operator">&amp;&amp;</span> <span class="token function">sudo</span> cmake <span class="token parameter variable">--build</span> build <span class="token parameter variable">--target</span> <span class="token function">install</span>
+<span class="token builtin class-name">cd</span> <span class="token punctuation">..</span>/<span class="token punctuation">..</span>
+<span class="token builtin class-name">cd</span> third_party/nanoflann
+cmake <span class="token parameter variable">-B</span> build <span class="token operator">&amp;&amp;</span> <span class="token function">sudo</span> cmake <span class="token parameter variable">--build</span> build <span class="token parameter variable">--target</span> <span class="token function">install</span>
+<span class="token builtin class-name">cd</span> <span class="token punctuation">..</span>/<span class="token punctuation">..</span>
+
+
+<span class="token comment"># ros pkgs</span>
+<span class="token function">git</span> clone <span class="token parameter variable">-b</span> humble https://github.com/ros-planning/navigation2.git src/navigation2
+<span class="token function">git</span> clone <span class="token parameter variable">-b</span> ros2 https://github.com/ros/bond_core.git src/bond_core
+<span class="token function">git</span> clone <span class="token parameter variable">-b</span> ros2 https://github.com/ros/diagnostics.git src/diagnostics
+<span class="token function">git</span> clone <span class="token parameter variable">-b</span> v3.8 https://github.com/BehaviorTree/BehaviorTree.CPP.git src/BehaviorTree.CPP
+<span class="token function">git</span> clone <span class="token parameter variable">-b</span> humble https://github.com/ros-perception/perception_pcl.git src/perception_pcl
+<span class="token function">git</span> clone <span class="token parameter variable">-b</span> humble https://github.com/CCNYRoboticsLab/imu_tools.git src/imu_tools
+
+<span class="token function">git</span> clone https://github.com/introlab/rtabmap.git src/rtabmap
+<span class="token function">git</span> clone <span class="token parameter variable">--branch</span> ros2 https://github.com/introlab/rtabmap_ros.git src/rtabmap_ros<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Install underlying dependencies with <code>rosdep</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">rosdep update
+rosdep <span class="token function">install</span> --from-paths src --ignore-src <span class="token parameter variable">-r</span> <span class="token parameter variable">-y</span> <span class="token parameter variable">--rosdistro</span> humble<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">colcon build --symlink-install --packages-up-to rtabmap_ros --cmake-args <span class="token parameter variable">-DBUILD_TESTING</span><span class="token operator">=</span>OFF
+colcon build --symlink-install --packages-up-to imu_filter_madgwick --cmake-args <span class="token parameter variable">-DBUILD_TESTING</span><span class="token operator">=</span>OFF<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<h3 id="realsense-d435i"><a class="markdownIt-Anchor" href="#realsense-d435i"></a> RealSense D435i</h3>
+<p>To install the D435i driver, create the following <code>rsusb_installation.sh</code> script and run <code>bash rsusb_installation.sh</code>:</p>
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        rsusb_installation.sh Installation Script
+    </div>
+    <div class='spoiler-content'>
+        <figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token shebang important">#!/bin/bash -xe</span>
+
+<span class="token comment">#Locally suppress stderr to avoid raising not relevant messages</span>
+<span class="token builtin class-name">exec</span> <span class="token operator"><span class="token file-descriptor important">3</span>></span><span class="token file-descriptor important">&amp;2</span>
+<span class="token builtin class-name">exec</span> <span class="token operator"><span class="token file-descriptor important">2</span>></span> /dev/null
+<span class="token assign-left variable">con_dev</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">ls</span> /dev/video* <span class="token operator">|</span> <span class="token function">wc</span> <span class="token parameter variable">-l</span><span class="token variable">)</span></span>
+<span class="token builtin class-name">exec</span> <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;3</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">[</span> <span class="token variable">$con_dev</span> <span class="token parameter variable">-ne</span> <span class="token number">0</span> <span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token keyword">then</span>
+	<span class="token builtin class-name">echo</span> <span class="token parameter variable">-e</span> <span class="token string">"<span class="token entity" title="\e">\e</span>[32m"</span>
+	<span class="token builtin class-name">read</span> <span class="token parameter variable">-p</span> <span class="token string">"Remove all RealSense cameras attached. Hit any key when ready"</span>
+	<span class="token builtin class-name">echo</span> <span class="token parameter variable">-e</span> <span class="token string">"<span class="token entity" title="\e">\e</span>[0m"</span>
+<span class="token keyword">fi</span>
+
+lsb_release <span class="token parameter variable">-a</span>
+<span class="token builtin class-name">echo</span> <span class="token string">"Kernel version <span class="token variable"><span class="token variable">$(</span><span class="token function">uname</span> <span class="token parameter variable">-r</span><span class="token variable">)</span></span>"</span>
+<span class="token function">sudo</span> <span class="token function">apt-get</span> update
+<span class="token builtin class-name">cd</span> ~/
+<span class="token function">sudo</span> <span class="token function">rm</span> <span class="token parameter variable">-rf</span> ./librealsense_build
+<span class="token function">mkdir</span> librealsense_build <span class="token operator">&amp;&amp;</span> <span class="token builtin class-name">cd</span> librealsense_build
+
+<span class="token keyword">if</span> <span class="token punctuation">[</span> <span class="token variable"><span class="token variable">$(</span><span class="token function">sudo</span> <span class="token function">swapon</span> <span class="token parameter variable">--show</span> <span class="token operator">|</span> <span class="token function">wc</span> <span class="token parameter variable">-l</span><span class="token variable">)</span></span> <span class="token parameter variable">-eq</span> <span class="token number">0</span> <span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token keyword">then</span>
+	<span class="token builtin class-name">echo</span> <span class="token string">"No swapon - setting up 1Gb swap file"</span>
+	<span class="token function">sudo</span> fallocate <span class="token parameter variable">-l</span> 2G /swapfile
+	<span class="token function">sudo</span> <span class="token function">chmod</span> <span class="token number">600</span> /swapfile
+	<span class="token function">sudo</span> <span class="token function">mkswap</span> /swapfile
+	<span class="token function">sudo</span> <span class="token function">swapon</span> /swapfile
+	<span class="token function">sudo</span> <span class="token function">swapon</span> <span class="token parameter variable">--show</span>
+<span class="token keyword">fi</span>
+
+<span class="token builtin class-name">echo</span> Installing Librealsense-required dev packages
+<span class="token function">sudo</span> <span class="token function">apt-get</span> <span class="token function">install</span> <span class="token function">git</span> cmake libssl-dev freeglut3-dev libusb-1.0-0-dev pkg-config libgtk-3-dev <span class="token function">unzip</span> python3-dev python3-pip libudev-dev <span class="token parameter variable">-y</span>
+<span class="token function">rm</span> <span class="token parameter variable">-f</span> ./master.zip
+
+<span class="token function">wget</span> https://github.com/realsenseai/librealsense/archive/master.zip
+<span class="token function">unzip</span> ./master.zip <span class="token parameter variable">-d</span> <span class="token builtin class-name">.</span>
+<span class="token builtin class-name">cd</span> ./librealsense-master
+
+<span class="token builtin class-name">echo</span> Install udev-rules
+<span class="token function">sudo</span> <span class="token function">cp</span> config/99-realsense-libusb.rules /etc/udev/rules.d/ 
+<span class="token function">sudo</span> <span class="token function">cp</span> config/99-realsense-d4xx-mipi-dfu.rules /etc/udev/rules.d/
+<span class="token function">sudo</span> udevadm control --reload-rules <span class="token operator">&amp;&amp;</span> <span class="token function">sudo</span> udevadm trigger 
+<span class="token function">mkdir</span> build <span class="token operator">&amp;&amp;</span> <span class="token builtin class-name">cd</span> build
+cmake <span class="token punctuation">..</span>/ <span class="token parameter variable">-DFORCE_RSUSB_BACKEND</span><span class="token operator">=</span>ON <span class="token parameter variable">-DCMAKE_BUILD_TYPE</span><span class="token operator">=</span>release <span class="token parameter variable">-DBUILD_PYTHON_BINDINGS:BOOL</span><span class="token operator">=</span>true <span class="token parameter variable">-DPYTHON_EXECUTABLE</span><span class="token operator">=</span>/usr/bin/python3
+<span class="token function">make</span> -j<span class="token variable"><span class="token variable">$(</span>nproc<span class="token variable">)</span></span>
+<span class="token function">sudo</span> <span class="token function">make</span> <span class="token function">install</span>
+<span class="token builtin class-name">echo</span> <span class="token parameter variable">-e</span> <span class="token string">"<span class="token entity" title="\e">\e</span>[92m<span class="token entity" title="\n">\n</span><span class="token entity" title="\e">\e</span>[1mLibrealsense script completed.<span class="token entity" title="\n">\n</span><span class="token entity" title="\e">\e</span>[0m"</span>
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+    </div>
+</div>
+<p>Install the RealSense ROS 2 wrapper:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">source_ros_humble  <span class="token comment"># source ros2 humble</span>
+<span class="token function">git</span> clone <span class="token parameter variable">-b</span> ros2-master https://github.com/realsenseai/realsense-ros.git src/realsense-ros
+colcon build --symlink-install --packages-up-to realsense2_camera --cmake-args <span class="token parameter variable">-DBUILD_TESTING</span><span class="token operator">=</span>OFF<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></div></figure>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>Installing RTAB-Map Visual SLAM and elevation_mapping_cupy on Unitree Go2</div>
+      <div>https://wty-yy.top/posts/43205-en/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>Author</div>
+          <div>wty</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>Posted on</div>
+          <div>July 3, 2026</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>Licensed under</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - Attribution">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+    <div id="giscus" class="giscus"></div>
+    <script type="text/javascript">
+      Fluid.utils.loadComments('#giscus', function() {
+        var options = {"repo":"wty-yy/wty-yy.github.io","repo-id":"MDEwOlJlcG9zaXRvcnkzODk4MDg2MzY=","category":"Announcements","category-id":"DIC_kwDOFzwB_M4C46GK","theme-light":"light","theme-dark":"dark","mapping":"pathname","reactions-enabled":1,"emit-metadata":0,"input-position":"top","lang":"zh-CN","strict":0,"loading":"lazy"};
+        var attributes = {};
+        for (let option in options) {
+          if (!option.startsWith('theme-')) {
+            var key = option.startsWith('data-') ? option : 'data-' + option;
+            attributes[key] = options[option];
+          }
+        }
+        var light = 'light';
+        var dark = 'dark';
+        window.GiscusThemeLight = light;
+        window.GiscusThemeDark = dark;
+        attributes['data-theme'] = document.documentElement.getAttribute('data-user-color-scheme') === 'dark' ? dark : light;
+        for (let attribute in attributes) {
+          var value = attributes[attribute];
+          if (value === undefined || value === null || value === '') {
+            delete attributes[attribute];
+          }
+        }
+        var s = document.createElement('script');
+        s.setAttribute('src', 'https://giscus.app/client.js');
+        s.setAttribute('crossorigin', 'anonymous');
+        for (let attribute in attributes) {
+          s.setAttribute(attribute, attributes[attribute]);
+        }
+        var ss = document.getElementsByTagName('script');
+        var e = ss.length > 0 ? ss[ss.length - 1] : document.head || document.documentElement;
+        e.parentNode.insertBefore(s, e.nextSibling);
+      });
+    </script>
+    <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>Table of Contents</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">Keyword</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    
+<div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> <br> Enjoy sharing! <br> <span id="runtime_span"></span> <script type="text/javascript">function show_runtime(){if(window.__rtTimer)clearTimeout(window.__rtTimer);window.__rtTimer=window.setTimeout(show_runtime,1000);var X=new Date("3/19/2021 00:00:00");var Y=new Date();var T=Y.getTime()-X.getTime();var M=24*60*60*1000;var a=T/M;var A=Math.floor(a);var b=(a-A)*24;var B=Math.floor(b);var c=(b-B)*60;var C=Math.floor(c);var D=Math.floor((c-C)*60);var el=document.getElementById("runtime_span");if(!el)return;if(document.documentElement.getAttribute("data-blog-lang")==="en"){el.textContent="Site uptime: "+A+"d "+B+"h "+C+"m "+D+"s";}else{el.textContent="小站已运行"+A+"天"+B+"小时"+C+"分"+D+"秒";}}show_runtime();</script> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        Views: 
+        <span id="busuanzi_value_site_pv"></span>
+        
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        Visitors: 
+        <span id="busuanzi_value_site_uv"></span>
+        
+      </span>
+    
+    
+
+  
+
+</div>
+
+  
+  
+  
+  <div class="site-summary">
+    <span>共 170 篇文章</span><span class="mx-1">·</span><span>共 52.6 万字</span>
+    <span class="mx-1">|</span>
+    <a href="https://cloud.umami.is/share/0bfYbtyDX4FH3sYt" target="_blank" rel="nofollow noopener">访问统计详情</a>
+  </div>
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.0/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script  src="https://lib.baomitu.com/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.js" ></script>
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.10/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://cn.vercount.one/js" ></script>
+
+
+
+
+  
+<script src="/js/spoiler.js"></script>
+<script src="/js/bilingual.js"></script>
+<script src="//fastly.jsdelivr.net/gh/bynotes/texiao/source/js/caidai.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">Blog works best with JavaScript enabled</div>
+  </noscript>
+</body>
+</html>

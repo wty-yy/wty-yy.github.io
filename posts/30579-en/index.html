@@ -1,0 +1,1442 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="https://s4.ax1x.com/2021/12/22/TQjIaQ.png">
+  <link rel="icon" href="https://s4.ax1x.com/2021/12/22/TQjIaQ.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="wty">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="Update (2026-06-29): The unofficial JetPack 6.2 image for Go2 has an issue where the Type-C port on the expansion dock cannot supply power.  This post documents the process of flashing JetPack 6.2 on">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Flashing JetPack 6.2 on Unitree Go2 and G1 Expansion Docks">
+<meta property="og:url" content="https://wty-yy.top/posts/30579-en/index.html">
+<meta property="og:site_name" content="wty&#39;s blog">
+<meta property="og:description" content="Update (2026-06-29): The unofficial JetPack 6.2 image for Go2 has an issue where the Type-C port on the expansion dock cannot supply power.  This post documents the process of flashing JetPack 6.2 on">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/real/go2_g1_flash_image/go2_nx_100top.jpg">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/real/go2_g1_flash_image/go2_nx_nvme.jpg">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/real/go2_g1_flash_image/go2_type-c_computer.jpg">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/real/go2_g1_flash_image/go2_insert_PIN.jpg">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/real/go2_g1_flash_image/go2_connect.jpg">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/real/go2_g1_flash_image/screws.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/real/go2_g1_flash_image/ssd.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/real/go2_g1_flash_image/back.jpg">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/real/go2_g1_flash_image/back_shell.jpg">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/real/go2_g1_flash_image/flash_firmware.jpg">
+<meta property="article:published_time" content="2026-01-10T14:48:11.000Z">
+<meta property="article:modified_time" content="2026-06-29T12:31:32.000Z">
+<meta property="article:author" content="wty">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wty-yy.top/figures/robotics/real/go2_g1_flash_image/go2_nx_100top.jpg">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+    <style>#toc-body .toc-list-item{display:block;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial;}#toc-body .tocbot-link{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}#toc-body .tocbot-is-collapsed{overflow:hidden;}.markdown-body table th,.markdown-body table td>a{word-break:keep-all;}</style>
+  
+  <title>Flashing JetPack 6.2 on Unitree Go2 and G1 Expansion Docks - wty&#39;s blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/KaTeX/0.15.2/katex.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/fold_code.css">
+<link rel="stylesheet" href="/css/spoiler.css">
+<link rel="stylesheet" href="/css/bilingual.css">
+<link rel="stylesheet" href="//at.alicdn.com/t/font_3429772_kq6ntj4nzdo.css">
+<link rel="stylesheet" href="//fastly.jsdelivr.net/gh/bynotes/texiao/source/css/toubudaziji.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"wty-yy.top","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":false,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":"843a38ffdc8864dd30e250b723a1a8ca","google":null,"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":"https://cloud.umami.is/script.js","website_id":"5067d511-aff8-431a-9490-1832615d5000","domains":"wty-yy.top,www.wty-yy.top,wty-yy.github.io","start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null,"enable":true,"share_url":"https://cloud.umami.is/share/0bfYbtyDX4FH3sYt"},"gtag":null,"woyaola":null,"cnzz":null},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+
+  <link rel="alternate" hreflang="zh-CN" href="https://wty-yy.top/posts/30579/">
+  <link rel="alternate" hreflang="en" href="https://wty-yy.top/posts/30579-en/">
+  <link rel="alternate" hreflang="x-default" href="https://wty-yy.top/posts/30579/">
+
+
+  <script id="bilingual-config" type="application/json">{"pageType":"post","pageLang":"en","showNavToggle":true,"pair":{"zhUrl":"/posts/30579/","enUrl":"/posts/30579-en/"},"mapUrl":null}</script>
+
+
+  <script>document.documentElement.lang='en';document.documentElement.setAttribute('data-blog-lang','en');try{localStorage.setItem('blog_lang','en');}catch(e){}</script>
+<!-- Umami Analytics -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="5067d511-aff8-431a-9490-1832615d5000" data-domains="wty-yy.top,www.wty-yy.top,wty-yy.github.io"></script>
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/katex@0.11.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 6.3.0"></head>
+
+
+<body>
+  
+
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Home</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>Home</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>Archives</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>Categories</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>Tags</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>About</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/" target="_self">
+                <i class="iconfont icon-link-fill"></i>
+                <span>Links</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-books"></i>
+                <span>文档</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/18857/" target="_self">
+                    
+                    <span>模板&dotfiles</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/64648/" target="_self">
+                    
+                    <span>常用命令及函数</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/57899/" target="_self">
+                    
+                    <span>算法总结</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/20023/" target="_self">
+                    
+                    <span>Linux杂记</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>Home</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>Archives</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>Categories</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>Tags</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>About</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/links/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-link-fill"></i>
+                  <span>Links</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            
+            <div class="col-12 mobile-grid-group-header">
+              <i class="iconfont icon-books"></i>
+              <span>文档</span>
+            </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/18857/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>模板&dotfiles</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/64648/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>常用命令及函数</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/57899/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>算法总结</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/20023/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>Linux杂记</span>
+                  </div>
+                </a>
+              </div>
+            
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>Search</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="Light"
+               data-label-dark="Dark">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">Dark</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://s4.ax1x.com/2021/12/22/TQOxyT.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="Flashing JetPack 6.2 on Unitree Go2 and G1 Expansion Docks"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-01-10 22:48" pubdate>
+          January 10, 2026 pm
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          17k words
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          138 mins
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> views
+        </span>
+        
+
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">Flashing JetPack 6.2 on Unitree Go2 and G1 Expansion Docks</h1>
+            
+              <p id="updated-time" class="note note-info" style="">
+                
+                  
+                    <!-- compatible with older versions-->
+                    最新更新于: June 29, 2026 8:31 PM
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p><strong>Update (2026-06-29):</strong> The unofficial JetPack 6.2 image for Go2 has an issue where the Type-C port on the expansion dock cannot supply power.</p>
+</blockquote>
+<p>This post documents the process of flashing JetPack 6.2 onto the Unitree Go2-Edu and G1-Edu expansion docks.</p>
+<ol>
+<li><a href="#go2-flashing-log">Go2 Flashing Log</a> (Unofficial approach; may prevent the dock’s Type-C port from supplying power)</li>
+<li><a href="#g1-flashing-log">G1 Flashing Log</a> (Official approach)</li>
+</ol>
+<h1 id="go2-flashing-log"><a class="markdownIt-Anchor" href="#go2-flashing-log"></a> Go2 Flashing Log</h1>
+<p>On January 9, 2026—the very first day I received a brand-new Go2-Edu-U2 (the expansion dock variant equipped with a Jetson Orin NX 100 TOPS)—I accidentally ran <code>sudo apt purge systemd-timesyncd -y</code>, which removed the entire desktop environment and even NetworkManager, leaving me no choice but to reinstall the OS.</p>
+<p>You do not need to disassemble the entire expansion dock to reflash it; simply boot into recovery mode and flash directly (<a href="./#reflashing-the-os-correct-method">jump to the correct flashing method</a>).</p>
+<p><strong>Note:</strong> This JetPack 6.2 flashing method is not an official Unitree procedure. The image does not fully support the custom NX expansion dock hardware, so after installation the Type-C port near the robot’s head will not supply power, and other electrical interface issues may occur. Following Unitree’s official flashing tutorial is still recommended.</p>
+<p>If you accidentally flashed <code>JetPack 6.*</code> and need to roll back, follow the G1 two-step workflow (flash the disk image first, then flash the firmware): download the firmware package <code>Jetpack_5.1.1_nx.tar.bz2</code> and disk image <code>go2_nx_jetpack5.1.1_20250930.img.bz2</code> from <a target="_blank" rel="noopener" href="https://pan.baidu.com/s/1GMs-DE8SSHYTSNIVKsoktw?pwd=7riu">Unitree’s official Baidu Netdisk</a>, then follow <a href="#flashing-the-disk-image">G1 disk image flashing</a> and <a href="#flashing-the-firmware">G1 firmware flashing</a> to cleanly revert to JetPack 5.1.1.</p>
+<h2 id="failed-method-do-not-attempt"><a class="markdownIt-Anchor" href="#failed-method-do-not-attempt"></a> Failed Method (Do Not Attempt)</h2>
+<p>At first, I followed Unitree’s official <a target="_blank" rel="noopener" href="https://support.unitree.com/home/zh/developer/module_update#heading-9">full disk image reflashing guide</a>, downloaded <code>go2_nx_Jetpack5.1.1_20250930.img.bz2</code>, disassembled the expansion dock, removed the NVMe SSD, mounted it in an external reader, and flashed the <code>.img</code> directly onto the drive.</p>
+<table>
+<thead>
+<tr>
+<th><img src="/figures/robotics/real/go2_g1_flash_image/go2_nx_100top.jpg" srcset="/img/loading.gif" lazyload alt="img1" /></th>
+<th><img src="/figures/robotics/real/go2_g1_flash_image/go2_nx_nvme.jpg" srcset="/img/loading.gif" lazyload alt="img2" /></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div align='center'>Disassembled NX</div></td>
+<td><div align='center'>Removed NVMe SSD</div></td>
+</tr>
+</tbody>
+</table>
+<p>I tried multiple times using various tools and commands on both Windows and Linux, and even found the fastest way to write it: decompress the <code>.bz2</code> into a <code>.img</code> file first, then flash with balenaEtcher (which also auto-verifies), reaching speeds up to 700 MB/s. However, the system still booted to a black screen—not even the kernel loading screen appeared; it went straight to black right after the NVIDIA UEFI splash screen.</p>
+<p>Based on this, I could confirm the image was not corrupted during flashing. Rather, having previously flashed <code>JetPack 6.*</code> onto the NX upgraded the onboard UEFI firmware (stored in QSPI flash), making it incompatible with the official <code>JetPack 5.*</code> disk image, which prevented the kernel from booting at all.</p>
+<h2 id="reflashing-the-os-correct-method"><a class="markdownIt-Anchor" href="#reflashing-the-os-correct-method"></a> Reflashing the OS (Correct Method)</h2>
+<p>Eventually I found an English guide, <a target="_blank" rel="noopener" href="https://theroboverse.com/unitree-go2-edu-jetpack-6-2-1-update/">theroboverse - Unitree Go2 EDU: Jetpack 6.2.1 Update</a>, which uses NVIDIA’s official Autoflash workflow (the same underlying mechanism invoked by SDK Manager), but flashes a pinned release directly from the command line. The original blog post explains it clearly; here I mirror the steps and highlight a few important details.</p>
+<p><strong>Requirements:</strong> A SIM ejector pin, a Linux host PC (using an <code>ext4</code> filesystem), and at least 100 GB of free disk space (the compressed archive is 9.5 GB and expands to 75 GB).</p>
+<p><strong>Flash Archive Downloads:</strong></p>
+<ul>
+<li>Yandex Disk (no paid membership required; may require a proxy depending on region): <a target="_blank" rel="noopener" href="https://disk.yandex.com/d/90OADxPeLx_ztg?ref=theroboverse.com"><code>https://disk.yandex.com/d/90OADxPeLx_ztg?ref=theroboverse.com</code></a> — download <code>Unitree_Go2_EDU_Orin_NX_JetPack_6.2.1.tar.bz2</code> (a 6.2.1 build for Orin Nano is also available there). My mirror: <a target="_blank" rel="noopener" href="https://huggingface.co/datasets/wty-yy/unitree_flash/blob/main/Unitree_Go2_EDU_Orin_NX_JetPack_6.2.1.tar.bz2">Huggingface - Unitree_Go2_EDU_Orin_NX_JetPack_6.2.1.tar.bz2</a>.</li>
+</ul>
+<blockquote>
+<p>The firmware package <code>Jetpack_6.2_nx.tar.bz2</code> on Unitree’s Baidu Netdisk (<a target="_blank" rel="noopener" href="https://pan.baidu.com/s/1GMs-DE8SSHYTSNIVKsoktw?pwd=7riu"><code>https://pan.baidu.com/s/1GMs-DE8SSHYTSNIVKsoktw?pwd=7riu</code></a>) does not contain a rootfs disk image—it can only update firmware and cannot provision user data directly (this file will be used later in the <a href="#g1-flashing-log">G1 Flashing Log</a>).</p>
+</blockquote>
+<p>After downloading the archive, extract it with <code>sudo tar -xpjvf [filename].tar.bz2</code>. <strong>Make sure to use <code>sudo</code></strong>, because files inside <code>rootfs</code> must preserve <code>root</code> ownership—otherwise the system will definitely boot to a black screen!</p>
+<p>To enter recovery mode, power off the robot dog first, connect it to your PC, and power it on as shown below. Seeing <code>NVIDIA Corp. APX</code> in <code>lsusb</code> confirms it is ready:</p>
+<table>
+<thead>
+<tr>
+<th><img src="/figures/robotics/real/go2_g1_flash_image/go2_type-c_computer.jpg" srcset="/img/loading.gif" lazyload alt="img1" /></th>
+<th><img src="/figures/robotics/real/go2_g1_flash_image/go2_insert_PIN.jpg" srcset="/img/loading.gif" lazyload alt="img2" /></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div align='center'>Connect Type-C to your PC</div></td>
+<td><div align='center'>Power off Go2, hold the side PIN with a SIM ejector tool, then power on Go2 to supply power to the NX. Run <code>lsusb</code> on your PC; once you see <code>Bus 00* Device 00*: ... NVIDIA Corp. APX</code>, it has entered recovery mode and you can release the PIN.</div></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>If you want to power-cycle the NX alone, remove the top handle, unplug the XT30 power cable from the BAT port, hold down the PIN, and plug the XT30 cable back into the BAT port—this avoids rebooting the entire robot.</p>
+</blockquote>
+<p>To start flashing, <code>cd</code> into <code>Linux_for_Tegra</code> and run the corresponding command:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># For Orin NX</span>
+<span class="token builtin class-name">cd</span> JetPack_6.2.1_Linux_JETSON_ORIN_NX_TARGETS/Linux_for_Tegra/
+<span class="token function">sudo</span> ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 <span class="token parameter variable">-p</span> <span class="token string">"-c ./bootloader/generic/cfg/flash_t234_qspi.xml"</span> <span class="token parameter variable">-c</span> ./tools/kernel_flash/flash_l4t_t234_nvme.xml <span class="token parameter variable">--showlogs</span> <span class="token parameter variable">--network</span> usb0 jetson-orin-nano-devkit internal
+
+<span class="token comment"># For Orin Nano</span>
+<span class="token builtin class-name">cd</span> JetPack_6.2.1_Linux_JETSON_ORIN_NANO_TARGETS/Linux_for_Tegra/
+<span class="token function">sudo</span> ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 <span class="token parameter variable">-p</span> <span class="token string">"-c ./bootloader/generic/cfg/flash_t234_qspi.xml"</span> <span class="token parameter variable">-c</span> ./tools/kernel_flash/flash_l4t_t234_nvme.xml <span class="token parameter variable">--showlogs</span> <span class="token parameter variable">--network</span> usb0 jetson-orin-nano-devkit-super internal<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<blockquote>
+<p>P.S. I changed the final argument from <code>external</code> (in the original blog post) to <code>internal</code>. The behavior appears identical—likely enforced by <code>*_nvme.xml</code>—but <code>internal</code> feels safer as it binds QSPI and NVMe together for booting.<br />
+The carrier board for this Orin NX kit shares the same layout as the Nano devkit, so using <code>jetson-orin-nano-devkit</code> as the board configuration name is expected and correct.</p>
+</blockquote>
+<p>Wait a few minutes until <code>Flash is successful</code> appears. Then connect an Ethernet cable, set a static IP on your PC in the <code>192.168.123.*</code> subnet, and run <code>ping 192.168.123.18</code>. If it responds, the flash succeeded. Connect via <code>ssh unitree@192.168.123.18</code> (password <code>123</code>), or plug in a monitor directly to see the display output.</p>
+<p><img src="/figures/robotics/real/go2_g1_flash_image/go2_connect.jpg" srcset="/img/loading.gif" lazyload alt="Official connection diagram" /></p>
+<p>Possible issue: if it still boots to a black screen, check <code>ls -alh Linux_for_Tegra/rootfs</code> to verify that all files are owned by <code>root</code>. This is critical because the flash tool copies this directory tree directly to the Jetson along with its user permissions. If ownership is wrong, re-extract the archive using <code>sudo tar -xpjvf *.tar.bz2</code>.</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">❯ <span class="token function">ls</span> <span class="token parameter variable">-alh</span> Linux_for_Tegra/rootfs
+total 96K
+drwxr-xr-x  <span class="token number">18</span> root root <span class="token number">4</span>.0K  <span class="token number">7</span>月 <span class="token number">17</span> <span class="token number">11</span>:12 <span class="token builtin class-name">.</span>
+drwxrwxr-x  <span class="token number">12</span> yy   yy   <span class="token number">4</span>.0K  <span class="token number">7</span>月 <span class="token number">31</span> 09:45 <span class="token punctuation">..</span>
+lrwxrwxrwx   <span class="token number">1</span> root root    <span class="token number">7</span>  <span class="token number">2</span>月 <span class="token number">18</span>  <span class="token number">2023</span> bin -<span class="token operator">></span> usr/bin
+drwxr-xr-x   <span class="token number">3</span> root root  12K  <span class="token number">7</span>月 <span class="token number">16</span> <span class="token number">16</span>:33 boot
+drwxr-xr-x   <span class="token number">2</span> root root <span class="token number">4</span>.0K  <span class="token number">7</span>月 <span class="token number">16</span> <span class="token number">16</span>:31 dev
+drwxr-xr-x <span class="token number">144</span> root root  12K  <span class="token number">7</span>月 <span class="token number">31</span> <span class="token number">10</span>:26 etc
+drwxr-xr-x   <span class="token number">2</span> root root <span class="token number">4</span>.0K  <span class="token number">4</span>月 <span class="token number">18</span>  <span class="token number">2022</span> home
+lrwxrwxrwx   <span class="token number">1</span> root root    <span class="token number">7</span>  <span class="token number">2</span>月 <span class="token number">18</span>  <span class="token number">2023</span> lib -<span class="token operator">></span> usr/lib
+drwxr-xr-x   <span class="token number">2</span> root root <span class="token number">4</span>.0K  <span class="token number">2</span>月 <span class="token number">18</span>  <span class="token number">2023</span> media
+drwxr-xr-x   <span class="token number">2</span> root root <span class="token number">4</span>.0K  <span class="token number">2</span>月 <span class="token number">18</span>  <span class="token number">2023</span> mnt
+-rw-r--r--   <span class="token number">1</span> root root  <span class="token number">364</span>  <span class="token number">7</span>月 <span class="token number">17</span> <span class="token number">11</span>:12 nv_preseed.cfg
+drwxr-xr-x   <span class="token number">4</span> root root <span class="token number">4</span>.0K  <span class="token number">7</span>月 <span class="token number">16</span> <span class="token number">16</span>:29 opt
+drwxr-xr-x   <span class="token number">2</span> root root <span class="token number">4</span>.0K  <span class="token number">4</span>月 <span class="token number">18</span>  <span class="token number">2022</span> proc
+-rw-rw-r--   <span class="token number">1</span> yy   yy     <span class="token number">62</span>  <span class="token number">1</span>月  <span class="token number">8</span>  <span class="token number">2025</span> README.txt
+drwx------   <span class="token number">3</span> root root <span class="token number">4</span>.0K  <span class="token number">3</span>月 <span class="token number">22</span>  <span class="token number">2023</span> root
+drwxr-xr-x  <span class="token number">19</span> root root <span class="token number">4</span>.0K <span class="token number">10</span>月 <span class="token number">17</span>  <span class="token number">2024</span> run
+lrwxrwxrwx   <span class="token number">1</span> root root    <span class="token number">8</span>  <span class="token number">2</span>月 <span class="token number">18</span>  <span class="token number">2023</span> sbin -<span class="token operator">></span> usr/sbin
+drwxr-xr-x   <span class="token number">2</span> root root <span class="token number">4</span>.0K <span class="token number">12</span>月  <span class="token number">1</span>  <span class="token number">2022</span> snap
+drwxr-xr-x   <span class="token number">2</span> root root <span class="token number">4</span>.0K  <span class="token number">2</span>月 <span class="token number">18</span>  <span class="token number">2023</span> srv
+drwxr-xr-x   <span class="token number">2</span> root root <span class="token number">4</span>.0K  <span class="token number">4</span>月 <span class="token number">18</span>  <span class="token number">2022</span> sys
+drwxrwxrwt   <span class="token number">4</span> root root <span class="token number">4</span>.0K  <span class="token number">7</span>月 <span class="token number">23</span> <span class="token number">15</span>:20 tmp
+drwxr-xr-x  <span class="token number">11</span> root root <span class="token number">4</span>.0K  <span class="token number">2</span>月 <span class="token number">18</span>  <span class="token number">2023</span> usr
+drwxr-xr-x  <span class="token number">15</span> root root <span class="token number">4</span>.0K  <span class="token number">7</span>月 <span class="token number">16</span> <span class="token number">16</span>:29 var<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h2 id="post-flash-setup"><a class="markdownIt-Anchor" href="#post-flash-setup"></a> Post-Flash Setup</h2>
+<h3 id="max-power-mode"><a class="markdownIt-Anchor" href="#max-power-mode"></a> Max Power Mode</h3>
+<p>GUI: Click Power Mode in the top-right corner of the desktop, select <code>MAXN</code>, and reboot.</p>
+<p>CLI: Run <code>sudo nvpmodel -m 0</code>, then reboot.</p>
+<p>Verify the active power mode:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">$ <span class="token function">sudo</span> jetson_clocks <span class="token parameter variable">--show</span>
+NV Power Mode: MAXN<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<h3 id="installing-the-wi-fi-adapter"><a class="markdownIt-Anchor" href="#installing-the-wi-fi-adapter"></a> Installing the Wi-Fi Adapter</h3>
+<p>Install your USB Wi-Fi adapter driver: SSH into <code>192.168.123.18</code> (username <code>unitree</code>, password <code>123</code>), transfer the driver for your Wi-Fi dongle, install it, connect to Wi-Fi, and run <code>sudo apt update</code>.</p>
+<blockquote>
+<p>We use Tenda AX300(M) or U2 adapters; both provide official Ubuntu drivers on their website for direct installation.</p>
+</blockquote>
+<h3 id="configuring-exfat-for-usb-drives"><a class="markdownIt-Anchor" href="#configuring-exfat-for-usb-drives"></a> Configuring exFAT for USB Drives</h3>
+<p>After flashing, we noticed exFAT-formatted USB drives could not be opened. Install the required packages with <code>sudo apt install exfat-fuse exfatprogs</code> and create a symlink:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">cd</span> /sbin/
+<span class="token function">ls</span> <span class="token operator">|</span> <span class="token function">grep</span> <span class="token function">mount</span>  <span class="token comment"># mount.exfat-fuse is present, but mount.exfat is missing</span>
+<span class="token function">sudo</span> <span class="token function">ln</span> <span class="token parameter variable">-s</span> mount.exfat-fuse mount.exfat<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>After this, exFAT USB drives mount and open normally.</p>
+<h3 id="installing-firefox"><a class="markdownIt-Anchor" href="#installing-firefox"></a> Installing Firefox</h3>
+<blockquote>
+<p>G1 comes with Chrome preinstalled; on Go2 you can install Firefox.<br />
+Reference: <a target="_blank" rel="noopener" href="https://mirrors.tuna.tsinghua.edu.cn/help/mozilla/">TUNA Mirror - Mozilla APT Repository</a></p>
+</blockquote>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">install</span> <span class="token parameter variable">-d</span> <span class="token parameter variable">-m</span> 0755 /etc/apt/keyrings
+<span class="token function">wget</span> <span class="token parameter variable">-q</span> https://packages.mozilla.org/apt/repo-signing-key.gpg -O- <span class="token operator">|</span> <span class="token function">sudo</span> <span class="token function">tee</span> /etc/apt/keyrings/packages.mozilla.org.asc <span class="token operator">></span> /dev/null
+gpg <span class="token parameter variable">-n</span> <span class="token parameter variable">-q</span> <span class="token parameter variable">--import</span> --import-options import-show /etc/apt/keyrings/packages.mozilla.org.asc <span class="token operator">|</span> <span class="token function">awk</span> <span class="token string">'/pub/&#123;getline; gsub(/^ +| +$/,""); if($0 == "35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3") print "\nThe key fingerprint matches ("$0").\n"; else print "\nVerification failed: the fingerprint ("$0") does not match the expected one.\n"&#125;'</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Edit <code>sudo vim /etc/apt/sources.list</code> and append:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">deb <span class="token punctuation">[</span>arch<span class="token operator">=</span>arm64 signed-by<span class="token operator">=</span>/etc/apt/keyrings/packages.mozilla.org.asc<span class="token punctuation">]</span> https://mirrors.tuna.tsinghua.edu.cn/mozilla/apt mozilla main<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></div></figure>
+<p>Configure APT pinning priority:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">echo</span> <span class="token string">'
+Package: *
+Pin: release a=mozilla
+Pin-Priority: 1000
+'</span> <span class="token operator">|</span> <span class="token function">sudo</span> <span class="token function">tee</span> /etc/apt/preferences.d/mozilla-firefox<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Install Firefox with <code>sudo apt update &amp;&amp; sudo apt install firefox</code>.</p>
+<h3 id="installing-clash"><a class="markdownIt-Anchor" href="#installing-clash"></a> Installing Clash</h3>
+<!-- Recommended: [FlClash - linux arm64](https://sourceforge.net/projects/flclash.mirror/files/v0.8.92/FlClash-0.8.92-linux-arm64.deb/download), which requires no manual proxy configuration in system settings. Download links for Linux arm64 can be found on [SourceForge](https://sourceforge.net/projects/flclash.mirror/files/), and usage instructions are covered in [MyUbuntu - Clash Installation](/posts/46722-en/) -->
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        Installing Clash for Windows (GUI)
+    </div>
+    <div class='spoiler-content'>
+        <p>Download <a target="_blank" rel="noopener" href="https://github.com/clash-download/Clash-for-Windows/releases/download/v0.20.39/Clash.for.Windows-0.20.39-arm64-linux.tar.gz">Clash for Windows (ARM64)</a>, extract it to a permanent directory, locate the <code>cfw</code> binary path, and create a desktop shortcut:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">cd</span> ~/.local/share/applications/clash.desktop<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></div></figure>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token punctuation">[</span>Desktop Entry<span class="token punctuation">]</span>
+Type <span class="token operator">=</span> Application
+Name <span class="token operator">=</span> Clash
+Exec <span class="token operator">=</span> /home/unitree/Programs/Clash/cfw --no-sandbox
+<span class="token comment"># Optional: add an icon</span>
+<span class="token comment"># Icon = /home/wty/Pictures/icons/clash.png</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Press the Super (Win) key and search for <code>clash</code> to launch it, upload your config profile, and select a working node.</p>
+<ul>
+<li>Browser traffic: configure <code>Settings -&gt; Network -&gt; Network Proxy -&gt; Manual</code>, setting both HTTP Proxy and HTTPS Proxy to <code>127.0.0.1</code>, Port <code>7890</code>.</li>
+<li>Terminal traffic: <code>export http_proxy=127.0.0.1:7890</code>, <code>export https_proxy=127.0.0.1:7890</code>.</li>
+</ul>
+<p>Enable autostart for Clash:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">mkdir</span> ~/.config/autostart
+<span class="token function">cp</span> ~/.local/share/applications/clash.desktop ~/.config/autostart<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<p>You will then see <code>clash</code> listed in Startup Applications.</p>
+
+    </div>
+</div>
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        Installing Clash Core via CLI
+    </div>
+    <div class='spoiler-content'>
+        <p>Follow <a href="/posts/60686-en/">Configuring Clash Proxy on a Server</a> to install the ARM64 Clash core:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">mkdir</span> Clash  <span class="token comment"># Create directory</span>
+<span class="token builtin class-name">cd</span> Clash
+<span class="token function">wget</span> https://github.com/MetaCubeX/mihomo/releases/download/v1.19.20/mihomo-linux-arm64-v1.19.20.gz
+gunzip mihomo-linux-arm64-v1.19.20.gz
+<span class="token function">chmod</span> +x mihomo-linux-arm64-v1.19.20
+<span class="token function">mv</span> mihomo-linux-arm64-v1.19.20 clash<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Copy your local <code>config.yaml</code> into the same directory and start it with <code>./clash -d .</code> (the default port defined in <code>config.yaml</code> is <code>port: 7890</code>).</p>
+<ul>
+<li>Browser traffic: configure <code>Settings -&gt; Network -&gt; Network Proxy -&gt; Manual</code>, setting both HTTP Proxy and HTTPS Proxy to <code>127.0.0.1</code>, Port <code>7890</code>.</li>
+<li>Terminal traffic: <code>export http_proxy=127.0.0.1:7890</code>, <code>export https_proxy=127.0.0.1:7890</code>.</li>
+</ul>
+<p>Configure autostart with <code>systemd</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">vim</span> /etc/systemd/system/clash.service<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></div></figure>
+<p>Paste the following unit file, updating <code>/home/unitree/Programs/clash_core/clash</code> to the path of your Clash binary:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token punctuation">[</span>Unit<span class="token punctuation">]</span>
+<span class="token assign-left variable">Description</span><span class="token operator">=</span>Mihomo/Clash Daemon
+<span class="token assign-left variable">After</span><span class="token operator">=</span>network.target
+
+<span class="token punctuation">[</span>Service<span class="token punctuation">]</span>
+<span class="token assign-left variable">Type</span><span class="token operator">=</span>simple
+<span class="token assign-left variable">User</span><span class="token operator">=</span>unitree
+<span class="token assign-left variable">WorkingDirectory</span><span class="token operator">=</span>/home/unitree/Programs/clash_core
+<span class="token assign-left variable">ExecStart</span><span class="token operator">=</span>/home/unitree/Programs/clash_core/clash <span class="token parameter variable">-d</span> <span class="token builtin class-name">.</span>
+<span class="token assign-left variable">Restart</span><span class="token operator">=</span>on-failure
+<span class="token assign-left variable">RestartSec</span><span class="token operator">=</span><span class="token number">5</span>
+
+<span class="token punctuation">[</span>Install<span class="token punctuation">]</span>
+<span class="token assign-left variable">WantedBy</span><span class="token operator">=</span>multi-user.target<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+    </div>
+</div>
+<h3 id="installing-cuda-and-pytorch"><a class="markdownIt-Anchor" href="#installing-cuda-and-pytorch"></a> Installing CUDA and PyTorch</h3>
+<p>Because the image does not include CUDA out of the box, install the latest release via APT (as of January 2026, this installs CUDA 12.6 with cuDNN 8):</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">apt</span> update
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> nvidia-jetpack
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> nvidia-cudnn<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>After installation, update your environment variables so <code>nvcc</code> and the CUDA libraries can be found:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># Add to .bashrc or .zshrc</span>
+<span class="token builtin class-name">export</span> <span class="token assign-left variable"><span class="token environment constant">PATH</span></span><span class="token operator">=</span>/usr/local/cuda/bin:<span class="token environment constant">$PATH</span>
+<span class="token builtin class-name">export</span> <span class="token assign-left variable">LD_LIBRARY_PATH</span><span class="token operator">=</span>/usr/local/cuda/lib64:<span class="token variable">$LD_LIBRARY_PATH</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Run <code>jetson_release</code> to inspect the installed CUDA and cuDNN versions:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">❯ jetson_release
+Software part of jetson-stats <span class="token number">4.3</span>.2 - <span class="token punctuation">(</span>c<span class="token punctuation">)</span> <span class="token number">2024</span>, Raffaello Bonghi
+Model: NVIDIA Jetson Orin NX Engineering Reference Developer Kit - Jetpack <span class="token number">6.2</span> <span class="token punctuation">[</span>L4T <span class="token number">36.4</span>.3<span class="token punctuation">]</span>
+NV Power Mode<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span>: MAXN
+Serial Number: <span class="token punctuation">[</span>XXX Show with: jetson_release <span class="token parameter variable">-s</span> XXX<span class="token punctuation">]</span>
+Hardware:
+ - P-Number: p3767-0000
+ - Module: NVIDIA Jetson Orin NX <span class="token punctuation">(</span>16GB <span class="token function">ram</span><span class="token punctuation">)</span>
+Platform:
+ - Distribution: Ubuntu <span class="token number">22.04</span> Jammy Jellyfish
+ - Release: <span class="token number">5.15</span>.148-tegra
+jtop:
+ - Version: <span class="token number">4.3</span>.2
+ - Service: Active
+Libraries:
+ - CUDA: <span class="token number">12.6</span>.68
+ - cuDNN: <span class="token number">9.3</span>.0.75
+ - TensorRT: <span class="token number">10.3</span>.0.30
+ - VPI: <span class="token number">3.2</span>.4
+ - OpenCV: <span class="token number">4.8</span>.0 - with CUDA: NO<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Install the matching prebuilt wheels from <a target="_blank" rel="noopener" href="https://pypi.jetson-ai-lab.io/jp6/cu126:">https://pypi.jetson-ai-lab.io/jp6/cu126:</a> <a target="_blank" rel="noopener" href="https://pypi.jetson-ai-lab.io/jp6/cu126/+f/02f/de421eabbf626/torch-2.9.1-cp310-cp310-linux_aarch64.whl#sha256=02fde421eabbf62633092de30405ea4d917323c55bea22bfd10dfeb1f1023506"><code>torch-2.9.1-cp310-cp310-linux_aarch64.whl</code></a> and <a target="_blank" rel="noopener" href="https://pypi.jetson-ai-lab.io/jp6/cu126/+f/d5b/caaf709f11750/torchvision-0.24.1-cp310-cp310-linux_aarch64.whl#sha256=d5bcaaf709f11750b5bb0f6ec30f37605da2f3d5cb3cd2b0fe5fac2850e08642"><code>torchvision-0.24.1-cp310-cp310-linux_aarch64.whl</code></a>.</p>
+<p>You may also encounter <code>ImportError: libcudss.so.0: cannot open shared object file</code>. Per <a target="_blank" rel="noopener" href="https://forums.developer.nvidia.com/t/pytorch-2-8-0-on-jetson-orin-nano-importerror-libcudss-so-0-not-found/346195/4">nvidia - ImportError: libcudss.so.0 not found</a>, install <a target="_blank" rel="noopener" href="https://developer.nvidia.com/cudss-downloads?target_os=Linux&amp;target_arch=aarch64-jetson&amp;Compilation=Native&amp;Distribution=Ubuntu&amp;target_version=22.04&amp;target_type=deb_local">cuDSS</a> to resolve it.</p>
+<p>Verification snippet from <a target="_blank" rel="noopener" href="https://forums.developer.nvidia.com/t/pytorch-for-jetson/72048">Nvidia - PyTorch for Jetson</a>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">import</span> torch
+print<span class="token punctuation">(</span>torch.__version__<span class="token punctuation">)</span>
+print<span class="token punctuation">(</span><span class="token string">'CUDA available: '</span> + str<span class="token punctuation">(</span>torch.cuda.is_available<span class="token punctuation">(</span><span class="token punctuation">))</span><span class="token punctuation">)</span>
+print<span class="token punctuation">(</span><span class="token string">'cuDNN version: '</span> + str<span class="token punctuation">(</span>torch.backends.cudnn.version<span class="token punctuation">(</span><span class="token punctuation">))</span><span class="token punctuation">)</span>
+a <span class="token operator">=</span> torch.tensor<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token number">1.0</span>, <span class="token number">2.0</span><span class="token punctuation">]</span>, <span class="token assign-left variable">device</span><span class="token operator">=</span><span class="token string">'cuda'</span><span class="token punctuation">)</span>
+print<span class="token punctuation">(</span><span class="token string">'Tensor a = '</span> + str<span class="token punctuation">(</span>a<span class="token punctuation">))</span>
+b <span class="token operator">=</span> torch.randn<span class="token punctuation">(</span><span class="token number">2</span>, <span class="token assign-left variable">device</span><span class="token operator">=</span><span class="token string">'cuda'</span><span class="token punctuation">)</span>
+print<span class="token punctuation">(</span><span class="token string">'Tensor b = '</span> + str<span class="token punctuation">(</span>b<span class="token punctuation">))</span>
+c <span class="token operator">=</span> a + b
+print<span class="token punctuation">(</span><span class="token string">'Tensor c = '</span> + str<span class="token punctuation">(</span>c<span class="token punctuation">))</span>
+
+<span class="token function">import</span> torchvision
+print<span class="token punctuation">(</span>torchvision.__version__<span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h3 id="other-software"><a class="markdownIt-Anchor" href="#other-software"></a> Other Software</h3>
+<p>Everything else is straightforward:</p>
+<ul>
+<li>LAN screen sharing via <code>x11vnc</code> and <code>noVNC</code>: <a href="/posts/47970-en/">NVIDIA Jetson GUI Configuration</a></li>
+<li>VS Code: download the ARM64 <code>.deb</code> from the <a target="_blank" rel="noopener" href="https://code.visualstudio.com/download">official website</a> and install with <code>dpkg -i *.deb</code></li>
+<li>Input method: <a href="/posts/46722-en/">Installing a Chinese Input Method</a></li>
+<li>My terminal config: <a target="_blank" rel="noopener" href="https://github.com/wty-yy/dotfiles">dotfiles</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/unitreerobotics/unitree_sdk2">Unitree-SDK2</a></li>
+<li>Locomotion policy deployment code extracted from <code>unitree_rl_lab</code>: <a target="_blank" rel="noopener" href="https://github.com/wty-yy-mini/unitree_cpp_deploy/">unitree_cpp_deploy</a></li>
+</ul>
+<h3 id="other-errors"><a class="markdownIt-Anchor" href="#other-errors"></a> Other Errors</h3>
+<p>After installing <code>unitree-sdk2</code>, running <code>go2_ctrl</code> from <code>unitree_cpp_deploy</code> failed with <code>error while loading shared libraries: libddsc.so.0</code>. This happens because the dynamic linker does not search <code>/usr/local/lib</code>, where <code>unitree-sdk2</code> installs its libraries. Add <code>/usr/local/lib</code> to <code>ldconfig</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">echo</span> <span class="token string">"/usr/local/lib"</span> <span class="token operator">|</span> <span class="token function">sudo</span> <span class="token function">tee</span> /etc/ld.so.conf.d/usr-local-lib.conf  <span class="token comment"># Add configuration</span>
+<span class="token function">sudo</span> ldconfig  <span class="token comment"># Refresh dynamic linker cache</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<h1 id="g1-flashing-log"><a class="markdownIt-Anchor" href="#g1-flashing-log"></a> G1 Flashing Log</h1>
+<p>Using the official flashing procedure, you first remove the NVMe SSD, place it in an enclosure to flash the <code>.img</code> directly to the drive, reinstall the NVMe SSD, and finally flash the QSPI firmware separately so the system boots cleanly.</p>
+<p>Following the <a target="_blank" rel="noopener" href="https://nvlabs.github.io/GR00T-WholeBodyControl/references/jetpack6.html">GR00T-WBC Doc - G1 JetPack 6 Flashing Guide</a>, download the disk image <code>g1-nx-j6.2.img.bz2</code> and firmware package <code>Jetpack_6.2_nx.tar.bz2</code> from any of these mirrors:</p>
+<ul>
+<li>Unitree Official: <a target="_blank" rel="noopener" href="https://pan.baidu.com/s/1GMs-DE8SSHYTSNIVKsoktw?pwd=7riu">Baidu Netdisk - unitree_imgs</a></li>
+<li>GR00T-WBC Doc: <a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1ho17ectOxi7FbaRFdpAbP4tet8BJWjbm">Google Drive - Jetpack 6.2</a></li>
+<li>My mirror: <a target="_blank" rel="noopener" href="https://huggingface.co/datasets/wty-yy/unitree_flash/tree/main">Huggingface - unitree_flash</a></li>
+</ul>
+<p>After downloading, be sure to verify the <code>md5sum</code> checksums:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">md5sum g1-nx-j6.2.img.bz2
+<span class="token comment"># a7b6fae1247c1ba83fafd61a9c46f7a7  g1-nx-j6.2.img.bz2</span>
+md5sum Jetpack_6.2_nx.tar.bz2
+<span class="token comment"># 4971d36f8fe17d121dcabc98afc1556d  Jetpack_6.2_nx.tar.bz2</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h2 id="removing-the-back-cover-and-nvme-ssd"><a class="markdownIt-Anchor" href="#removing-the-back-cover-and-nvme-ssd"></a> Removing the Back Cover and NVMe SSD</h2>
+<p>Required tools: <strong>M5 hex key (T-handle wrench), T10 Torx screwdriver, and PH0 Phillips screwdriver</strong>—used respectively for the two hex bolts on the handle, the four Torx screws securing the foam padding, and the Phillips screw securing the NVMe SSD. I used a Deli DL3565 repair toolkit for the entire disassembly. Screw locations from the <a target="_blank" rel="noopener" href="https://nvlabs.github.io/GR00T-WholeBodyControl/references/jetpack6.html">Flashing Guide</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Back Cover Screws</th>
+<th>NVMe Screw</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="/figures/robotics/real/go2_g1_flash_image/screws.png" srcset="/img/loading.gif" lazyload alt="screws" /></td>
+<td><img src="/figures/robotics/real/go2_g1_flash_image/ssd.png" srcset="/img/loading.gif" lazyload alt="nvme" /></td>
+</tr>
+</tbody>
+</table>
+<p>When removing the back cover, note that there are two clips at the top and adhesive along the bottom. Pry open from the bottom first, then slide upward to detach the outer shell. The foam inner liner also has adhesive along the bottom and should be peeled off from the bottom up.</p>
+<table>
+<thead>
+<tr>
+<th>Back Cover Removed</th>
+<th>Back Cover Shell</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="/figures/robotics/real/go2_g1_flash_image/back.jpg" srcset="/img/loading.gif" lazyload alt="back" /></td>
+<td><img src="/figures/robotics/real/go2_g1_flash_image/back_shell.jpg" srcset="/img/loading.gif" lazyload alt="back_shell" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="flashing-the-disk-image"><a class="markdownIt-Anchor" href="#flashing-the-disk-image"></a> Flashing the Disk Image</h2>
+<p>Mount the removed NVMe SSD in an external enclosure (I used a UGREEN CM400 M.2 NVMe enclosure rated up to 10 Gbps), connect it to your PC (ideally via a USB 3.0 port), and run:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">lsblk  <span class="token comment"># Check the device name, e.g., /dev/sda on my machine</span>
+<span class="token function">sudo</span> <span class="token function">umount</span> /dev/sda*  <span class="token comment"># Unmount all partitions; there may be several</span>
+<span class="token comment"># If unmounting fails, eject the drive from your file manager</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Flash the <code>.img</code> with:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">bzip2</span> <span class="token parameter variable">-dc</span> g1-nx-j6.2.img.bz2 <span class="token operator">|</span> <span class="token function">sudo</span> <span class="token function">dd</span> <span class="token assign-left variable">of</span><span class="token operator">=</span>/dev/sda <span class="token assign-left variable">bs</span><span class="token operator">=</span>4M <span class="token assign-left variable">status</span><span class="token operator">=</span>progress <span class="token assign-left variable">conv</span><span class="token operator">=</span>fsync<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></div></figure>
+<p>The final output must report <code>(256 GB, 238 GiB) copied</code>. If it stops at <code>(70 GB, 65 GiB) copied</code>, only part of the image was written—usually because the downloaded archive is corrupted. Re-download and reflash until the full capacity is written.</p>
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        bzip2 Decompression Error During Flashing (Corrupted Archive)
+    </div>
+    <div class='spoiler-content'>
+        <figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token number">69914443776</span> bytes <span class="token punctuation">(</span><span class="token number">70</span> GB, <span class="token number">65</span> GiB<span class="token punctuation">)</span> copied, <span class="token number">182</span> s, <span class="token number">384</span> MB/s  
+bzip2: Data integrity error when decompressing.
+	Input <span class="token function">file</span> <span class="token operator">=</span> g1-nx-j6.2.img.bz2, output <span class="token function">file</span> <span class="token operator">=</span> <span class="token punctuation">(</span>stdout<span class="token punctuation">)</span>
+
+It is possible that the compressed file<span class="token punctuation">(</span>s<span class="token punctuation">)</span> have become corrupted.
+You can use the <span class="token parameter variable">-tvv</span> option to <span class="token builtin class-name">test</span> integrity of such files.
+
+You can use the `bzip2recover' program to attempt to recover
+data from undamaged sections of corrupted files.
+
+<span class="token number">70158900000</span> bytes <span class="token punctuation">(</span><span class="token number">70</span> GB, <span class="token number">65</span> GiB<span class="token punctuation">)</span> copied, <span class="token number">182.665</span> s, <span class="token number">384</span> MB/s
+
+<span class="token number">0</span>+14002670 records <span class="token keyword">in</span>
+<span class="token number">0</span>+14002670 records out
+<span class="token number">70158900000</span> bytes <span class="token punctuation">(</span><span class="token number">70</span> GB, <span class="token number">65</span> GiB<span class="token punctuation">)</span> copied, <span class="token number">188.401</span> s, <span class="token number">372</span> MB/s<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+    </div>
+</div>
+<p>Safely eject the drive and reinstall it into the robot:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">sync</span>
+<span class="token comment"># Replace /dev/sda with your device name</span>
+<span class="token function">sudo</span> udisksctl power-off <span class="token parameter variable">-b</span> /dev/sda<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></div></figure>
+<h2 id="flashing-the-firmware"><a class="markdownIt-Anchor" href="#flashing-the-firmware"></a> Flashing the Firmware</h2>
+<p>Connect a USB 3.0 cable with the Type-A end plugged into your PC and the Type-C end plugged into the robot, as shown below:</p>
+<div align='center'><img src="/figures/robotics/real/go2_g1_flash_image/flash_firmware.jpg" srcset="/img/loading.gif" lazyload alt="Type-C port for firmware flashing connected directly to the carrier board" width="50%"/><br>Type-C port for firmware flashing connected directly to the carrier board</div>
+<br>
+<p>Follow <a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1h3Mae8UTdc5ZoJyjZYhsr5e0AurqlyJA">Unitree G1-NX Module Firmware Update Guide.pdf</a> to enter recovery mode:</p>
+<ol>
+<li>Turn on the battery power. Once the LEDs on the NX light up, press and hold both white buttons on the right side simultaneously until one or all LEDs turn off.</li>
+<li>Release the button closer to the robot’s head, wait 2 seconds, then release the other button.</li>
+<li>Verify that only 2 LEDs remain lit, indicating recovery mode.</li>
+</ol>
+<p>Run <code>lsusb</code> on your PC and confirm <code>NVIDIA Corp. APX</code> appears. Then extract the firmware package <code>Jetpack_6.2_nx.tar.bz2</code>, enter <code>Linux_for_Tegra</code>, and run the flash script:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">tar</span> <span class="token parameter variable">-xjvf</span> Jetpack_6.2_nx.tar.bz2  <span class="token comment"># Be sure to use sudo; otherwise rootfs permissions will be wrong and the system will boot to a black screen</span>
+<span class="token builtin class-name">cd</span> Jetpack_6.2_nx/Linux_for_Tegra
+<span class="token function">sudo</span> ./flash_nx_module.sh<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Once it prints <code>success</code>, connect an Ethernet cable directly to the robot, set your PC’s static IP to <code>192.168.123.*</code>, and verify connectivity with <code>ping 192.168.123.164</code>. Connect via <code>ssh unitree@192.168.123.164</code> (password <code>123</code>) or plug in a display directly, then connect to Wi-Fi via the GUI or CLI:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">nmcli device wifi list  <span class="token comment"># List available Wi-Fi networks</span>
+nmcli device wifi connect <span class="token punctuation">[</span>SSID<span class="token punctuation">]</span> password <span class="token punctuation">[</span>PASSWORD<span class="token punctuation">]</span>  <span class="token comment"># Connect to Wi-Fi</span>
+<span class="token function">ifconfig</span>  <span class="token comment"># Check the assigned IP address</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Verify the JetPack release:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">$ <span class="token function">cat</span> /etc/nv_tegra_release 
+<span class="token comment"># R36 (release), REVISION: 4.3, GCID: 38968081, BOARD: generic, EABI: aarch64, DATE: Wed Jan  8 01:49:37 UTC 2025</span>
+<span class="token comment"># KERNEL_VARIANT: oot</span>
+<span class="token assign-left variable">TARGET_USERSPACE_LIB_DIR</span><span class="token operator">=</span>nvidia
+<span class="token assign-left variable">TARGET_USERSPACE_LIB_DIR_PATH</span><span class="token operator">=</span>usr/lib/aarch64-linux-gnu/nvidia<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h2 id="post-flash-setup-2"><a class="markdownIt-Anchor" href="#post-flash-setup-2"></a> Post-Flash Setup</h2>
+<p>Follow <a href="#post-flash-setup">Go2 Flashing Log - Post-Flash Setup</a> to install exFAT support, Clash, CUDA, PyTorch, and other utilities.</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/Robotics/" class="category-chain-item">Robotics</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/Robotics/Real/" class="category-chain-item">Real</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>Flashing JetPack 6.2 on Unitree Go2 and G1 Expansion Docks</div>
+      <div>https://wty-yy.top/posts/30579-en/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>Author</div>
+          <div>wty</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>Posted on</div>
+          <div>January 10, 2026</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>Licensed under</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - Attribution">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+    <div id="giscus" class="giscus"></div>
+    <script type="text/javascript">
+      Fluid.utils.loadComments('#giscus', function() {
+        var options = {"repo":"wty-yy/wty-yy.github.io","repo-id":"MDEwOlJlcG9zaXRvcnkzODk4MDg2MzY=","category":"Announcements","category-id":"DIC_kwDOFzwB_M4C46GK","theme-light":"light","theme-dark":"dark","mapping":"pathname","reactions-enabled":1,"emit-metadata":0,"input-position":"top","lang":"zh-CN","strict":0,"loading":"lazy"};
+        var attributes = {};
+        for (let option in options) {
+          if (!option.startsWith('theme-')) {
+            var key = option.startsWith('data-') ? option : 'data-' + option;
+            attributes[key] = options[option];
+          }
+        }
+        var light = 'light';
+        var dark = 'dark';
+        window.GiscusThemeLight = light;
+        window.GiscusThemeDark = dark;
+        attributes['data-theme'] = document.documentElement.getAttribute('data-user-color-scheme') === 'dark' ? dark : light;
+        for (let attribute in attributes) {
+          var value = attributes[attribute];
+          if (value === undefined || value === null || value === '') {
+            delete attributes[attribute];
+          }
+        }
+        var s = document.createElement('script');
+        s.setAttribute('src', 'https://giscus.app/client.js');
+        s.setAttribute('crossorigin', 'anonymous');
+        for (let attribute in attributes) {
+          s.setAttribute(attribute, attributes[attribute]);
+        }
+        var ss = document.getElementsByTagName('script');
+        var e = ss.length > 0 ? ss[ss.length - 1] : document.head || document.documentElement;
+        e.parentNode.insertBefore(s, e.nextSibling);
+      });
+    </script>
+    <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>Table of Contents</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">Keyword</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    
+<div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> <br> Enjoy sharing! <br> <span id="runtime_span"></span> <script type="text/javascript">function show_runtime(){if(window.__rtTimer)clearTimeout(window.__rtTimer);window.__rtTimer=window.setTimeout(show_runtime,1000);var X=new Date("3/19/2021 00:00:00");var Y=new Date();var T=Y.getTime()-X.getTime();var M=24*60*60*1000;var a=T/M;var A=Math.floor(a);var b=(a-A)*24;var B=Math.floor(b);var c=(b-B)*60;var C=Math.floor(c);var D=Math.floor((c-C)*60);var el=document.getElementById("runtime_span");if(!el)return;if(document.documentElement.getAttribute("data-blog-lang")==="en"){el.textContent="Site uptime: "+A+"d "+B+"h "+C+"m "+D+"s";}else{el.textContent="小站已运行"+A+"天"+B+"小时"+C+"分"+D+"秒";}}show_runtime();</script> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        Views: 
+        <span id="busuanzi_value_site_pv"></span>
+        
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        Visitors: 
+        <span id="busuanzi_value_site_uv"></span>
+        
+      </span>
+    
+    
+
+  
+
+</div>
+
+  
+  
+  
+  <div class="site-summary">
+    <span>共 170 篇文章</span><span class="mx-1">·</span><span>共 52.6 万字</span>
+    <span class="mx-1">|</span>
+    <a href="https://cloud.umami.is/share/0bfYbtyDX4FH3sYt" target="_blank" rel="nofollow noopener">访问统计详情</a>
+  </div>
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.0/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script  src="https://lib.baomitu.com/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.js" ></script>
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.10/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://cn.vercount.one/js" ></script>
+
+
+
+
+  
+<script src="/js/spoiler.js"></script>
+<script src="/js/bilingual.js"></script>
+<script src="//fastly.jsdelivr.net/gh/bynotes/texiao/source/js/caidai.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">Blog works best with JavaScript enabled</div>
+  </noscript>
+</body>
+</html>

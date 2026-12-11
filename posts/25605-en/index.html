@@ -1,0 +1,1743 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="https://s4.ax1x.com/2021/12/22/TQjIaQ.png">
+  <link rel="icon" href="https://s4.ax1x.com/2021/12/22/TQjIaQ.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="wty">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="2026.6.4: Tested RealSense installation on Jetson Orin NX — the SDK version must be pinned to 2.55.1.  This post documents the setup process for the NVIDIA Jetson AGX Orin onboard computer:  Flashing">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Jetson AGX Orin Setup Guide">
+<meta property="og:url" content="https://wty-yy.top/posts/25605-en/index.html">
+<meta property="og:site_name" content="wty&#39;s blog">
+<meta property="og:description" content="2026.6.4: Tested RealSense installation on Jetson Orin NX — the SDK version must be pinned to 2.55.1.  This post documents the setup process for the NVIDIA Jetson AGX Orin onboard computer:  Flashing">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/jetson_agx_orin/AGX_flash_real1.jpg">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/jetson_agx_orin/AGX_flash_real2.jpg">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/jetson_agx_orin/AGX_GUI_flash1.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/jetson_agx_orin/AGX_GUI_flash2.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/jetson_agx_orin/AGX_GUI_flash3.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/jetson_agx_orin/AGX_flash1.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/jetson_agx_orin/AGX_flash2.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/jetson_agx_orin/AGX_flash3.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/jetson_agx_orin/AGX_flash4.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/jetson_agx_orin/AGX_flash5.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/jetson_agx_orin/AGX_flash6.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/jetson_agx_orin/AGX_docker_container_test.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/jetson_agx_orin/AGX_JetPack6.1_UVC_D435i_realsense-viewer.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/jetson_agx_orin/AGX_D435i_ROS2_view.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/jetson_agx_orin/AGX_rs_ros_node_python_cv_show.png">
+<meta property="article:published_time" content="2024-12-29T06:47:35.000Z">
+<meta property="article:modified_time" content="2026-07-04T08:31:43.000Z">
+<meta property="article:author" content="wty">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wty-yy.top/figures/robotics/jetson_agx_orin/AGX_flash_real1.jpg">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+    <style>#toc-body .toc-list-item{display:block;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial;}#toc-body .tocbot-link{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}#toc-body .tocbot-is-collapsed{overflow:hidden;}.markdown-body table th,.markdown-body table td>a{word-break:keep-all;}</style>
+  
+  <title>Jetson AGX Orin Setup Guide - wty&#39;s blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/KaTeX/0.15.2/katex.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/fold_code.css">
+<link rel="stylesheet" href="/css/spoiler.css">
+<link rel="stylesheet" href="/css/bilingual.css">
+<link rel="stylesheet" href="//at.alicdn.com/t/font_3429772_kq6ntj4nzdo.css">
+<link rel="stylesheet" href="//fastly.jsdelivr.net/gh/bynotes/texiao/source/css/toubudaziji.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"wty-yy.top","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":false,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":"843a38ffdc8864dd30e250b723a1a8ca","google":null,"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":"https://cloud.umami.is/script.js","website_id":"5067d511-aff8-431a-9490-1832615d5000","domains":"wty-yy.top,www.wty-yy.top,wty-yy.github.io","start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null,"enable":true,"share_url":"https://cloud.umami.is/share/0bfYbtyDX4FH3sYt"},"gtag":null,"woyaola":null,"cnzz":null},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+
+  <link rel="alternate" hreflang="zh-CN" href="https://wty-yy.top/posts/25605/">
+  <link rel="alternate" hreflang="en" href="https://wty-yy.top/posts/25605-en/">
+  <link rel="alternate" hreflang="x-default" href="https://wty-yy.top/posts/25605/">
+
+
+  <script id="bilingual-config" type="application/json">{"pageType":"post","pageLang":"en","showNavToggle":true,"pair":{"zhUrl":"/posts/25605/","enUrl":"/posts/25605-en/"},"mapUrl":null}</script>
+
+
+  <script>document.documentElement.lang='en';document.documentElement.setAttribute('data-blog-lang','en');try{localStorage.setItem('blog_lang','en');}catch(e){}</script>
+<!-- Umami Analytics -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="5067d511-aff8-431a-9490-1832615d5000" data-domains="wty-yy.top,www.wty-yy.top,wty-yy.github.io"></script>
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/katex@0.11.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 6.3.0"><script src="/assets/js/DPlayer.min.js"></script></head>
+
+
+<body>
+  
+
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Home</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>Home</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>Archives</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>Categories</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>Tags</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>About</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/" target="_self">
+                <i class="iconfont icon-link-fill"></i>
+                <span>Links</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-books"></i>
+                <span>文档</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/18857/" target="_self">
+                    
+                    <span>模板&dotfiles</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/64648/" target="_self">
+                    
+                    <span>常用命令及函数</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/57899/" target="_self">
+                    
+                    <span>算法总结</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/20023/" target="_self">
+                    
+                    <span>Linux杂记</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>Home</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>Archives</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>Categories</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>Tags</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>About</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/links/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-link-fill"></i>
+                  <span>Links</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            
+            <div class="col-12 mobile-grid-group-header">
+              <i class="iconfont icon-books"></i>
+              <span>文档</span>
+            </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/18857/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>模板&dotfiles</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/64648/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>常用命令及函数</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/57899/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>算法总结</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/20023/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>Linux杂记</span>
+                  </div>
+                </a>
+              </div>
+            
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>Search</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="Light"
+               data-label-dark="Dark">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">Dark</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://s4.ax1x.com/2021/12/22/TQOxyT.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="Jetson AGX Orin Setup Guide"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2024-12-29 14:47" pubdate>
+          December 29, 2024 pm
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          28k words
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          236 mins
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> views
+        </span>
+        
+
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">Jetson AGX Orin Setup Guide</h1>
+            
+              <p id="updated-time" class="note note-info" style="">
+                
+                  
+                    <!-- compatible with older versions-->
+                    最新更新于: July 4, 2026 4:31 PM
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p>2026.6.4: Tested RealSense installation on Jetson Orin NX — the SDK version must be pinned to 2.55.1.</p>
+</blockquote>
+<p>This post documents the setup process for the NVIDIA Jetson AGX Orin onboard computer:</p>
+<ol>
+<li>Flashing a newer JetPack release using the SDK Manager Docker image (JetPack 5.x recognizes devices with an IMU out of the box, whereas 6.x requires the UVC backend and cannot natively recognize IMU-equipped devices).</li>
+</ol>
+<h2 id="flashing-with-sdk-manager"><a class="markdownIt-Anchor" href="#flashing-with-sdk-manager"></a> Flashing with SDK Manager</h2>
+<blockquote>
+<p>Reference: <a target="_blank" rel="noopener" href="https://blog.yanjingang.com/?p=9092">Yan Jingang’s Blog - NVIDIA Jetson AGX Orin System Flashing</a></p>
+</blockquote>
+<p>You will need a 12V DC power cable to power the AGX Orin, along with another host computer with Docker installed for flashing. Connect the cables as shown below:</p>
+<table>
+<thead>
+<tr>
+<th>Connect to the host PC first (white cable)</th>
+<th>Then connect power</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="/figures/robotics/jetson_agx_orin/AGX_flash_real1.jpg" srcset="/img/loading.gif" lazyload alt="img1" /></td>
+<td><img src="/figures/robotics/jetson_agx_orin/AGX_flash_real2.jpg" srcset="/img/loading.gif" lazyload alt="img1" /></td>
+</tr>
+<tr>
+<td>If the display boots into the desktop, the board did not enter recovery mode. Shut it down, unplug the DC power cable, hold down the <strong>middle button</strong>, and plug the power cable back in. Release the button once you confirm the screen stays off. Run <code>lsusb</code> on the host PC — seeing <code>NVIDIA Corp. APX</code> confirms the board has entered Force Recovery Mode.</td>
+<td>If you do not have a 12V DC power cable, you can also power the board using a USB Type-C power cable plugged into the Type-C port directly above the DC jack.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gui-installation"><a class="markdownIt-Anchor" href="#gui-installation"></a> GUI Installation</h3>
+<p>Go to the <a target="_blank" rel="noopener" href="https://developer.nvidia.com/sdk-manager">SDK Manager download page</a>, click <code>.deb Ubuntu</code> to download it, and install it on your host machine. After installation, run <code>sdkmanager</code> in a terminal to open the GUI (if it fails to launch, try <code>sdkmanager --no-sandbox</code>).</p>
+<table>
+<thead>
+<tr>
+<th>STEP01</th>
+<th>STEP02</th>
+<th>STEP03</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="/figures/robotics/jetson_agx_orin/AGX_GUI_flash1.png" srcset="/img/loading.gif" lazyload alt="img1" /></td>
+<td><img src="/figures/robotics/jetson_agx_orin/AGX_GUI_flash2.png" srcset="/img/loading.gif" lazyload alt="img2" /></td>
+<td><img src="/figures/robotics/jetson_agx_orin/AGX_GUI_flash3.png" srcset="/img/loading.gif" lazyload alt="img3" /></td>
+</tr>
+<tr>
+<td>Connect the AGX and select the target JetPack version</td>
+<td>Select the components to install</td>
+<td>Set the username and password to start flashing</td>
+</tr>
+</tbody>
+</table>
+<h3 id="docker-cli-installation-recommended"><a class="markdownIt-Anchor" href="#docker-cli-installation-recommended"></a> Docker CLI Installation (Recommended)</h3>
+<blockquote>
+<p>Because my host machine runs Ubuntu 24.04, it cannot natively install JetPack 6.2.1 or 5.1.4, so the Docker image must be used instead (6.2.1 is the latest version supported on NVIDIA AGX/Nano; 7.x is no longer supported).</p>
+</blockquote>
+<p>Go to the <a target="_blank" rel="noopener" href="https://developer.nvidia.com/sdk-manager">SDK Manager download page</a> and download the Docker image: Ubuntu 18.04 (or 20.04) can install JetPack 5.x, while Ubuntu 22.04 can install JetPack 6.2.1. Once downloaded, load the image and retag it as <code>sdkmanager</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">docker</span> load <span class="token parameter variable">-i</span> sdkmanager-<span class="token punctuation">[</span>version<span class="token punctuation">]</span>-Ubuntu_18.04_docker.tar.gz
+<span class="token function">docker</span> tag sdkmanager:<span class="token punctuation">[</span>version<span class="token punctuation">]</span>-Ubuntu_18.04 sdkmanager:latest<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<p>Following the <a target="_blank" rel="noopener" href="https://docs.nvidia.com/sdk-manager/docker-containers/index.html">SDK Manager - Docker Images</a> guide, run the command below to install JetPack <code>5.1.4</code>. If you are using a different Jetson model, replace <code>--target JETSON_AGX_ORIN_TARGETS</code> with the matching target (see <a target="_blank" rel="noopener" href="https://docs.nvidia.com/sdk-manager/system-requirements/index.html#target-device">SDK Manager - target-device</a> for all supported targets, and <a target="_blank" rel="noopener" href="https://developer.nvidia.com/embedded/jetson-linux-archive">Jetson Linux Archive</a> for compatible release versions per Jetson board):</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">docker</span> run <span class="token parameter variable">-it</span> <span class="token parameter variable">--privileged</span> <span class="token punctuation">\</span>
+    <span class="token parameter variable">-v</span> /dev/bus/usb:/dev/bus/usb/ <span class="token parameter variable">-v</span> /dev:/dev <span class="token parameter variable">-v</span> /media/<span class="token environment constant">$USER</span>:/media/nvidia:slave <span class="token punctuation">\</span>
+    <span class="token parameter variable">-v</span> ~/nvidia/sdkmanager_data:/home/nvidia/Downloads/nvidia <span class="token punctuation">\</span>
+    <span class="token parameter variable">--name</span> JetPack_AGX_Orin_Devkit <span class="token parameter variable">--network</span> <span class="token function">host</span> <span class="token punctuation">\</span>
+    sdkmanager <span class="token parameter variable">--cli</span> <span class="token parameter variable">--action</span> <span class="token function">install</span> --login-type devzone <span class="token punctuation">\</span>
+    <span class="token parameter variable">--product</span> Jetson --target-os Linux <span class="token parameter variable">--version</span> <span class="token number">5.1</span>.4 <span class="token punctuation">\</span>
+    <span class="token parameter variable">--target</span> JETSON_AGX_ORIN_TARGETS <span class="token parameter variable">--flash</span> <span class="token parameter variable">--license</span> accept <span class="token punctuation">\</span>
+    --stay-logged-in <span class="token boolean">true</span> --collect-usage-data <span class="token builtin class-name">enable</span> --exit-on-finish<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<blockquote>
+<p>Compared with the official command, <code>-v ~/nvidia/sdkmanager_data:/home/nvidia/Downloads/nvidia</code> is added to mount the download directory onto the host so files do not have to be downloaded again.</p>
+</blockquote>
+<p>This phase consists of two main steps: downloading components and flashing the Ubuntu OS.</p>
+<table>
+<thead>
+<tr>
+<th>Components download automatically; choose to start flashing</th>
+<th>Set the username and password; keep other defaults</th>
+<th>Flashing the OS; wait for completion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="/figures/robotics/jetson_agx_orin/AGX_flash1.png" srcset="/img/loading.gif" lazyload alt="img1" /></td>
+<td><img src="/figures/robotics/jetson_agx_orin/AGX_flash2.png" srcset="/img/loading.gif" lazyload alt="img2" /></td>
+<td><img src="/figures/robotics/jetson_agx_orin/AGX_flash3.png" srcset="/img/loading.gif" lazyload alt="img3" /></td>
+</tr>
+</tbody>
+</table>
+<p>Once OS flashing finishes, the display will turn on. Log in to Ubuntu with your username and password, connect the Jetson to the same LAN as the host PC (a mobile hotspot also works), and proceed to the second stage of installation.</p>
+<table>
+<thead>
+<tr>
+<th>Select Install, choose Ethernet cable and IPv4, then enter the AGX IP</th>
+<th>Stage 2 installs automatically (CUDA, containers, etc.)</th>
+<th>Installation complete!</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="/figures/robotics/jetson_agx_orin/AGX_flash4.png" srcset="/img/loading.gif" lazyload alt="img4" /></td>
+<td><img src="/figures/robotics/jetson_agx_orin/AGX_flash5.png" srcset="/img/loading.gif" lazyload alt="img5" /></td>
+<td><img src="/figures/robotics/jetson_agx_orin/AGX_flash6.png" srcset="/img/loading.gif" lazyload alt="img6" /></td>
+</tr>
+</tbody>
+</table>
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        Saving the Container as an Image (Not Recommended — 78.1 GB Image Size)
+    </div>
+    <div class='spoiler-content'>
+        <p>After installation finishes, you can commit the container with its downloaded files as a Docker image:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">docker</span> commit JetPack_AGX_Orin_Devkit  jetpack_agx_orin_devkit:5.1.4_flash<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></div></figure>
+<p>The next time you need to flash, simply launch that saved image:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">docker</span> run <span class="token parameter variable">-it</span> <span class="token parameter variable">--rm</span> <span class="token parameter variable">--privileged</span> <span class="token parameter variable">-v</span> /dev/bus/usb:/dev/bus/usb/ jetpack_agx_orin_devkit:5.1.4_flash<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></div></figure>
+    </div>
+</div>
+<h2 id="initial-setup"><a class="markdownIt-Anchor" href="#initial-setup"></a> Initial Setup</h2>
+<ol>
+<li>If you have added an SSD, mount it manually — see <a href="/posts/64648-en/">Common Commands &amp; Functions - Linux - Formatting and Mounting Drives</a>.</li>
+<li>Configure Docker:
+<ul>
+<li>Update user permissions — see <a href="/posts/51856-en/">Docker Installation &amp; Common Commands - Installing Docker</a>.</li>
+<li>If you installed an SSD, it is strongly recommended to move Docker’s storage directory onto the SSD since the onboard system storage is only 64 GB — see <a href="/posts/51856-en/">Docker Installation &amp; Common Commands - Moving Docker Storage</a>.</li>
+<li>Configure a proxy — see <a href="/posts/51856-en/">Docker Installation &amp; Common Commands - Proxy Acceleration</a>.</li>
+</ul>
+</li>
+<li>Install the Fcitx5 Chinese input method and adjust its appearance/font size on Ubuntu 22.04+ — see <a href="/posts/46722-en/">Configuring Ubuntu from Scratch - Installing Chinese Input Method</a>.</li>
+<li>Set up a Clash desktop shortcut and autostart — see <a href="/posts/46722-en/">Configuring Ubuntu from Scratch - Clash Installation, Shortcut, and Autostart</a>.</li>
+<li>Network configuration: if the AGX needs a direct Ethernet connection to another host, configure a static IP — see <a href="/posts/1797-en/">Leju Kuavo Robot Host Computer Static Network Configuration</a>.</li>
+<li>Web-based VNC GUI — see <a href="/posts/47970-en/">Hardware-Accelerated Headless Screen Sharing on Linux - NVIDIA Jetson GUI Setup</a>.</li>
+<li>Install <code>jtop</code> to monitor GPU utilization: <figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> python3-pip
+<span class="token function">sudo</span> pip3 <span class="token function">install</span> <span class="token parameter variable">-U</span> jetson-stats
+jtop  <span class="token comment"># Similar to nvitop</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></div></figure>
+Under the sixth tab (<code>CTRL</code>) at the bottom of <code>jtop</code>, you can adjust the power mode — setting it to maximum power (<code>MAXN</code>) is recommended.</li>
+</ol>
+<p>If <code>sudo apt update</code> reports an invalid Docker repository error, simply remove the repository file with <code>sudo rm /etc/apt/sources.list.d/docker.list</code> and re-run the update (since you will not need to upgrade Docker separately, removing this repository has no downside).</p>
+<h3 id="verifying-cuda-availability-in-docker-containers"><a class="markdownIt-Anchor" href="#verifying-cuda-availability-in-docker-containers"></a> Verifying CUDA Availability in Docker Containers</h3>
+<h4 id="jetson-containers"><a class="markdownIt-Anchor" href="#jetson-containers"></a> jetson-containers</h4>
+<p><a target="_blank" rel="noopener" href="https://github.com/dusty-nv/jetson-containers">GitHub - jetson-containers</a> provides a wide collection of Dockerfiles along with preconfigured build commands that work out of the box by following the documentation. Their L4T tag naming convention is:</p>
+<ul>
+<li><code>r32</code>: requires at least <code>JetPack 4.*</code></li>
+<li><code>r35</code>: requires at least <code>JetPack 5.*</code></li>
+<li><code>r36</code>: requires at least <code>JetPack 6.*</code></li>
+</ul>
+<p>Here is a recommended prebuilt image from the repository:</p>
+<ul>
+<li>Ubuntu 22.04, CUDA 12.2, TensorRT, onnxruntime: <code>docker pull dustynv/onnxruntime:r36.2.0</code></li>
+</ul>
+<p>Building on top of that image and following <a target="_blank" rel="noopener" href="https://forums.developer.nvidia.com/t/pytorch-for-jetson/72048">PyTorch for Jetson</a>, I installed <code>PyTorch 2.3</code> and <code>torchvision 0.18</code> from pip wheels:</p>
+<ul>
+<li><code>docker pull wtyyy/jetson:cuda12.2-torch-torchvision-onnxruntime-ubuntu22.04</code><br />
+Launch command:</li>
+</ul>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">docker</span> run <span class="token parameter variable">-it</span> <span class="token punctuation">\</span>
+    <span class="token parameter variable">--name</span> cuda <span class="token punctuation">\</span>
+    <span class="token parameter variable">--runtime</span><span class="token operator">=</span>nvidia <span class="token punctuation">\</span>
+    <span class="token parameter variable">--net</span><span class="token operator">=</span>host <span class="token punctuation">\</span>
+    wtyyy/jetson:cuda12.2-torch-torchvision-onnxruntime-ubuntu22.04 <span class="token function">bash</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Run the test scripts to verify everything works:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">cd</span> ~/Coding/tests
+python3 test_onnx.py
+python3 test_onnx2.py
+python3 test_torch.py
+python3 test_torchvision.py<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h4 id="runtime-driver-container-only"><a class="markdownIt-Anchor" href="#runtime-driver-container-only"></a> Runtime Driver Container Only</h4>
+<p>Run <code>nvidia-smi</code> in the terminal to check the maximum supported CUDA version. For example, on JetPack 6.2.1 the available CUDA version is 12.6. Search for <code>l4t</code> on the <a target="_blank" rel="noopener" href="https://catalog.ngc.nvidia.com/containers?filters=&amp;orderBy=weightPopularDESC&amp;query=&amp;page=&amp;pageSize=">NVIDIA NGC Container Registry (nvcr.io)</a> to find <a target="_blank" rel="noopener" href="https://catalog.ngc.nvidia.com/orgs/nvidia/containers/l4t-cuda"><code>NVIDIA L4T CUDA</code></a>, then open the <strong>Tags</strong> tab to pick the matching tag (e.g., <code>12.6.11-runtime</code>). Pull and start the container:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">docker</span> pull nvcr.io/nvidia/l4t-cuda:12.6.11-runtime
+<span class="token function">docker</span> run <span class="token parameter variable">--name</span> cuda <span class="token parameter variable">--runtime</span><span class="token operator">=</span>nvidia <span class="token parameter variable">-it</span> nvcr.io/nvidia/l4t-cuda:12.6.11-runtime
+<span class="token comment"># Inside the container, verify that the GPU is detected (output as shown below means success)</span>
+nvidia-smi<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p><img src="/figures/robotics/jetson_agx_orin/AGX_docker_container_test.png" srcset="/img/loading.gif" lazyload alt="Container CUDA test" /></p>
+<h4 id="installing-pytorch-cuda-and-cudnn"><a class="markdownIt-Anchor" href="#installing-pytorch-cuda-and-cudnn"></a> Installing PyTorch, CUDA, and cuDNN</h4>
+<p>Per <a target="_blank" rel="noopener" href="https://docs.nvidia.com/deeplearning/frameworks/install-pytorch-jetson-platform-release-notes/pytorch-jetson-rel.html">NVIDIA - PyTorch for Jetson Platform</a>, the <code>igpu</code> tags under <a target="_blank" rel="noopener" href="https://catalog.ngc.nvidia.com/orgs/nvidia/containers/pytorch">nvcr.io - PyTorch</a> are built specifically for Jetson devices — simply pull the tag matching your JetPack version.</p>
+<h2 id="realsense-sdk-ros-installation"><a class="markdownIt-Anchor" href="#realsense-sdk-ros-installation"></a> RealSense SDK &amp; ROS Installation</h2>
+<h3 id="jetpack-5x"><a class="markdownIt-Anchor" href="#jetpack-5x"></a> JetPack 5.x</h3>
+<p>Follow the official installation guide directly: <a target="_blank" rel="noopener" href="https://github.com/IntelRealSense/librealsense/blob/master/doc/installation_jetson.md#4-install-with-debian-packages"><code>4. Install with Debian Packages</code></a>.<br />
+Once installed, run <code>realsense-viewer</code> and plug in the camera to view the live streams (the IMU is recognized as well).</p>
+<h3 id="jetpack-6x-universal-method"><a class="markdownIt-Anchor" href="#jetpack-6x-universal-method"></a> JetPack 6.x (Universal Method)</h3>
+<blockquote>
+<p>Because this approach does not depend on rebuilding the Linux kernel, it works on virtually any Linux device and is the recommended installation method.</p>
+</blockquote>
+<p>According to an official RealSense support response (<a target="_blank" rel="noopener" href="https://support.intelrealsense.com/hc/en-us/community/posts/31576776977427-cannot-connect-D455-on-jetson-agx-orin">thread</a>), IMU-equipped RealSense cameras expose HID interfaces that require a MIPI driver. Installing <a target="_blank" rel="noopener" href="https://github.com/IntelRealSense/realsense_mipi_platform_driver">realsense_mipi_platform_driver</a> is notoriously difficult and virtually undocumented, making it nearly impossible to get working.</p>
+<p>Further down the thread, there is a <a target="_blank" rel="noopener" href="https://support.intelrealsense.com/hc/en-us/community/posts/31576776977427/comments/31683171974419">much cleaner workaround</a>: build <code>librealsense</code> with the UVC backend based on <a target="_blank" rel="noopener" href="https://github.com/IntelRealSense/librealsense/blob/master/doc/libuvc_installation.md">libuvc_installation.md</a>, which resolves the issue in just a few commands:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">wget</span> https://github.com/IntelRealSense/librealsense/raw/master/scripts/libuvc_installation.sh
+<span class="token function">chmod</span> +x ./libuvc_installation.sh
+
+<span class="token comment"># Before running the installer, use all CPU cores for faster compilation</span>
+<span class="token function">vim</span> libuvc_installation.sh
+<span class="token comment"># Find make -j2 near the third-to-last line and change it to:</span>
+<span class="token function">make</span> -j<span class="token variable"><span class="token variable">$(</span>nproc<span class="token variable">)</span></span>
+<span class="token comment"># Recommended: also install pyrealsense2 (for the system default Python; if using Conda, install via pip install pyrealsense2 instead)</span>
+<span class="token comment"># Find sudo apt-get install git cmake libssl-dev freeglut3-dev libusb-1.0-0-dev pkg-config libgtk-3-dev unzip -y and change it to:</span>
+<span class="token function">sudo</span> <span class="token function">apt-get</span> <span class="token function">install</span> <span class="token function">git</span> cmake libssl-dev freeglut3-dev libusb-1.0-0-dev pkg-config libgtk-3-dev <span class="token function">unzip</span> python3-dev python3-pip libudev-dev <span class="token parameter variable">-y</span>
+<span class="token comment"># Find cmake ../ -DFORCE_LIBUVC=true -DCMAKE_BUILD_TYPE=release and change it to:</span>
+<span class="token comment"># Here /usr/bin/python3 is the default system Python 3 path, and RSUSB_BACKEND is more stable than libuvc</span>
+cmake <span class="token punctuation">..</span>/ <span class="token parameter variable">-DFORCE_RSUSB_BACKEND</span><span class="token operator">=</span>ON <span class="token parameter variable">-DCMAKE_BUILD_TYPE</span><span class="token operator">=</span>release <span class="token parameter variable">-DBUILD_PYTHON_BINDINGS:BOOL</span><span class="token operator">=</span>true <span class="token parameter variable">-DPYTHON_EXECUTABLE</span><span class="token operator">=</span>/usr/bin/python3
+<span class="token comment"># Save and exit</span>
+<span class="token comment"># Start installation</span>
+./libuvc_installation.sh<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>In testing on both Jetson Orin NX and x86 hosts, the <code>libuvc</code> backend threw errors whenever the Motion Module was enabled, whereas switching to the <code>rsusb</code> backend worked reliably. Therefore, the CMake flag was updated to <code>-DFORCE_RSUSB_BACKEND=ON</code>.</p>
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        Modified libuvc_installation.sh
+    </div>
+    <div class='spoiler-content'>
+        <figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token shebang important">#!/bin/bash -xe</span>
+
+<span class="token comment">#Locally suppress stderr to avoid raising not relevant messages</span>
+<span class="token builtin class-name">exec</span> <span class="token operator"><span class="token file-descriptor important">3</span>></span><span class="token file-descriptor important">&amp;2</span>
+<span class="token builtin class-name">exec</span> <span class="token operator"><span class="token file-descriptor important">2</span>></span> /dev/null
+<span class="token assign-left variable">con_dev</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">ls</span> /dev/video* <span class="token operator">|</span> <span class="token function">wc</span> <span class="token parameter variable">-l</span><span class="token variable">)</span></span>
+<span class="token builtin class-name">exec</span> <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;3</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">[</span> <span class="token variable">$con_dev</span> <span class="token parameter variable">-ne</span> <span class="token number">0</span> <span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token keyword">then</span>
+	<span class="token builtin class-name">echo</span> <span class="token parameter variable">-e</span> <span class="token string">"<span class="token entity" title="\e">\e</span>[32m"</span>
+	<span class="token builtin class-name">read</span> <span class="token parameter variable">-p</span> <span class="token string">"Remove all RealSense cameras attached. Hit any key when ready"</span>
+	<span class="token builtin class-name">echo</span> <span class="token parameter variable">-e</span> <span class="token string">"<span class="token entity" title="\e">\e</span>[0m"</span>
+<span class="token keyword">fi</span>
+
+lsb_release <span class="token parameter variable">-a</span>
+<span class="token builtin class-name">echo</span> <span class="token string">"Kernel version <span class="token variable"><span class="token variable">$(</span><span class="token function">uname</span> <span class="token parameter variable">-r</span><span class="token variable">)</span></span>"</span>
+<span class="token function">sudo</span> <span class="token function">apt-get</span> update
+<span class="token builtin class-name">cd</span> ~/
+<span class="token function">sudo</span> <span class="token function">rm</span> <span class="token parameter variable">-rf</span> ./librealsense_build
+<span class="token function">mkdir</span> librealsense_build <span class="token operator">&amp;&amp;</span> <span class="token builtin class-name">cd</span> librealsense_build
+
+<span class="token keyword">if</span> <span class="token punctuation">[</span> <span class="token variable"><span class="token variable">$(</span><span class="token function">sudo</span> <span class="token function">swapon</span> <span class="token parameter variable">--show</span> <span class="token operator">|</span> <span class="token function">wc</span> <span class="token parameter variable">-l</span><span class="token variable">)</span></span> <span class="token parameter variable">-eq</span> <span class="token number">0</span> <span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token keyword">then</span>
+	<span class="token builtin class-name">echo</span> <span class="token string">"No swapon - setting up 1Gb swap file"</span>
+	<span class="token function">sudo</span> fallocate <span class="token parameter variable">-l</span> 2G /swapfile
+	<span class="token function">sudo</span> <span class="token function">chmod</span> <span class="token number">600</span> /swapfile
+	<span class="token function">sudo</span> <span class="token function">mkswap</span> /swapfile
+	<span class="token function">sudo</span> <span class="token function">swapon</span> /swapfile
+	<span class="token function">sudo</span> <span class="token function">swapon</span> <span class="token parameter variable">--show</span>
+<span class="token keyword">fi</span>
+
+<span class="token builtin class-name">echo</span> Installing Librealsense-required dev packages
+<span class="token function">sudo</span> <span class="token function">apt-get</span> <span class="token function">install</span> <span class="token function">git</span> cmake libssl-dev freeglut3-dev libusb-1.0-0-dev pkg-config libgtk-3-dev <span class="token function">unzip</span> python3-dev python3-pip libudev-dev <span class="token parameter variable">-y</span>
+<span class="token function">rm</span> <span class="token parameter variable">-f</span> ./master.zip
+
+<span class="token function">wget</span> https://github.com/realsenseai/librealsense/archive/master.zip
+<span class="token function">unzip</span> ./master.zip <span class="token parameter variable">-d</span> <span class="token builtin class-name">.</span>
+<span class="token builtin class-name">cd</span> ./librealsense-master
+
+<span class="token builtin class-name">echo</span> Install udev-rules
+<span class="token function">sudo</span> <span class="token function">cp</span> config/99-realsense-libusb.rules /etc/udev/rules.d/ 
+<span class="token function">sudo</span> <span class="token function">cp</span> config/99-realsense-d4xx-mipi-dfu.rules /etc/udev/rules.d/
+<span class="token function">sudo</span> udevadm control --reload-rules <span class="token operator">&amp;&amp;</span> <span class="token function">sudo</span> udevadm trigger 
+<span class="token function">mkdir</span> build <span class="token operator">&amp;&amp;</span> <span class="token builtin class-name">cd</span> build
+cmake <span class="token punctuation">..</span>/ <span class="token parameter variable">-DFORCE_RSUSB_BACKEND</span><span class="token operator">=</span>ON <span class="token parameter variable">-DCMAKE_BUILD_TYPE</span><span class="token operator">=</span>release <span class="token parameter variable">-DBUILD_PYTHON_BINDINGS:BOOL</span><span class="token operator">=</span>true <span class="token parameter variable">-DPYTHON_EXECUTABLE</span><span class="token operator">=</span>/usr/bin/python3
+<span class="token function">make</span> -j<span class="token variable"><span class="token variable">$(</span>nproc<span class="token variable">)</span></span>
+<span class="token function">sudo</span> <span class="token function">make</span> <span class="token function">install</span>
+<span class="token builtin class-name">echo</span> <span class="token parameter variable">-e</span> <span class="token string">"<span class="token entity" title="\e">\e</span>[92m<span class="token entity" title="\n">\n</span><span class="token entity" title="\e">\e</span>[1mLibrealsense script completed.<span class="token entity" title="\n">\n</span><span class="token entity" title="\e">\e</span>[0m"</span>
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+    </div>
+</div>
+<p><strong>Reading the D435i IMU:</strong> If <code>realsense-viewer</code> still fails with errors whenever you enable the IMU stream, downgrade the camera firmware to the lowest version supported by your camera model (see <a target="_blank" rel="noopener" href="https://github.com/IntelRealSense/librealsense/issues/13130#issuecomment-2225099648">this comment in “D455 Errors when activating imu stream in rs-viewer”</a>). The steps are straightforward: find the minimum supported firmware for your model on <a target="_blank" rel="noopener" href="https://dev.realsenseai.com/docs/firmware-releases-d400">Firmware releases D400</a> — for my D435i, that is <a target="_blank" rel="noopener" href="https://dev.realsenseai.com/wp-content/uploads/2020/08/D400_Series_Production_FW_5_12_7_100.zip?_ga=2.41355745.2140590151.1735553428-1109731474.1735553428">Version-5_12_7_100</a> — download and extract the <code>*.bin</code> file, and flash it with the <a target="_blank" rel="noopener" href="https://dev.realsenseai.com/docs/firmware-update-tool">Firmware Update Tool</a> (installed automatically alongside <code>librealsense</code>):</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">rs-fw-update  <span class="token comment"># Check the firmware version of the connected camera</span>
+rs-fw-update <span class="token parameter variable">-f</span> Signed_Image_UVC_5_12_7_100.bin  <span class="token comment"># Flash the firmware</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<p>After flashing completes, run <code>realsense-viewer</code> and plug in the camera to view the streams 🥰 (the IMU works too!).<br />
+<img src="/figures/robotics/jetson_agx_orin/AGX_JetPack6.1_UVC_D435i_realsense-viewer.png" srcset="/img/loading.gif" lazyload alt="realsense-viewer displaying the D435i connected via the UVC backend on JetPack 6.1" /></p>
+<h3 id="launching-the-realsense-camera-node-in-ros-2"><a class="markdownIt-Anchor" href="#launching-the-realsense-camera-node-in-ros-2"></a> Launching the RealSense Camera Node in ROS 2</h3>
+<p>I installed ROS 2 Humble by following the official <a target="_blank" rel="noopener" href="https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html">Ubuntu-Install-Debs</a> guide.</p>
+<p>After installing ROS 2, per <a target="_blank" rel="noopener" href="https://github.com/IntelRealSense/realsense-ros/issues/3075#issuecomment-2082810453">this comment in “No RealSense devices were found!”</a>, <code>realsense-ros</code> must be compiled from source for the camera to be detected. Follow <strong>Step 3, Option 2</strong> in the official <a target="_blank" rel="noopener" href="https://github.com/IntelRealSense/realsense-ros?tab=readme-ov-file#installation-on-ubuntu">realsense-ros Ubuntu installation guide</a>.</p>
+<blockquote>
+<p>Install colcon: <code>sudo apt install python3-colcon-common-extensions</code><br />
+If <code>sudo rosdep init</code> throws a timeout error, see <a target="_blank" rel="noopener" href="https://blog.csdn.net/wohu1104/article/details/126337787">CSDN - Fixing “rosdep update — The read operation timed out”</a> (prepend a proxy URL to every <code>raw.githubusercontent.com</code> reference).</p>
+</blockquote>
+<p>Once everything is installed, stop sourcing <code>/opt/ros/humble/setup.sh</code> directly — instead, run <code>source /home/$&#123;USER&#125;/ros2_ws/install/setup.sh</code> to load your ROS 2 environment.</p>
+<blockquote>
+<p>As discussed on <a target="_blank" rel="noopener" href="https://www.reddit.com/r/ROS/comments/mp6fe8/if_i_use_ros2_built_from_source_can_i_use_sudo/">Reddit - If I use ros2 built from source, can I use “sudo apt install ros-distro-package” to install packages??</a>, ROS 2 does not install custom source-built packages into the root <code>/opt/ros</code> tree; sourcing <code>ros2_ws/install/setup.sh</code> initializes both the base ROS 2 environment and your custom packages.</p>
+</blockquote>
+<p>Open three terminals and run the following commands respectively:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">ros2 run realsense2_camera realsense2_camera_node  <span class="token comment"># Launch the camera node</span>
+rviz2  <span class="token comment"># Launch rviz2 to inspect the camera feed and depth cloud</span>
+ros2 topic <span class="token builtin class-name">echo</span> /camera/camera/accel/sample  <span class="token comment"># Inspect IMU acceleration messages</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>In <code>rviz2</code>, add the display panels shown on the left below (click <strong>Add</strong>) and select the corresponding topics to view the output 🥳:</p>
+<p><img src="/figures/robotics/jetson_agx_orin/AGX_D435i_ROS2_view.png" srcset="/img/loading.gif" lazyload alt="Viewing ROS 2 D435i camera topics in rviz2" /></p>
+<h2 id="running-yolov11-object-detection-on-the-ros-camera-node"><a class="markdownIt-Anchor" href="#running-yolov11-object-detection-on-the-ros-camera-node"></a> Running YOLOv11 Object Detection on the ROS Camera Node</h2>
+<h3 id="installing-pytorch-in-a-virtual-environment"><a class="markdownIt-Anchor" href="#installing-pytorch-in-a-virtual-environment"></a> Installing PyTorch in a Virtual Environment</h3>
+<p>For installing PyTorch, refer to the <a target="_blank" rel="noopener" href="https://forums.developer.nvidia.com/t/pytorch-for-jetson/72048">PyTorch for Jetson</a> thread, which provides prebuilt <code>torch</code> wheels along with installation instructions for <code>torchvision</code>. For JetPack 4 and 5, this thread is the primary place to find compatible PyTorch wheels.</p>
+<p>You can use Python’s <code>virtualenv</code> to create an isolated environment (similar to Conda, but more lightweight). The advantage is that PyTorch dependencies such as <code>numpy</code> will not conflict with the system ROS packages, while still allowing access to system-installed ROS packages because the environment inherits from the system Python (alternatively, you can install the same Python version and the required ROS Python packages to connect to ROS).</p>
+<blockquote>
+<p>Note: Do not move the virtual environment directory after creation, as <code>pip</code> binds scripts to the original creation path.</p>
+</blockquote>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> virtualenv
+<span class="token comment"># Navigate to where you want to store environments, e.g., mkdir ~/envs &amp;&amp; cd ~/envs</span>
+virtualenv torch_env  <span class="token comment"># Environment name: torch_env</span>
+<span class="token builtin class-name">source</span> torch_env/bin/activate  <span class="token comment"># Activate the environment (similar to conda activate &lt;env_name>)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Install the prebuilt <code>torch-2.5.0</code> and <code>torchvision-0.20.0</code> wheels directly (<code>torch-2.6.0</code> may be incompatible with this version of <code>torchvision</code>, though you can try it if needed):</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">wget</span> http://jetson.webredirect.org/jp6/cu126/+f/5cf/9ed17e35cb752/torch-2.5.0-cp310-cp310-linux_aarch64.whl<span class="token comment">#sha256=5cf9ed17e35cb7523812aeda9e7d6353c437048c5a6df1dc6617650333049092</span>
+pip <span class="token function">install</span> torch-2.5.0-cp310-cp310-linux_aarch64.whl
+<span class="token function">wget</span> http://jetson.webredirect.org/jp6/cu126/+f/5f9/67f920de3953f/torchvision-0.20.0-cp310-cp310-linux_aarch64.whl<span class="token comment">#sha256=5f967f920de3953f2a39d95154b1feffd5ccc06b4589e51540dc070021a9adb9</span>
+pip <span class="token function">install</span> torchvision-0.20.0-cp310-cp310-linux_aarch64.whl<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<blockquote>
+<p>Wheels for other JetPack 6 releases can be found at <a target="_blank" rel="noopener" href="https://pypi.jetson-ai-lab.io">devpi - jetson-ai-lab</a>.</p>
+</blockquote>
+<p>After installation, run <code>python -c &quot;import torch; import torchvision; print(torch.__version__, torchvision.__version__); print(torch.cuda.is_available());&quot;</code> to check for errors. Seeing the following output:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-none"><code class="language-none">2.5.0 0.20.0
+True<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<p>confirms that the installation succeeded. Since we also need YOLOv11 for detection, install <code>ultralytics</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">pip <span class="token function">install</span> ultralytics<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></div></figure>
+<h3 id="writing-a-camera-node-launch-file"><a class="markdownIt-Anchor" href="#writing-a-camera-node-launch-file"></a> Writing a Camera Node Launch File</h3>
+<p>To control the camera capture resolution, we can write a custom ROS 2 package launch file that starts the node together with our configuration file. Create the package under <code>~/ros2_ws/src</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">cd</span> ~/ros2_ws/src
+ros2 pkg create my_rs_launch
+<span class="token builtin class-name">cd</span> my_rs_launch
+<span class="token function">mkdir</span> config <span class="token operator">&amp;&amp;</span> <span class="token builtin class-name">cd</span> config
+<span class="token function">vim</span> rs_camera.yaml  <span class="token comment"># Paste the contents below</span>
+<span class="token builtin class-name">cd</span> <span class="token punctuation">..</span>
+<span class="token function">mkdir</span> launch <span class="token operator">&amp;&amp;</span> <span class="token builtin class-name">cd</span> launch
+<span class="token function">vim</span> rs_launch.py  <span class="token comment"># Paste the contents below</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        Contents of rs_camera.yaml
+    </div>
+    <div class='spoiler-content'>
+        <figure><div class="code-wrapper"><pre class="line-numbers language-yaml" data-language="yaml"><code class="language-yaml"><span class="token comment"># Available profiles for D435i/D435</span>
+<span class="token comment"># After starting the camera node, run:</span>
+<span class="token comment"># ros2 param describe /camera/camera rgb_camera.color_profile</span>
+<span class="token comment"># Available Width x Height x FPS profiles:</span>
+<span class="token comment"># 1280x720x15</span>
+<span class="token comment"># 1280x720x30</span>
+<span class="token comment"># 1280x720x6</span>
+<span class="token comment"># 1920x1080x15</span>
+<span class="token comment"># 1920x1080x30</span>
+<span class="token comment"># 1920x1080x6</span>
+<span class="token comment"># 320x180x30</span>
+<span class="token comment"># 320x180x6</span>
+<span class="token comment"># 320x180x60</span>
+<span class="token comment"># 320x240x30</span>
+<span class="token comment"># 320x240x6</span>
+<span class="token comment"># 320x240x60</span>
+<span class="token comment"># 424x240x15</span>
+<span class="token comment"># 424x240x30</span>
+<span class="token comment"># 424x240x6</span>
+<span class="token comment"># 424x240x60</span>
+<span class="token comment"># 640x360x15</span>
+<span class="token comment"># 640x360x30</span>
+<span class="token comment"># 640x360x6</span>
+<span class="token comment"># 640x360x60</span>
+<span class="token comment"># 640x480x15</span>
+<span class="token comment"># 640x480x30</span>
+<span class="token comment"># 640x480x6</span>
+<span class="token comment"># 640x480x60</span>
+<span class="token comment"># 848x480x15</span>
+<span class="token comment"># 848x480x30</span>
+<span class="token comment"># 848x480x6</span>
+<span class="token comment"># 848x480x60</span>
+<span class="token comment"># 960x540x15</span>
+<span class="token comment"># 960x540x30</span>
+<span class="token comment"># 960x540x6</span>
+<span class="token comment"># 960x540x60</span>
+<span class="token key atrule">rgb_camera</span><span class="token punctuation">:</span>
+  <span class="token key atrule">color_profile</span><span class="token punctuation">:</span> <span class="token string">'640x480x30'</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+    </div>
+</div>
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        Contents of rs_launch.py
+    </div>
+    <div class='spoiler-content'>
+        <figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token comment"># Copyright 2023 Intel Corporation. All Rights Reserved.</span>
+<span class="token comment">#</span>
+<span class="token comment"># Licensed under the Apache License, Version 2.0 (the "License");</span>
+<span class="token comment"># you may not use this file except in compliance with the License.</span>
+<span class="token comment"># You may obtain a copy of the License at</span>
+<span class="token comment">#</span>
+<span class="token comment">#     http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="token comment">#</span>
+<span class="token comment"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="token comment"># distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="token comment"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="token comment"># See the License for the specific language governing permissions and</span>
+<span class="token comment"># limitations under the License.</span>
+
+<span class="token triple-quoted-string string">"""Launch realsense2_camera node."""</span>
+<span class="token keyword">import</span> os
+<span class="token keyword">import</span> yaml
+<span class="token keyword">from</span> launch <span class="token keyword">import</span> LaunchDescription
+<span class="token keyword">import</span> launch_ros<span class="token punctuation">.</span>actions
+<span class="token keyword">from</span> launch<span class="token punctuation">.</span>actions <span class="token keyword">import</span> DeclareLaunchArgument<span class="token punctuation">,</span> OpaqueFunction
+<span class="token keyword">from</span> launch<span class="token punctuation">.</span>substitutions <span class="token keyword">import</span> LaunchConfiguration
+<span class="token keyword">from</span> ament_index_python<span class="token punctuation">.</span>packages <span class="token keyword">import</span> get_package_share_directory
+<span class="token keyword">from</span> pathlib <span class="token keyword">import</span> Path
+
+
+configurable_parameters <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'camera_name'</span><span class="token punctuation">,</span>                  <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'camera'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'camera unique name'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'camera_namespace'</span><span class="token punctuation">,</span>             <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'camera'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'namespace for camera'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'serial_no'</span><span class="token punctuation">,</span>                    <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">"''"</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'choose device by serial number'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'usb_port_id'</span><span class="token punctuation">,</span>                  <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">"''"</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'choose device by usb port id'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'device_type'</span><span class="token punctuation">,</span>                  <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">"''"</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'choose device by type'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                        <span class="token comment">#    &#123;'name': 'config_file',                  'default': "''", 'description': 'yaml config file'&#125;,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'config_file'</span><span class="token punctuation">,</span>                  <span class="token string">'default'</span><span class="token punctuation">:</span>
+                            <span class="token builtin">str</span><span class="token punctuation">(</span>Path<span class="token punctuation">(</span>get_package_share_directory<span class="token punctuation">(</span><span class="token string">'my_rs_launch'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token operator">/</span><span class="token string">"config/rs_camera.yaml"</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'yaml config file'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'json_file_path'</span><span class="token punctuation">,</span>               <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">"''"</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'allows advanced configuration'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'initial_reset'</span><span class="token punctuation">,</span>                <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">"''"</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'accelerate_gpu_with_glsl'</span><span class="token punctuation">,</span>     <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">"false"</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'enable GPU acceleration with GLSL'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'rosbag_filename'</span><span class="token punctuation">,</span>              <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">"''"</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'A realsense bagfile to run from as a device'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'log_level'</span><span class="token punctuation">,</span>                    <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'info'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'debug log level [DEBUG|INFO|WARN|ERROR|FATAL]'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'output'</span><span class="token punctuation">,</span>                       <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'screen'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'pipe node output [screen|log]'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'enable_color'</span><span class="token punctuation">,</span>                 <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'true'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'enable color stream'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'rgb_camera.color_profile'</span><span class="token punctuation">,</span>     <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'0,0,0'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'color stream profile'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'rgb_camera.color_format'</span><span class="token punctuation">,</span>      <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'RGB8'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'color stream format'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'rgb_camera.enable_auto_exposure'</span><span class="token punctuation">,</span> <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'true'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'enable/disable auto exposure for color image'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'enable_depth'</span><span class="token punctuation">,</span>                 <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'true'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'enable depth stream'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'enable_infra'</span><span class="token punctuation">,</span>                 <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'enable infra0 stream'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'enable_infra1'</span><span class="token punctuation">,</span>                <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'enable infra1 stream'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'enable_infra2'</span><span class="token punctuation">,</span>                <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'enable infra2 stream'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'depth_module.depth_profile'</span><span class="token punctuation">,</span>   <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'0,0,0'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'depth stream profile'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'depth_module.depth_format'</span><span class="token punctuation">,</span>    <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'Z16'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'depth stream format'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'depth_module.infra_profile'</span><span class="token punctuation">,</span>   <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'0,0,0'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'infra streams (0/1/2) profile'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'depth_module.infra_format'</span><span class="token punctuation">,</span>    <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'RGB8'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'infra0 stream format'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'depth_module.infra1_format'</span><span class="token punctuation">,</span>   <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'Y8'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'infra1 stream format'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'depth_module.infra2_format'</span><span class="token punctuation">,</span>   <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'Y8'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'infra2 stream format'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'depth_module.exposure'</span><span class="token punctuation">,</span>        <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'8500'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'Depth module manual exposure value'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'depth_module.gain'</span><span class="token punctuation">,</span>            <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'16'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'Depth module manual gain value'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'depth_module.hdr_enabled'</span><span class="token punctuation">,</span>     <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'Depth module hdr enablement flag. Used for hdr_merge filter'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'depth_module.enable_auto_exposure'</span><span class="token punctuation">,</span> <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'true'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'enable/disable auto exposure for depth image'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'depth_module.exposure.1'</span><span class="token punctuation">,</span>      <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'7500'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'Depth module first exposure value. Used for hdr_merge filter'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'depth_module.gain.1'</span><span class="token punctuation">,</span>          <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'16'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'Depth module first gain value. Used for hdr_merge filter'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'depth_module.exposure.2'</span><span class="token punctuation">,</span>      <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'1'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'Depth module second exposure value. Used for hdr_merge filter'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'depth_module.gain.2'</span><span class="token punctuation">,</span>          <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'16'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'Depth module second gain value. Used for hdr_merge filter'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'enable_sync'</span><span class="token punctuation">,</span>                  <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">"'enable sync mode'"</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'enable_rgbd'</span><span class="token punctuation">,</span>                  <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">"'enable rgbd topic'"</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'enable_gyro'</span><span class="token punctuation">,</span>                  <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">"'enable gyro stream'"</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'enable_accel'</span><span class="token punctuation">,</span>                 <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">"'enable accel stream'"</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'gyro_fps'</span><span class="token punctuation">,</span>                     <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'0'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">"''"</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'accel_fps'</span><span class="token punctuation">,</span>                    <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'0'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">"''"</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'unite_imu_method'</span><span class="token punctuation">,</span>             <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">"0"</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'[0-None, 1-copy, 2-linear_interpolation]'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'clip_distance'</span><span class="token punctuation">,</span>                <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'-2.'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">"''"</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'angular_velocity_cov'</span><span class="token punctuation">,</span>         <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'0.01'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">"''"</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'linear_accel_cov'</span><span class="token punctuation">,</span>             <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'0.01'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">"''"</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'diagnostics_period'</span><span class="token punctuation">,</span>           <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'0.0'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'Rate of publishing diagnostics. 0=Disabled'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'publish_tf'</span><span class="token punctuation">,</span>                   <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'true'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'[bool] enable/disable publishing static &amp; dynamic TF'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'tf_publish_rate'</span><span class="token punctuation">,</span>              <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'0.0'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'[double] rate in Hz for publishing dynamic TF'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'pointcloud.enable'</span><span class="token punctuation">,</span>            <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">''</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'pointcloud.stream_filter'</span><span class="token punctuation">,</span>     <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'2'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'texture stream for pointcloud'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'pointcloud.stream_index_filter'</span><span class="token punctuation">,</span><span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'0'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'texture stream index for pointcloud'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'pointcloud.ordered_pc'</span><span class="token punctuation">,</span>        <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">''</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'pointcloud.allow_no_texture_points'</span><span class="token punctuation">,</span> <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">"''"</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'align_depth.enable'</span><span class="token punctuation">,</span>           <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'enable align depth filter'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'colorizer.enable'</span><span class="token punctuation">,</span>             <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'enable colorizer filter'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'decimation_filter.enable'</span><span class="token punctuation">,</span>     <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'enable_decimation_filter'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'spatial_filter.enable'</span><span class="token punctuation">,</span>        <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'enable_spatial_filter'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'temporal_filter.enable'</span><span class="token punctuation">,</span>       <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'enable_temporal_filter'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'disparity_filter.enable'</span><span class="token punctuation">,</span>      <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'enable_disparity_filter'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'hole_filling_filter.enable'</span><span class="token punctuation">,</span>   <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'enable_hole_filling_filter'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'hdr_merge.enable'</span><span class="token punctuation">,</span>             <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'hdr_merge filter enablement flag'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'wait_for_device_timeout'</span><span class="token punctuation">,</span>      <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'-1.'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'Timeout for waiting for device to connect (Seconds)'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                           <span class="token punctuation">&#123;</span><span class="token string">'name'</span><span class="token punctuation">:</span> <span class="token string">'reconnect_timeout'</span><span class="token punctuation">,</span>            <span class="token string">'default'</span><span class="token punctuation">:</span> <span class="token string">'6.'</span><span class="token punctuation">,</span> <span class="token string">'description'</span><span class="token punctuation">:</span> <span class="token string">'Timeout(seconds) between consequtive reconnection attempts'</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+                          <span class="token punctuation">]</span>
+
+<span class="token keyword">def</span> <span class="token function">declare_configurable_parameters</span><span class="token punctuation">(</span>parameters<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">return</span> <span class="token punctuation">[</span>DeclareLaunchArgument<span class="token punctuation">(</span>param<span class="token punctuation">[</span><span class="token string">'name'</span><span class="token punctuation">]</span><span class="token punctuation">,</span> default_value<span class="token operator">=</span>param<span class="token punctuation">[</span><span class="token string">'default'</span><span class="token punctuation">]</span><span class="token punctuation">,</span> description<span class="token operator">=</span>param<span class="token punctuation">[</span><span class="token string">'description'</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token keyword">for</span> param <span class="token keyword">in</span> parameters<span class="token punctuation">]</span>
+
+<span class="token keyword">def</span> <span class="token function">set_configurable_parameters</span><span class="token punctuation">(</span>parameters<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">return</span> <span class="token builtin">dict</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token punctuation">(</span>param<span class="token punctuation">[</span><span class="token string">'name'</span><span class="token punctuation">]</span><span class="token punctuation">,</span> LaunchConfiguration<span class="token punctuation">(</span>param<span class="token punctuation">[</span><span class="token string">'name'</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token keyword">for</span> param <span class="token keyword">in</span> parameters<span class="token punctuation">]</span><span class="token punctuation">)</span>
+
+<span class="token keyword">def</span> <span class="token function">yaml_to_dict</span><span class="token punctuation">(</span>path_to_yaml<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span>path_to_yaml<span class="token punctuation">,</span> <span class="token string">"r"</span><span class="token punctuation">)</span> <span class="token keyword">as</span> f<span class="token punctuation">:</span>
+        <span class="token keyword">return</span> yaml<span class="token punctuation">.</span>load<span class="token punctuation">(</span>f<span class="token punctuation">,</span> Loader<span class="token operator">=</span>yaml<span class="token punctuation">.</span>SafeLoader<span class="token punctuation">)</span>
+
+<span class="token keyword">def</span> <span class="token function">launch_setup</span><span class="token punctuation">(</span>context<span class="token punctuation">,</span> params<span class="token punctuation">,</span> param_name_suffix<span class="token operator">=</span><span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    _config_file <span class="token operator">=</span> LaunchConfiguration<span class="token punctuation">(</span><span class="token string">'config_file'</span> <span class="token operator">+</span> param_name_suffix<span class="token punctuation">)</span><span class="token punctuation">.</span>perform<span class="token punctuation">(</span>context<span class="token punctuation">)</span>
+    params_from_file <span class="token operator">=</span> <span class="token punctuation">&#123;</span><span class="token punctuation">&#125;</span> <span class="token keyword">if</span> _config_file <span class="token operator">==</span> <span class="token string">"''"</span> <span class="token keyword">else</span> yaml_to_dict<span class="token punctuation">(</span>_config_file<span class="token punctuation">)</span>
+
+    _output <span class="token operator">=</span> LaunchConfiguration<span class="token punctuation">(</span><span class="token string">'output'</span> <span class="token operator">+</span> param_name_suffix<span class="token punctuation">)</span>
+    <span class="token keyword">if</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span>getenv<span class="token punctuation">(</span><span class="token string">'ROS_DISTRO'</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token string">'foxy'</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token comment"># Foxy doesn't support output as substitution object (LaunchConfiguration object)</span>
+        <span class="token comment"># but supports it as string, so we fetch the string from this substitution object</span>
+        <span class="token comment"># see related PR that was merged for humble, iron, rolling: https://github.com/ros2/launch/pull/577</span>
+        _output <span class="token operator">=</span> context<span class="token punctuation">.</span>perform_substitution<span class="token punctuation">(</span>_output<span class="token punctuation">)</span>
+
+    <span class="token keyword">return</span> <span class="token punctuation">[</span>
+        launch_ros<span class="token punctuation">.</span>actions<span class="token punctuation">.</span>Node<span class="token punctuation">(</span>
+            package<span class="token operator">=</span><span class="token string">'realsense2_camera'</span><span class="token punctuation">,</span>
+            namespace<span class="token operator">=</span>LaunchConfiguration<span class="token punctuation">(</span><span class="token string">'camera_namespace'</span> <span class="token operator">+</span> param_name_suffix<span class="token punctuation">)</span><span class="token punctuation">,</span>
+            name<span class="token operator">=</span>LaunchConfiguration<span class="token punctuation">(</span><span class="token string">'camera_name'</span> <span class="token operator">+</span> param_name_suffix<span class="token punctuation">)</span><span class="token punctuation">,</span>
+            executable<span class="token operator">=</span><span class="token string">'realsense2_camera_node'</span><span class="token punctuation">,</span>
+            parameters<span class="token operator">=</span><span class="token punctuation">[</span>params<span class="token punctuation">,</span> params_from_file<span class="token punctuation">]</span><span class="token punctuation">,</span>
+            output<span class="token operator">=</span>_output<span class="token punctuation">,</span>
+            arguments<span class="token operator">=</span><span class="token punctuation">[</span><span class="token string">'--ros-args'</span><span class="token punctuation">,</span> <span class="token string">'--log-level'</span><span class="token punctuation">,</span> LaunchConfiguration<span class="token punctuation">(</span><span class="token string">'log_level'</span> <span class="token operator">+</span> param_name_suffix<span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            emulate_tty<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">,</span>
+            <span class="token punctuation">)</span>
+    <span class="token punctuation">]</span>
+
+<span class="token keyword">def</span> <span class="token function">generate_launch_description</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">return</span> LaunchDescription<span class="token punctuation">(</span>declare_configurable_parameters<span class="token punctuation">(</span>configurable_parameters<span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token punctuation">[</span>
+        OpaqueFunction<span class="token punctuation">(</span>function<span class="token operator">=</span>launch_setup<span class="token punctuation">,</span> kwargs <span class="token operator">=</span> <span class="token punctuation">&#123;</span><span class="token string">'params'</span> <span class="token punctuation">:</span> set_configurable_parameters<span class="token punctuation">(</span>configurable_parameters<span class="token punctuation">)</span><span class="token punctuation">&#125;</span><span class="token punctuation">)</span>
+    <span class="token punctuation">]</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+    </div>
+</div>
+<p>This launch file is adapted from the default launch file included in the <code>realsense2_camera</code> package (source location: <code>~/ros2_ws/install/realsense2_camera/share/realsense2_camera/launch</code>), with the default <code>config_file</code> updated to point to our <code>config/rs_camera.yaml</code>. Choose your desired resolution in <code>rs_camera.yaml</code>, and the downstream Python script will automatically receive frames at that resolution.</p>
+<p>After creating the files, return to <code>~/ros2_ws</code> and build with symlinks (if you encounter build errors, delete the old cache with <code>rm -rf build log install</code>):</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">cd</span> ~/ros2_ws
+colcon build --symlink-install
+<span class="token builtin class-name">source</span> ~/ros2_ws/install/setup.sh
+ros2 launch my_rs_launch rs_launch.py  <span class="token comment"># Launch the node</span>
+<span class="token comment"># Check the log output: Open profile: stream_type: Color(0), Format: RGB8, Width: 640, Height: 480, FPS: 30</span>
+<span class="token comment"># It should match the configuration in rs_camera.yaml</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h3 id="yolov11-inference"><a class="markdownIt-Anchor" href="#yolov11-inference"></a> YOLOv11 Inference</h3>
+<p>With our custom <code>rs_launch.py</code> running, create and run the following script anywhere (make sure the <code>torch_env</code> virtual environment is activated):</p>
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        Python Script to Verify Resolution and FPS
+    </div>
+    <div class='spoiler-content'>
+        <figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token comment"># Generated with DeepSeek-V3</span>
+<span class="token keyword">import</span> rclpy
+<span class="token keyword">from</span> rclpy<span class="token punctuation">.</span>node <span class="token keyword">import</span> Node
+<span class="token keyword">from</span> sensor_msgs<span class="token punctuation">.</span>msg <span class="token keyword">import</span> Image
+<span class="token keyword">from</span> cv_bridge <span class="token keyword">import</span> CvBridge
+<span class="token keyword">import</span> cv2
+<span class="token keyword">import</span> time
+
+<span class="token keyword">class</span> <span class="token class-name">CameraSubscriber</span><span class="token punctuation">(</span>Node<span class="token punctuation">)</span><span class="token punctuation">:</span>
+  <span class="token keyword">def</span> <span class="token function">__init__</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token builtin">super</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>__init__<span class="token punctuation">(</span><span class="token string">'camera_subscriber'</span><span class="token punctuation">)</span>
+    <span class="token comment"># Subscribe to the camera node image topic (e.g., /camera/image_raw)</span>
+    self<span class="token punctuation">.</span>subscription <span class="token operator">=</span> self<span class="token punctuation">.</span>create_subscription<span class="token punctuation">(</span>
+      Image<span class="token punctuation">,</span>
+      <span class="token string">'/camera/camera/color/image_raw'</span><span class="token punctuation">,</span>
+      self<span class="token punctuation">.</span>image_callback<span class="token punctuation">,</span>
+      <span class="token number">10</span><span class="token punctuation">)</span>
+    self<span class="token punctuation">.</span>subscription  <span class="token comment"># Prevent unused variable warning</span>
+    self<span class="token punctuation">.</span>bridge <span class="token operator">=</span> CvBridge<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    self<span class="token punctuation">.</span>last_receive_time <span class="token operator">=</span> time<span class="token punctuation">.</span>time<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    self<span class="token punctuation">.</span>avg_fps<span class="token punctuation">,</span> self<span class="token punctuation">.</span>count <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span>
+
+  <span class="token keyword">def</span> <span class="token function">image_callback</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> msg<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">try</span><span class="token punctuation">:</span>
+      <span class="token comment"># Convert ROS 2 Image message to OpenCV format</span>
+      cv_image <span class="token operator">=</span> self<span class="token punctuation">.</span>bridge<span class="token punctuation">.</span>imgmsg_to_cv2<span class="token punctuation">(</span>msg<span class="token punctuation">,</span> <span class="token string">'bgr8'</span><span class="token punctuation">)</span>
+      <span class="token comment"># Display the image</span>
+      cv2<span class="token punctuation">.</span>imshow<span class="token punctuation">(</span><span class="token string">"Camera Image"</span><span class="token punctuation">,</span> cv_image<span class="token punctuation">)</span>
+      cv2<span class="token punctuation">.</span>waitKey<span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span>
+      fps <span class="token operator">=</span> <span class="token number">1</span><span class="token operator">/</span><span class="token punctuation">(</span>time<span class="token punctuation">.</span>time<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">-</span> self<span class="token punctuation">.</span>last_receive_time<span class="token punctuation">)</span>
+      self<span class="token punctuation">.</span>count <span class="token operator">+=</span> <span class="token number">1</span>
+      self<span class="token punctuation">.</span>avg_fps <span class="token operator">+=</span> <span class="token punctuation">(</span>fps <span class="token operator">-</span> self<span class="token punctuation">.</span>avg_fps<span class="token punctuation">)</span> <span class="token operator">/</span> self<span class="token punctuation">.</span>count
+      <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"img size=</span><span class="token interpolation"><span class="token punctuation">&#123;</span>cv_image<span class="token punctuation">.</span>shape<span class="token punctuation">&#125;</span></span><span class="token string">, FPS=</span><span class="token interpolation"><span class="token punctuation">&#123;</span>fps<span class="token punctuation">:</span><span class="token format-spec">.5f</span><span class="token punctuation">&#125;</span></span><span class="token string">, AVG_FPS=</span><span class="token interpolation"><span class="token punctuation">&#123;</span>self<span class="token punctuation">.</span>avg_fps<span class="token punctuation">:</span><span class="token format-spec">.5f</span><span class="token punctuation">&#125;</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+      self<span class="token punctuation">.</span>last_receive_time <span class="token operator">=</span> time<span class="token punctuation">.</span>time<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token keyword">except</span> Exception <span class="token keyword">as</span> e<span class="token punctuation">:</span>
+      self<span class="token punctuation">.</span>get_logger<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>error<span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"Failed to convert image: </span><span class="token interpolation"><span class="token punctuation">&#123;</span>e<span class="token punctuation">&#125;</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+
+<span class="token keyword">def</span> <span class="token function">main</span><span class="token punctuation">(</span>args<span class="token operator">=</span><span class="token boolean">None</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+  rclpy<span class="token punctuation">.</span>init<span class="token punctuation">(</span>args<span class="token operator">=</span>args<span class="token punctuation">)</span>
+  camera_subscriber <span class="token operator">=</span> CameraSubscriber<span class="token punctuation">(</span><span class="token punctuation">)</span>
+  rclpy<span class="token punctuation">.</span>spin<span class="token punctuation">(</span>camera_subscriber<span class="token punctuation">)</span>
+  camera_subscriber<span class="token punctuation">.</span>destroy_node<span class="token punctuation">(</span><span class="token punctuation">)</span>
+  rclpy<span class="token punctuation">.</span>shutdown<span class="token punctuation">(</span><span class="token punctuation">)</span>
+  cv2<span class="token punctuation">.</span>destroyAllWindows<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+<span class="token keyword">if</span> __name__ <span class="token operator">==</span> <span class="token string">'__main__'</span><span class="token punctuation">:</span>
+  main<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+    </div>
+</div>
+<p><img src="/figures/robotics/jetson_agx_orin/AGX_rs_ros_node_python_cv_show.png" srcset="/img/loading.gif" lazyload alt="Live camera feed and FPS output; changing the resolution in rs_camera.yaml immediately updates what Python receives, though FPS appears capped below 40" /></p>
+<p>YOLOv11 inference only requires a small modification to the script above (if model weights download too slowly, download them in a browser via a proxy/VPN and copy the <code>.pt</code> file into your current working directory):</p>
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        YOLOv11 Inference Script
+    </div>
+    <div class='spoiler-content'>
+        <figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token triple-quoted-string string">"""
+DEBUG:
+D435i: img size=(720, 1280, 3), FPS=31.05995, AVG_FPS=31.05758
+D435: img size=(480, 640, 3), FPS=31.42766, AVG_FPS=31.22074
+
+YOLOv11l: (total 32W)
+D435i: 0: 480x640 1 tv, 1 book, 44.5ms
+Speed: 1.3ms preprocess, 44.5ms inference, 2.5ms postprocess per image at shape (1, 3, 480, 640)
+img size=(480, 640, 3), FPS=17.59961, AVG_FPS=18.12866
+
+D435: 0: 480x640 1 person, 1 tv, 1 mouse, 2 keyboards, 57.7ms
+Speed: 1.3ms preprocess, 57.7ms inference, 11.1ms postprocess per image at shape (1, 3, 480, 640)
+img size=(480, 640, 3), FPS=11.24747, AVG_FPS=17.64535
+YOLOv11l: 32W, 18FPS
+YOLOv11m: 30W, 18FPS
+YOLOv11n: 25W, 24FPS
+"""</span>
+<span class="token keyword">import</span> rclpy
+<span class="token keyword">from</span> rclpy<span class="token punctuation">.</span>node <span class="token keyword">import</span> Node
+<span class="token keyword">from</span> sensor_msgs<span class="token punctuation">.</span>msg <span class="token keyword">import</span> Image
+<span class="token keyword">from</span> cv_bridge <span class="token keyword">import</span> CvBridge
+<span class="token keyword">import</span> cv2
+<span class="token keyword">import</span> time
+<span class="token keyword">import</span> torch
+<span class="token keyword">from</span> ultralytics <span class="token keyword">import</span> YOLO
+<span class="token keyword">from</span> ultralytics<span class="token punctuation">.</span>engine<span class="token punctuation">.</span>results <span class="token keyword">import</span> Results
+
+<span class="token keyword">class</span> <span class="token class-name">CameraSubscriber</span><span class="token punctuation">(</span>Node<span class="token punctuation">)</span><span class="token punctuation">:</span>
+  <span class="token keyword">def</span> <span class="token function">__init__</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token builtin">super</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>__init__<span class="token punctuation">(</span><span class="token string">'camera_subscriber'</span><span class="token punctuation">)</span>
+    <span class="token comment"># Subscribe to the camera node image topic (e.g., /camera/image_raw)</span>
+    self<span class="token punctuation">.</span>subscription <span class="token operator">=</span> self<span class="token punctuation">.</span>create_subscription<span class="token punctuation">(</span>
+      Image<span class="token punctuation">,</span>
+      <span class="token string">'/camera/camera/color/image_raw'</span><span class="token punctuation">,</span>
+      self<span class="token punctuation">.</span>image_callback<span class="token punctuation">,</span>
+      <span class="token number">10</span><span class="token punctuation">)</span>
+    self<span class="token punctuation">.</span>subscription  <span class="token comment"># Prevent unused variable warning</span>
+    self<span class="token punctuation">.</span>bridge <span class="token operator">=</span> CvBridge<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    self<span class="token punctuation">.</span>last_receive_time <span class="token operator">=</span> time<span class="token punctuation">.</span>time<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    self<span class="token punctuation">.</span>avg_fps<span class="token punctuation">,</span> self<span class="token punctuation">.</span>count <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span>
+    self<span class="token punctuation">.</span>device <span class="token operator">=</span> <span class="token string">'cuda'</span> <span class="token keyword">if</span> torch<span class="token punctuation">.</span>cuda<span class="token punctuation">.</span>is_available<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">else</span> <span class="token string">'cpu'</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"Use device: </span><span class="token interpolation"><span class="token punctuation">&#123;</span>self<span class="token punctuation">.</span>device<span class="token punctuation">&#125;</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+    self<span class="token punctuation">.</span>model <span class="token operator">=</span> YOLO<span class="token punctuation">(</span><span class="token string">"yolo11m.pt"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>to<span class="token punctuation">(</span>self<span class="token punctuation">.</span>device<span class="token punctuation">)</span>
+
+  <span class="token keyword">def</span> <span class="token function">image_callback</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> msg<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">try</span><span class="token punctuation">:</span>
+      <span class="token comment"># Convert ROS 2 Image message to OpenCV format</span>
+      cv_image <span class="token operator">=</span> self<span class="token punctuation">.</span>bridge<span class="token punctuation">.</span>imgmsg_to_cv2<span class="token punctuation">(</span>msg<span class="token punctuation">,</span> <span class="token string">'bgr8'</span><span class="token punctuation">)</span>
+      <span class="token comment"># Run inference and display the image</span>
+      result<span class="token punctuation">:</span> Results <span class="token operator">=</span> self<span class="token punctuation">.</span>model<span class="token punctuation">.</span>predict<span class="token punctuation">(</span>cv_image<span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span>
+      cv2<span class="token punctuation">.</span>imshow<span class="token punctuation">(</span><span class="token string">"Detect Camera Image"</span><span class="token punctuation">,</span> result<span class="token punctuation">.</span>plot<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+      cv2<span class="token punctuation">.</span>waitKey<span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span>
+      fps <span class="token operator">=</span> <span class="token number">1</span><span class="token operator">/</span><span class="token punctuation">(</span>time<span class="token punctuation">.</span>time<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">-</span> self<span class="token punctuation">.</span>last_receive_time<span class="token punctuation">)</span>
+      self<span class="token punctuation">.</span>count <span class="token operator">+=</span> <span class="token number">1</span>
+      self<span class="token punctuation">.</span>avg_fps <span class="token operator">+=</span> <span class="token punctuation">(</span>fps <span class="token operator">-</span> self<span class="token punctuation">.</span>avg_fps<span class="token punctuation">)</span> <span class="token operator">/</span> self<span class="token punctuation">.</span>count
+      <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"img size=</span><span class="token interpolation"><span class="token punctuation">&#123;</span>cv_image<span class="token punctuation">.</span>shape<span class="token punctuation">&#125;</span></span><span class="token string">, FPS=</span><span class="token interpolation"><span class="token punctuation">&#123;</span>fps<span class="token punctuation">:</span><span class="token format-spec">.5f</span><span class="token punctuation">&#125;</span></span><span class="token string">, AVG_FPS=</span><span class="token interpolation"><span class="token punctuation">&#123;</span>self<span class="token punctuation">.</span>avg_fps<span class="token punctuation">:</span><span class="token format-spec">.5f</span><span class="token punctuation">&#125;</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+      self<span class="token punctuation">.</span>last_receive_time <span class="token operator">=</span> time<span class="token punctuation">.</span>time<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token keyword">except</span> Exception <span class="token keyword">as</span> e<span class="token punctuation">:</span>
+      self<span class="token punctuation">.</span>get_logger<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>error<span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"Failed to convert image: </span><span class="token interpolation"><span class="token punctuation">&#123;</span>e<span class="token punctuation">&#125;</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+
+<span class="token keyword">def</span> <span class="token function">main</span><span class="token punctuation">(</span>args<span class="token operator">=</span><span class="token boolean">None</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+  rclpy<span class="token punctuation">.</span>init<span class="token punctuation">(</span>args<span class="token operator">=</span>args<span class="token punctuation">)</span>
+  camera_subscriber <span class="token operator">=</span> CameraSubscriber<span class="token punctuation">(</span><span class="token punctuation">)</span>
+  rclpy<span class="token punctuation">.</span>spin<span class="token punctuation">(</span>camera_subscriber<span class="token punctuation">)</span>
+  camera_subscriber<span class="token punctuation">.</span>destroy_node<span class="token punctuation">(</span><span class="token punctuation">)</span>
+  rclpy<span class="token punctuation">.</span>shutdown<span class="token punctuation">(</span><span class="token punctuation">)</span>
+  cv2<span class="token punctuation">.</span>destroyAllWindows<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+<span class="token keyword">if</span> __name__ <span class="token operator">==</span> <span class="token string">'__main__'</span><span class="token punctuation">:</span>
+  main<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+    </div>
+</div>
+<div id="dplayer5" class="dplayer hexo-tag-dplayer-mark" style="margin-bottom: 20px;"></div><script>(function(){var player = new DPlayer({"container":document.getElementById("dplayer5"),"autoplay":true,"theme":"#FADFA3","loop":true,"lang":"en//Language","screenshot":true,"hotkey":true,"preload":"auto","video":{"url":"/figures/robotics/jetson_agx_orin/AGX_rs_ros_node_python_yolov11.mp4"}});window.dplayers||(window.dplayers=[]);window.dplayers.push(player);})()</script>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Total Power</th>
+<th>Speed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>YOLOv11l</td>
+<td>32W</td>
+<td>18FPS</td>
+</tr>
+<tr>
+<td>YOLOv11m</td>
+<td>30W</td>
+<td>18FPS</td>
+</tr>
+<tr>
+<td>YOLOv11n</td>
+<td>25W</td>
+<td>24FPS</td>
+</tr>
+</tbody>
+</table>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/Robotics/" class="category-chain-item">Robotics</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>Jetson AGX Orin Setup Guide</div>
+      <div>https://wty-yy.top/posts/25605-en/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>Author</div>
+          <div>wty</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>Posted on</div>
+          <div>December 29, 2024</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>Licensed under</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - Attribution">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+    <div id="giscus" class="giscus"></div>
+    <script type="text/javascript">
+      Fluid.utils.loadComments('#giscus', function() {
+        var options = {"repo":"wty-yy/wty-yy.github.io","repo-id":"MDEwOlJlcG9zaXRvcnkzODk4MDg2MzY=","category":"Announcements","category-id":"DIC_kwDOFzwB_M4C46GK","theme-light":"light","theme-dark":"dark","mapping":"pathname","reactions-enabled":1,"emit-metadata":0,"input-position":"top","lang":"zh-CN","strict":0,"loading":"lazy"};
+        var attributes = {};
+        for (let option in options) {
+          if (!option.startsWith('theme-')) {
+            var key = option.startsWith('data-') ? option : 'data-' + option;
+            attributes[key] = options[option];
+          }
+        }
+        var light = 'light';
+        var dark = 'dark';
+        window.GiscusThemeLight = light;
+        window.GiscusThemeDark = dark;
+        attributes['data-theme'] = document.documentElement.getAttribute('data-user-color-scheme') === 'dark' ? dark : light;
+        for (let attribute in attributes) {
+          var value = attributes[attribute];
+          if (value === undefined || value === null || value === '') {
+            delete attributes[attribute];
+          }
+        }
+        var s = document.createElement('script');
+        s.setAttribute('src', 'https://giscus.app/client.js');
+        s.setAttribute('crossorigin', 'anonymous');
+        for (let attribute in attributes) {
+          s.setAttribute(attribute, attributes[attribute]);
+        }
+        var ss = document.getElementsByTagName('script');
+        var e = ss.length > 0 ? ss[ss.length - 1] : document.head || document.documentElement;
+        e.parentNode.insertBefore(s, e.nextSibling);
+      });
+    </script>
+    <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>Table of Contents</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">Keyword</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    
+<div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> <br> Enjoy sharing! <br> <span id="runtime_span"></span> <script type="text/javascript">function show_runtime(){if(window.__rtTimer)clearTimeout(window.__rtTimer);window.__rtTimer=window.setTimeout(show_runtime,1000);var X=new Date("3/19/2021 00:00:00");var Y=new Date();var T=Y.getTime()-X.getTime();var M=24*60*60*1000;var a=T/M;var A=Math.floor(a);var b=(a-A)*24;var B=Math.floor(b);var c=(b-B)*60;var C=Math.floor(c);var D=Math.floor((c-C)*60);var el=document.getElementById("runtime_span");if(!el)return;if(document.documentElement.getAttribute("data-blog-lang")==="en"){el.textContent="Site uptime: "+A+"d "+B+"h "+C+"m "+D+"s";}else{el.textContent="小站已运行"+A+"天"+B+"小时"+C+"分"+D+"秒";}}show_runtime();</script> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        Views: 
+        <span id="busuanzi_value_site_pv"></span>
+        
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        Visitors: 
+        <span id="busuanzi_value_site_uv"></span>
+        
+      </span>
+    
+    
+
+  
+
+</div>
+
+  
+  
+  
+  <div class="site-summary">
+    <span>共 170 篇文章</span><span class="mx-1">·</span><span>共 52.6 万字</span>
+    <span class="mx-1">|</span>
+    <a href="https://cloud.umami.is/share/0bfYbtyDX4FH3sYt" target="_blank" rel="nofollow noopener">访问统计详情</a>
+  </div>
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.0/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script  src="https://lib.baomitu.com/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.js" ></script>
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.10/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://cn.vercount.one/js" ></script>
+
+
+
+
+  
+<script src="/js/spoiler.js"></script>
+<script src="/js/bilingual.js"></script>
+<script src="//fastly.jsdelivr.net/gh/bynotes/texiao/source/js/caidai.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">Blog works best with JavaScript enabled</div>
+  </noscript>
+</body>
+</html>

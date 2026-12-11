@@ -1,0 +1,2011 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="https://s4.ax1x.com/2021/12/22/TQjIaQ.png">
+  <link rel="icon" href="https://s4.ax1x.com/2021/12/22/TQjIaQ.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="wty">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="This guide is divided into two parts. Part 1 covers how to access the graphical desktop of an onboard computer (applicable to systems with AMD or Intel integrated GPUs) over a local network without co">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hardware-Accelerated Screen Sharing on Headless Linux">
+<meta property="og:url" content="https://wty-yy.top/posts/47970-en/index.html">
+<meta property="og:site_name" content="wty&#39;s blog">
+<meta property="og:description" content="This guide is divided into two parts. Part 1 covers how to access the graphical desktop of an onboard computer (applicable to systems with AMD or Intel integrated GPUs) over a local network without co">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wty-yy.top/figures/computer/Linux/screen_sharing/x11vnc_startup_application.png">
+<meta property="og:image" content="https://wty-yy.top/figures/computer/Linux/screen_sharing/novnc_startup_application.png">
+<meta property="article:published_time" content="2025-05-15T05:22:30.000Z">
+<meta property="article:modified_time" content="2026-06-29T12:30:58.000Z">
+<meta property="article:author" content="wty">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wty-yy.top/figures/computer/Linux/screen_sharing/x11vnc_startup_application.png">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+    <style>#toc-body .toc-list-item{display:block;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial;}#toc-body .tocbot-link{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}#toc-body .tocbot-is-collapsed{overflow:hidden;}.markdown-body table th,.markdown-body table td>a{word-break:keep-all;}</style>
+  
+  <title>Hardware-Accelerated Screen Sharing on Headless Linux - wty&#39;s blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/KaTeX/0.15.2/katex.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/fold_code.css">
+<link rel="stylesheet" href="/css/spoiler.css">
+<link rel="stylesheet" href="/css/bilingual.css">
+<link rel="stylesheet" href="//at.alicdn.com/t/font_3429772_kq6ntj4nzdo.css">
+<link rel="stylesheet" href="//fastly.jsdelivr.net/gh/bynotes/texiao/source/css/toubudaziji.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"wty-yy.top","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":false,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":"843a38ffdc8864dd30e250b723a1a8ca","google":null,"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":"https://cloud.umami.is/script.js","website_id":"5067d511-aff8-431a-9490-1832615d5000","domains":"wty-yy.top,www.wty-yy.top,wty-yy.github.io","start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null,"enable":true,"share_url":"https://cloud.umami.is/share/0bfYbtyDX4FH3sYt"},"gtag":null,"woyaola":null,"cnzz":null},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+
+  <link rel="alternate" hreflang="zh-CN" href="https://wty-yy.top/posts/47970/">
+  <link rel="alternate" hreflang="en" href="https://wty-yy.top/posts/47970-en/">
+  <link rel="alternate" hreflang="x-default" href="https://wty-yy.top/posts/47970/">
+
+
+  <script id="bilingual-config" type="application/json">{"pageType":"post","pageLang":"en","showNavToggle":true,"pair":{"zhUrl":"/posts/47970/","enUrl":"/posts/47970-en/"},"mapUrl":null}</script>
+
+
+  <script>document.documentElement.lang='en';document.documentElement.setAttribute('data-blog-lang','en');try{localStorage.setItem('blog_lang','en');}catch(e){}</script>
+<!-- Umami Analytics -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="5067d511-aff8-431a-9490-1832615d5000" data-domains="wty-yy.top,www.wty-yy.top,wty-yy.github.io"></script>
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/katex@0.11.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 6.3.0"><script src="/assets/js/DPlayer.min.js"></script></head>
+
+
+<body>
+  
+
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Home</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>Home</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>Archives</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>Categories</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>Tags</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>About</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/" target="_self">
+                <i class="iconfont icon-link-fill"></i>
+                <span>Links</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-books"></i>
+                <span>文档</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/18857/" target="_self">
+                    
+                    <span>模板&dotfiles</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/64648/" target="_self">
+                    
+                    <span>常用命令及函数</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/57899/" target="_self">
+                    
+                    <span>算法总结</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/20023/" target="_self">
+                    
+                    <span>Linux杂记</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>Home</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>Archives</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>Categories</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>Tags</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>About</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/links/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-link-fill"></i>
+                  <span>Links</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            
+            <div class="col-12 mobile-grid-group-header">
+              <i class="iconfont icon-books"></i>
+              <span>文档</span>
+            </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/18857/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>模板&dotfiles</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/64648/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>常用命令及函数</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/57899/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>算法总结</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/20023/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>Linux杂记</span>
+                  </div>
+                </a>
+              </div>
+            
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>Search</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="Light"
+               data-label-dark="Dark">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">Dark</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://s4.ax1x.com/2021/12/22/TQOxyT.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="Hardware-Accelerated Screen Sharing on Headless Linux"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2025-05-15 13:22" pubdate>
+          May 15, 2025 pm
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          32k words
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          269 mins
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> views
+        </span>
+        
+
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">Hardware-Accelerated Screen Sharing on Headless Linux</h1>
+            
+              <p id="updated-time" class="note note-info" style="">
+                
+                  
+                    <!-- compatible with older versions-->
+                    最新更新于: June 29, 2026 8:30 PM
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <p>This guide is divided into two parts. <a href="./#lan-screen-sharing">Part 1</a> covers how to access the graphical desktop of an onboard computer (applicable to systems with AMD or Intel integrated GPUs) over a local network without connecting a monitor. <a href="./#remote-gui-visualization-on-servers">Part 2</a> covers how to run a graphical desktop directly on a headless server or NVIDIA Jetson (requires <code>sudo</code> privileges; use this approach for NVIDIA GPU-accelerated rendering).</p>
+<p>Quick jump:</p>
+<ol>
+<li><a href="./#vnc-server">LAN setup</a></li>
+<li><a href="./#recommended-starting-an-xorg-server-for-nvidia-gpu-rendering">Server setup</a></li>
+<li><a href="./#gui-visualization-setup-on-nvidia-jetson">NVIDIA Jetson setup</a></li>
+</ol>
+<h1 id="lan-screen-sharing"><a class="markdownIt-Anchor" href="#lan-screen-sharing"></a> LAN Screen Sharing</h1>
+<p>This section briefly documents how to share a Linux X11 desktop with other devices over a LAN and configure it to start automatically on boot.</p>
+<p>For remote access over the internet, you can simply use <a target="_blank" rel="noopener" href="https://www.todesk.com/">ToDesk</a> or <a target="_blank" rel="noopener" href="https://sunlogin.oray.com/">Sunlogin (向日葵)</a> (note: Sunlogin does not support Ubuntu 24.04). For local network connections, Wi-Fi 6 is recommended for higher bandwidth.</p>
+<p>Two common LAN tools are <a target="_blank" rel="noopener" href="https://www.nomachine.com/">NoMachine</a> and VNC. Here we recommend using a VNC server, which offers lower latency than NoMachine.</p>
+<p>NoMachine is very simple to set up—just install NoMachine on both machines, enable the server on the host, and refresh on the client to see available hosts. Its downside is that it frequently freezes, requiring tedious manual refreshes.</p>
+<h2 id="vnc-server"><a class="markdownIt-Anchor" href="#vnc-server"></a> VNC Server</h2>
+<blockquote>
+<p>Reference: <a target="_blank" rel="noopener" href="https://blog.csdn.net/qq_30883899/article/details/146980989">CSDN - VNC Server Comparison (vncserver vs x11vnc)</a></p>
+</blockquote>
+<p>There are two commonly used VNC server implementations:</p>
+<ul>
+<li><code>vncserver</code> (typically <code>TigerVNC</code>, as well as <code>TightVNC</code>, <code>TurboVNC</code>, etc.): creates a brand-new, independent virtual desktop (suitable when no dedicated GPU rendering is configured—pure software rendering, i.e., without <code>/etc/X11/xorg.conf</code>).</li>
+<li><code>x11vnc</code>: directly shares an existing X display (suitable when dedicated GPU rendering is configured via <code>/etc/X11/xorg.conf</code>, requiring an X server to be started manually).</li>
+</ul>
+<p>Install each package as follows:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># TigerVNC</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> tigervnc-standalone-server
+<span class="token comment"># x11vnc</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> x11vnc<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Once started, a VNC server listens on a local port—by default <code>5900</code>, <code>5901</code>, and so on. When the host has no physical monitor permanently attached, <code>vncserver</code> is recommended.</p>
+<h3 id="auto-starting-vncserver-on-boot-headless-no-physical-monitor-stable-no-black-screen"><a class="markdownIt-Anchor" href="#auto-starting-vncserver-on-boot-headless-no-physical-monitor-stable-no-black-screen"></a> Auto-Starting vncserver on Boot (Headless / No Physical Monitor, Stable, No Black Screen)</h3>
+<h4 id="direct-launch"><a class="markdownIt-Anchor" href="#direct-launch"></a> Direct Launch</h4>
+<p>Let’s start with running <code>vncserver</code> directly. It creates a new <code>DISPLAY</code> session that neither conflicts with nor shares any existing <code>DISPLAY</code>. First, set a VNC login password with <code>vncpasswd</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">❯ vncpasswd
+Password:
+Verify:
+Would you like to enter a view-only password <span class="token punctuation">(</span>y/n<span class="token punctuation">)</span>? n
+A view-only password is not used<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Create a new virtual display:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">❯ vncserver :1
+
+New Xtigervnc server <span class="token string">'kuavo-NUC12WSKi7:2 (kuavo)'</span> on port <span class="token number">5902</span> <span class="token keyword">for</span> display :2.
+Use xtigervncviewer <span class="token parameter variable">-SecurityTypes</span> VncAuth <span class="token parameter variable">-passwd</span> /home/kuavo/.vnc/passwd :2 to connect to the VNC server.<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>List currently active sessions:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">❯ vncserver <span class="token parameter variable">--list</span>
+
+TigerVNC server sessions:
+
+X <span class="token environment constant">DISPLAY</span> <span class="token comment">#     RFB PORT #      RFB UNIX PATH   PROCESS ID #    SERVER</span>
+<span class="token number">1</span>               <span class="token number">5901</span>                            <span class="token number">38001</span>           Xtigervnc<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Display <code>:1</code> maps to port <code>5901</code>, which the VNC client connects to. In general, display <code>:N</code> (where N is a positive integer) maps to port <code>590N</code> (<code>:0</code> is normally the default physical display and may show a black screen if no primary monitor is attached).</p>
+<p>To stop display <code>:1</code>: <code>vncserver -kill :1</code></p>
+<h4 id="configuring-auto-start-on-boot"><a class="markdownIt-Anchor" href="#configuring-auto-start-on-boot"></a> Configuring Auto-Start on Boot</h4>
+<p>TigerVNC ships with a ready-to-use systemd service unit. You can inspect it with <code>cat /usr/lib/systemd/system/tigervncserver@.service</code>. To configure it, simply add a display-to-user mapping in <code>/etc/tigervnc/vncserver.users</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">vim</span> /etc/tigervnc/vncserver.users
+
+<span class="token comment"># Append at the bottom of the file (e.g., if your username is kuavo)</span>
+:1<span class="token operator">=</span>kuavo<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>If you previously started display <code>:1</code> manually, stop it first with <code>vncserver -kill :1</code>, then start and enable the service with <code>systemctl</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> systemctl start tigervncserver@:1.service  <span class="token comment"># Start the service</span>
+<span class="token function">sudo</span> systemctl status tigervncserver@:1.service  <span class="token comment"># Check service status; active (running) means it is working</span>
+<span class="token function">sudo</span> systemctl <span class="token builtin class-name">enable</span> tigervncserver@:1.service  <span class="token comment"># Enable auto-start on boot</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></div></figure>
+<h3 id="auto-starting-x11vnc-on-boot-with-a-physical-monitor-connected"><a class="markdownIt-Anchor" href="#auto-starting-x11vnc-on-boot-with-a-physical-monitor-connected"></a> Auto-Starting x11vnc on Boot (With a Physical Monitor Connected)</h3>
+<blockquote>
+<p>Reference: <a target="_blank" rel="noopener" href="https://blog.csdn.net/weixin_43878078/article/details/122137067">Installing x11vnc for Remote Login and Auto-Start on Ubuntu 18.04</a></p>
+</blockquote>
+<h4 id="direct-launch-2"><a class="markdownIt-Anchor" href="#direct-launch-2"></a> Direct Launch</h4>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># Install x11vnc</span>
+<span class="token function">sudo</span> <span class="token function">apt-get</span> <span class="token function">install</span> x11vnc <span class="token parameter variable">-y</span>
+<span class="token comment"># Set VNC password</span>
+<span class="token function">sudo</span> x11vnc <span class="token parameter variable">-storepasswd</span> /etc/x11vnc.pass
+<span class="token comment"># Grant read permissions</span>
+<span class="token function">sudo</span> <span class="token function">chmod</span> <span class="token number">777</span> /etc/x11vnc.pass
+<span class="token comment"># Create the startup config file</span>
+<span class="token function">sudo</span> <span class="token function">vim</span> /etc/init/x11vnc.conf<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<blockquote>
+<p>After installing <code>x11vnc</code>, you can press the Super (Win) key and search for <code>x11vnc server</code> to open its GUI configuration tool. Keep the default port <code>5900</code> on the first screen and click <code>Accept Connection</code> on the second screen to launch the VNC server—handy for testing connectivity. The auto-start setup below does not require this GUI.</p>
+</blockquote>
+<p>Add the following startup configuration:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># x11vnc.conf</span>
+<span class="token builtin class-name">exec</span> /usr/bin/x11vnc <span class="token parameter variable">-auth</span> guess <span class="token parameter variable">-nodpms</span> <span class="token parameter variable">-capslock</span> <span class="token parameter variable">-forever</span> <span class="token parameter variable">-loop</span> <span class="token parameter variable">-noxdamage</span> <span class="token parameter variable">-repeat</span> <span class="token parameter variable">-rfbauth</span> /etc/x11vnc.pass <span class="token parameter variable">-rfbport</span> <span class="token number">5900</span> <span class="token parameter variable">-shared</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<p>Test whether the configuration works:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">source</span> /etc/init/x11vnc.conf<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></div></figure>
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        Expected output on successful startup
+    </div>
+    <div class='spoiler-content'>
+        <figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"> --- x11vnc loop: <span class="token number">1</span> ---
+
+ --- x11vnc loop: waiting for: <span class="token number">24332</span>
+
+<span class="token number">15</span>/05/2025 <span class="token number">13</span>:39:59 passing arg to libvncserver: <span class="token parameter variable">-rfbauth</span>
+<span class="token number">15</span>/05/2025 <span class="token number">13</span>:39:59 passing arg to libvncserver: /etc/x11vnc.pass
+<span class="token number">15</span>/05/2025 <span class="token number">13</span>:39:59 passing arg to libvncserver: <span class="token parameter variable">-rfbport</span>
+<span class="token number">15</span>/05/2025 <span class="token number">13</span>:39:59 passing arg to libvncserver: <span class="token number">5900</span>
+<span class="token number">15</span>/05/2025 <span class="token number">13</span>:39:59 x11vnc version: <span class="token number">0.9</span>.16 lastmod: <span class="token number">2019</span>-01-05  pid: <span class="token number">24332</span>
+<span class="token number">15</span>/05/2025 <span class="token number">13</span>:39:59 <span class="token parameter variable">-auth</span> guess: using default <span class="token environment constant">XAUTHORITY</span> <span class="token keyword">for</span> <span class="token assign-left variable">display</span><span class="token operator">=</span><span class="token string">':1'</span>
+<span class="token number">15</span>/05/2025 <span class="token number">13</span>:39:59 Using X display :1
+<span class="token number">15</span>/05/2025 <span class="token number">13</span>:39:59 rootwin: 0x51a reswin: 0x4e00001 dpy: 0x609000b0
+<span class="token punctuation">..</span>.<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+    </div>
+</div>
+<h4 id="configuring-auto-start-on-boot-2"><a class="markdownIt-Anchor" href="#configuring-auto-start-on-boot-2"></a> Configuring Auto-Start on Boot</h4>
+<p>Create a startup script:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">vim</span> /etc/init.d/x11vnc.sh<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></div></figure>
+<p>Add the following contents:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token shebang important">#!/bin/bash</span>
+<span class="token builtin class-name">source</span> /etc/init/x11vnc.conf<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<p>Make the script executable:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">chmod</span> <span class="token number">777</span> /etc/init.d/x11vnc.sh<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></div></figure>
+<p>Add it to your startup applications: press the Super (Win) key, search for <code>startup application</code>, click <code>Add</code> on the right, fill in the fields as shown below, and save:</p>
+<blockquote>
+<p>If you prefer not to use the GUI, you can create an <code>x11vnc.desktop</code> file under <code>~/.conf/autostart</code> with the following contents:</p>
+</blockquote>
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        x11vnc.desktop file contents
+    </div>
+    <div class='spoiler-content'>
+        <figure><div class="code-wrapper"><pre class="line-numbers language-ini" data-language="ini"><code class="language-ini"><span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">Desktop Entry</span><span class="token punctuation">]</span></span>
+<span class="token key attr-name">Type</span><span class="token punctuation">=</span><span class="token value attr-value">Application</span>
+<span class="token key attr-name">Exec</span><span class="token punctuation">=</span><span class="token value attr-value">x11vnc -auth guess -forever -loop -noxdamage -repeat -rfbauth /etc/x11vnc.pass -rfbport 5901 -shared</span>
+<span class="token key attr-name">Hidden</span><span class="token punctuation">=</span><span class="token value attr-value">false</span>
+<span class="token key attr-name">NoDisplay</span><span class="token punctuation">=</span><span class="token value attr-value">false</span>
+<span class="token key attr-name">X-GNOME-Autostart-enabled</span><span class="token punctuation">=</span><span class="token value attr-value">true</span>
+<span class="token key attr-name">Name</span><span class="token punctuation">=</span><span class="token value attr-value">X11VNC Server</span>
+<span class="token key attr-name">Comment</span><span class="token punctuation">=</span><span class="token value attr-value">Start x11vnc on login</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+    </div>
+</div>
+<p><img src="/figures/computer/Linux/screen_sharing/x11vnc_startup_application.png" srcset="/img/loading.gif" lazyload alt="X11VNC startup application" /></p>
+<h2 id="vnc-clients"><a class="markdownIt-Anchor" href="#vnc-clients"></a> VNC Clients</h2>
+<p>There are also two main options for VNC clients. On Windows, <a target="_blank" rel="noopener" href="https://www.realvnc.com/en/">RealVNC</a> works well (it also runs on Linux, though its Linux UI is fairly bare-bones). An even better option is the web-based <a target="_blank" rel="noopener" href="https://github.com/novnc/noVNC">noVNC</a>, which is feature-rich and accessible directly from any browser.</p>
+<h3 id="auto-starting-the-novnc-server"><a class="markdownIt-Anchor" href="#auto-starting-the-novnc-server"></a> Auto-Starting the noVNC Server</h3>
+<p>noVNC lets you access a VNC desktop straight from a web browser. Simply start the web proxy on the host, and any client can connect via URL:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">cd</span> ~/Programs  <span class="token comment"># Navigate to the directory where you want to install noVNC</span>
+<span class="token function">git</span> clone https://github.com/novnc/noVNC.git
+<span class="token comment"># Launch the web client proxy: x11vnc defaults to port 5900; vncserver uses port 590N for DISPLAY=:N</span>
+<span class="token comment"># Default web access port is 6080</span>
+./noVNC/utils/novnc_proxy <span class="token parameter variable">--vnc</span> localhost:5900<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Find the host’s IP address using <code>ifconfig</code>. For example, if the host IP is <code>192.168.31.103</code>, another computer or phone on the same LAN can access the desktop directly at <code>http://192.168.31.103:6080/vnc.html</code>.</p>
+<p>To configure auto-start, create a launch script first:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">cat</span> /etc/init.d/novnc.sh  <span class="token comment"># Script contents:</span>
+<span class="token comment">#!/bin/bash</span>
+<span class="token operator">&lt;</span>YOUR_PATH<span class="token operator">></span>/noVNC/utils/novnc_proxy <span class="token parameter variable">--vnc</span> localhost:5900<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Replace <code>&lt;YOUR_PATH&gt;</code> with your actual directory path, and test it by running <code>source /etc/init.d/novnc.sh</code>.</p>
+<p>Make sure to grant permissions with <code>sudo chmod 777 /etc/init.d/novnc.sh</code>.</p>
+<p>Just like before, add it to startup applications by pressing the Super (Win) key, searching for <code>startup application</code>, clicking <code>Add</code> on the right, filling in the fields as shown below, and saving:<br />
+<img src="/figures/computer/Linux/screen_sharing/novnc_startup_application.png" srcset="/img/loading.gif" lazyload alt="noVNC startup application" /></p>
+<h3 id="realvnc"><a class="markdownIt-Anchor" href="#realvnc"></a> RealVNC</h3>
+<p>Download and install RealVNC Viewer from <a target="_blank" rel="noopener" href="https://www.realvnc.com/en/connect/download/viewer">RealVNC/Download</a>. Open the app and enter <code>IP:5900</code> to connect immediately (note: on Linux, copy-pasting text does not work out of the box, which can be inconvenient).</p>
+<h1 id="remote-gui-visualization-on-servers"><a class="markdownIt-Anchor" href="#remote-gui-visualization-on-servers"></a> Remote GUI Visualization on Servers</h1>
+<p>Aside from package installation with <code>apt</code>, the commands in this initial approach (<code>vncserver</code>, <code>noVNC</code>, etc.) can be run without administrator privileges. Since servers do not ship with a GUI by default, we first consider launching a desktop session with <code>tigervnc</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> tigervnc-standalone-server<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></div></figure>
+<p>Test basic functionality first using <code>tigervncserver -xstartup /usr/bin/xterm</code>.</p>
+<p>If <code>xterm</code> is missing, install it with <code>sudo apt install xterm</code>.</p>
+<p>Check which desktop sessions are available under <code>xsessions</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">$ <span class="token function">ls</span> /usr/share/xsessions/
+gnome.desktop  gnome-flashback-compiz.desktop  gnome-flashback-metacity.desktop  gnome-xorg.desktop <span class="token punctuation">\</span>
+ubuntu.desktop  xfce.desktop<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>In this example, both <code>gnome</code> and <code>xfce</code> are available.</p>
+<h2 id="not-recommended-starting-the-x-server-with-xvnc-no-hardware-gpu-driver-support"><a class="markdownIt-Anchor" href="#not-recommended-starting-the-x-server-with-xvnc-no-hardware-gpu-driver-support"></a> (Not Recommended) Starting the X Server with Xvnc (No Hardware GPU Driver Support)</h2>
+<p>The X server started by <code>vncserver</code> (<code>Xvnc</code>) differs from <code>Xorg</code> (the default X server used with physical displays). NVIDIA’s GPU rendering configuration lives in <code>/etc/X11/xorg.conf</code>, which must be loaded to enable hardware-accelerated GPU rendering (without a detected GPU, OpenGL or GLX rendering—such as in IsaacGym and IsaacSim—will produce a black screen). Therefore, we recommend using the <a href="./#recommended-starting-an-xorg-server-for-nvidia-gpu-rendering">Xorg server startup method below</a>.</p>
+<h3 id="xfce4-desktop-configuring-xstartup"><a class="markdownIt-Anchor" href="#xfce4-desktop-configuring-xstartup"></a> XFCE4 Desktop - Configuring xstartup</h3>
+<p>Edit <code>~/.vnc/xstartup</code> with <code>vim ~/.vnc/xstartup</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token shebang important">#!/bin/sh</span>
+<span class="token builtin class-name">unset</span> <span class="token environment constant">SESSION_MANAGER</span>
+<span class="token builtin class-name">unset</span> <span class="token environment constant">DBUS_SESSION_BUS_ADDRESS</span>
+xrdb <span class="token environment constant">$HOME</span>/.Xresources <span class="token operator"><span class="token file-descriptor important">2</span>></span>/dev/null
+startxfce4 <span class="token operator">&amp;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h3 id="gnome-desktop-configuring-xstartup"><a class="markdownIt-Anchor" href="#gnome-desktop-configuring-xstartup"></a> GNOME Desktop - Configuring xstartup</h3>
+<p>Install GNOME desktop packages: <code>sudo apt install ubuntu-gnome-desktop gnome-session gnome-panel gnome-terminal nautilus</code></p>
+<p>Edit <code>~/.vnc/xstartup</code> with <code>vim ~/.vnc/xstartup</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token shebang important">#!/bin/sh</span>
+<span class="token builtin class-name">unset</span> <span class="token environment constant">SESSION_MANAGER</span>
+<span class="token builtin class-name">unset</span> <span class="token environment constant">DBUS_SESSION_BUS_ADDRESS</span>
+<span class="token builtin class-name">export</span> <span class="token assign-left variable">XKL_XMODMAP_DISABLE</span><span class="token operator">=</span><span class="token number">1</span>
+<span class="token punctuation">[</span> <span class="token parameter variable">-r</span> <span class="token environment constant">$HOME</span>/.Xresources <span class="token punctuation">]</span> <span class="token operator">&amp;&amp;</span> xrdb <span class="token environment constant">$HOME</span>/.Xresources
+gnome-session <span class="token parameter variable">--session</span><span class="token operator">=</span>gnome <span class="token operator">&amp;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h3 id="troubleshooting-common-errors"><a class="markdownIt-Anchor" href="#troubleshooting-common-errors"></a> Troubleshooting Common Errors</h3>
+<h4 id="black-screen-error"><a class="markdownIt-Anchor" href="#black-screen-error"></a> Black Screen Error</h4>
+<p>If you encounter the following error:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">Could not update ICEauthority <span class="token function">file</span> /run/user/1016/ICEauthority<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></div></figure>
+<p>This happens when <code>vncserver</code> was started under a different user that does not own the current SSH user’s runtime directory. Fix the directory ownership:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">chown</span> guohanwei /run/user/1016<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></div></figure>
+<h4 id="vncserver-exited-too-early"><a class="markdownIt-Anchor" href="#vncserver-exited-too-early"></a> vncserver exited too early</h4>
+<p>If you see <code>vncserver exited too early</code>, refer to <a target="_blank" rel="noopener" href="https://askubuntu.com/questions/1375111/vncserver-exited-too-early">StackExchange - vncserver exited too early</a>: edit <code>~/.vnc/xstartup</code> and remove the trailing <code>&amp;</code> symbol.</p>
+<h4 id="unable-to-log-in-past-the-gnome-login-screen"><a class="markdownIt-Anchor" href="#unable-to-log-in-past-the-gnome-login-screen"></a> Unable to Log In Past the GNOME Login Screen</h4>
+<p>The exact cause is unclear—it may be due to lacking administrator privileges required to enter the session.</p>
+<h4 id="black-screen-when-forwarding-gdm3"><a class="markdownIt-Anchor" href="#black-screen-when-forwarding-gdm3"></a> Black Screen When Forwarding gdm3</h4>
+<p>The exact cause is unclear; launching a window manager directly (such as Openbox or XFCE as shown below) is recommended instead.</p>
+<h4 id="accelerating-rendering-with-turbovnc-virtualgl"><a class="markdownIt-Anchor" href="#accelerating-rendering-with-turbovnc-virtualgl"></a> Accelerating Rendering with TurboVNC + VirtualGL</h4>
+<blockquote>
+<p>This method is inferior to <a href="./#recommended-starting-an-xorg-server-for-nvidia-gpu-rendering">(Recommended) Starting an Xorg Server for NVIDIA GPU Rendering</a>, because IsaacSim and IsaacGym still show a black screen even when launched via <code>vglrun</code>.</p>
+</blockquote>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> virtualgl
+<span class="token comment"># Or download from the official site:</span>
+https://sourceforge.net/projects/virtualgl/files/
+<span class="token comment"># Look for the *_amd64.deb installer package</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Check whether GPU rendering is active:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">$ <span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> mesa-utils
+$ glxinfo <span class="token parameter variable">-display</span> :1 <span class="token operator">|</span> <span class="token function">grep</span> <span class="token string">"OpenGL renderer"</span>
+<span class="token comment"># Or</span>
+$ /opt/VirtualGL/bin/glxinfo <span class="token parameter variable">-display</span> :1 <span class="token operator">|</span> <span class="token function">grep</span> <span class="token string">"OpenGL renderer"</span>
+
+<span class="token comment"># No GPU driver detected (CPU software rendering):</span>
+OpenGL renderer string: llvmpipe <span class="token punctuation">(</span>LLVM <span class="token number">12.0</span>.0, <span class="token number">256</span> bits<span class="token punctuation">)</span>
+
+<span class="token comment"># Prefix with vglrun to enable NVIDIA GPU rendering:</span>
+$ vglrun /opt/VirtualGL/bin/glxinfo <span class="token parameter variable">-display</span> :1 <span class="token operator">|</span> <span class="token function">grep</span> <span class="token string">"OpenGL renderer"</span>
+OpenGL renderer string: NVIDIA GeForce RTX <span class="token number">4090</span>/PCIe/SSE2<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Benchmark rendering performance:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">$ glxgears
+<span class="token number">6757</span> frames <span class="token keyword">in</span> <span class="token number">5.0</span> seconds <span class="token operator">=</span> <span class="token number">1351.280</span> FPS
+<span class="token number">6821</span> frames <span class="token keyword">in</span> <span class="token number">5.0</span> seconds <span class="token operator">=</span> <span class="token number">1364.121</span> FPS
+
+❯ vglrun <span class="token parameter variable">-d</span> :1 glxgears
+<span class="token number">14218</span> frames <span class="token keyword">in</span> <span class="token number">5.0</span> seconds <span class="token operator">=</span> <span class="token number">2843.435</span> FPS
+<span class="token number">14330</span> frames <span class="token keyword">in</span> <span class="token number">5.0</span> seconds <span class="token operator">=</span> <span class="token number">2865.927</span> FPS<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Installation reference: <a target="_blank" rel="noopener" href="https://shaoyecheng.com/uncategorized/2020-04-08-TurboVNC-VirtualGL%EF%BC%9A%E5%AE%9E%E7%8E%B0%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9A%84%E5%A4%9A%E7%94%A8%E6%88%B7%E5%9B%BE%E5%BD%A2%E5%8C%96%E8%AE%BF%E9%97%AE%E4%B8%8E%E7%A1%AC%E4%BB%B6%E5%8A%A0%E9%80%9F.html">cyoahs - TurboVNC + VirtualGL: Multi-User Graphical Access and Hardware Acceleration on Servers</a></p>
+<h4 id="black-screen-after-launching-isaacgym"><a class="markdownIt-Anchor" href="#black-screen-after-launching-isaacgym"></a> Black Screen After Launching IsaacGym</h4>
+<p>This is a <code>vncserver</code> forwarding issue and can be resolved by <a href="./#recommended-starting-an-xorg-server-for-nvidia-gpu-rendering">starting an Xorg server with GPU rendering</a>.</p>
+<h4 id="gnome-and-mujoco-failing-to-launch"><a class="markdownIt-Anchor" href="#gnome-and-mujoco-failing-to-launch"></a> GNOME and MuJoCo Failing to Launch</h4>
+<p>MuJoCo throws the error: <code>python: /builds/florianrhiem/pyGLFW/glfw-3.4/src/monitor.c:449: glfwGetVideoMode: Assertion monitor != NULL' failed.</code></p>
+<p>Fix: A virtual <code>Monitor</code> section is missing from <code>xorg.conf</code> (see the <code>xorg-nvidia-dummy-monitor.conf</code> configuration below).</p>
+<h2 id="recommended-starting-an-xorg-server-for-nvidia-gpu-rendering"><a class="markdownIt-Anchor" href="#recommended-starting-an-xorg-server-for-nvidia-gpu-rendering"></a> (Recommended) Starting an Xorg Server for NVIDIA GPU Rendering</h2>
+<blockquote>
+<p>This workflow requires <code>sudo</code> privileges and at least 4 terminal sessions. Using VS Code or <code>tmux</code> split panes is recommended—or jump straight to the one-click startup script at the end of this section.</p>
+</blockquote>
+<p>You only need to install <code>x11vnc</code> and <code>noVNC</code>. For detailed usage, see <a href="./#lan-screen-sharing">LAN Screen Sharing</a> above; here is the direct setup:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># Install Xorg server, x11vnc forwarding, D-Bus X11 support, and websockify proxy</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> x11vnc xserver-xorg dbus-x11 websockify
+<span class="token comment"># Lightweight XFCE4 desktop environment</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> xfce4
+<span class="token comment"># Or install the GNOME desktop environment instead</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> gnome-session gnome-terminal
+<span class="token comment"># Create a directory for noVNC</span>
+<span class="token function">mkdir</span> ~/Programs
+<span class="token builtin class-name">cd</span> ~/Programs
+<span class="token function">git</span> clone https://github.com/novnc/noVNC.git<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Check which desktop sessions are available with <code>ls /usr/share/xsessions/</code>.</p>
+<p>This is arguably the most reliable window-rendering setup on a headless Linux server: after testing various VNC forwarding approaches, this is the only one that properly renders <code>IsaacGym</code> and <code>IsaacSim</code>.</p>
+<p>Both <code>Xorg</code> and <code>Xvfb</code> can launch an X server (<code>startx</code> is also convenient, but frequently runs into permission issues, so we avoid it). However, only <code>Xorg</code> reads <code>/etc/X11/xorg.conf</code>, which is why we use <code>Xorg</code>.</p>
+<p>To render directly on an NVIDIA GPU, we launch a custom Xorg server, forward the display over VNC via <code>x11vnc</code>, expose it to the browser using <code>noVNC</code>, and finally start an <code>xfce</code> (or <code>gnome</code>) desktop session. This enables hardware-accelerated NVIDIA rendering for apps like <code>IsaacGym</code> and <code>IsaacSim</code>. Follow these steps:</p>
+<ol>
+<li>Find the PCI Bus ID of an available NVIDIA GPU (or inspect an existing <code>/etc/X11/xorg.conf</code>; if it does not exist, initialize one with <code>nvidia-xconfig</code>): <figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># Query decimal BusID with nvidia-xconfig</span>
+nvidia-xconfig --query-gpu-info
+
+<span class="token comment"># PCI BusID: PCI:xxx:x:x — note down this PCI number</span>
+
+<span class="token comment"># Alternatively, query hexadecimal BusID with nvidia-smi -q (must be converted to decimal manually)</span>
+nvidia-smi <span class="token parameter variable">-q</span> <span class="token operator">|</span> <span class="token function">grep</span> <span class="token string">"Bus Id"</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+</li>
+<li>Create a custom Xorg config file with <code>sudo vim /etc/X11/xorg-nvidia-dummy-monitor.conf</code>. You can <a href="/file/linux_screen_sharing/edid.bin">download edid.bin here</a> (captured from my physical monitor) and place it at <code>/etc/X11/edid.bin</code> to reuse the exact same display profile: <figure><div class="code-wrapper"><pre class="line-numbers language-vim" data-language="vim"><code class="language-vim">Section <span class="token string">"ServerFlags"</span>
+    Option <span class="token string">"AutoAddGPU"</span> <span class="token string">"false"</span>
+EndSection
+
+Section <span class="token string">"Device"</span>
+    Identifier     <span class="token string">"NvidiaGPU"</span>
+    Driver         <span class="token string">"nvidia"</span>
+    VendorName     <span class="token string">"NVIDIA Corporation"</span>
+    BoardName      <span class="token string">"GeForce RTX 4090"</span>
+    BusID          <span class="token string">"PCI:97:0:0"</span>
+    Option         <span class="token string">"AllowEmptyInitialConfiguration"</span> <span class="token string">"true"</span>
+    Option         <span class="token string">"ConnectedMonitor"</span> <span class="token string">"DFP-0"</span>
+    Option         <span class="token string">"CustomEDID"</span> <span class="token string">"DFP-0:/etc/X11/edid.bin"</span>  # Monitor EDID <span class="token keyword">profile</span>
+EndSection
+
+Section <span class="token string">"Monitor"</span>  # Required <span class="token keyword">for</span> launching GNOME and MuJoCo
+    Identifier     <span class="token string">"Monitor0"</span>
+    VendorName     <span class="token string">"Generic"</span>
+    ModelName      <span class="token string">"Virtual Monitor"</span>
+    HorizSync       <span class="token number">28.0</span> <span class="token operator">-</span> <span class="token number">72.0</span>
+    VertRefresh     <span class="token number">50.0</span> <span class="token operator">-</span> <span class="token number">75.0</span>
+    Option         <span class="token string">"DPMS"</span>
+EndSection
+
+Section <span class="token string">"Screen"</span>
+    Identifier     <span class="token string">"Screen0"</span>
+    Device         <span class="token string">"NvidiaGPU"</span>
+    Monitor        <span class="token string">"Monitor0"</span>
+    DefaultDepth    <span class="token number">24</span>
+    SubSection <span class="token string">"Display"</span>
+        Depth       <span class="token number">24</span>
+        Modes      <span class="token string">"1920x1080"</span>
+        Virtual     <span class="token number">1920</span> <span class="token number">1080</span>
+    EndSubSection
+EndSection
+
+Section <span class="token string">"ServerLayout"</span>
+    Identifier     <span class="token string">"Layout0"</span>
+    Screen         <span class="token string">"Screen0"</span>
+EndSection<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+</li>
+</ol>
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        Alternative monitor-free Xorg config (resolves most GPU rendering errors)
+    </div>
+    <div class='spoiler-content'>
+        <figure><div class="code-wrapper"><pre class="line-numbers language-vim" data-language="vim"><code class="language-vim">Section <span class="token string">"Device"</span>
+    Identifier     <span class="token string">"NvidiaGPU"</span>
+    Driver         <span class="token string">"nvidia"</span>
+    VendorName     <span class="token string">"NVIDIA Corporation"</span>
+    BoardName      <span class="token string">"GeForce RTX 4090"</span>
+    BusID          <span class="token string">"PCI:154:0:0"</span>  # Choose one of the BusIDs from the output above
+    Option         <span class="token string">"AllowEmptyInitialConfiguration"</span> <span class="token string">"true"</span>
+    Option         <span class="token string">"UseDisplayDevice"</span> <span class="token string">"None"</span>
+EndSection
+
+Section <span class="token string">"Screen"</span>
+    Identifier     <span class="token string">"Screen0"</span>
+    Device         <span class="token string">"NvidiaGPU"</span>
+    DefaultDepth   <span class="token number">24</span>
+    SubSection <span class="token string">"Display"</span>
+        Depth      <span class="token number">24</span>
+        Modes      <span class="token string">"1920x1080"</span>  # Change <span class="token keyword">to</span> your desired resolution<span class="token punctuation">,</span> <span class="token keyword">e</span><span class="token operator">.</span>g<span class="token operator">.</span> <span class="token string">"1280x720"</span>
+        Virtual    <span class="token number">1920</span> <span class="token number">1080</span>  # Change <span class="token keyword">to</span> your desired resolution<span class="token punctuation">,</span> <span class="token keyword">e</span><span class="token operator">.</span>g<span class="token operator">.</span> <span class="token number">1280</span> <span class="token number">720</span>
+    EndSubSection
+EndSection
+
+Section <span class="token string">"ServerLayout"</span>
+    Identifier     <span class="token string">"Layout0"</span>
+    Screen         <span class="token string">"Screen0"</span>
+EndSection<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+    </div>
+</div>
+<ol start="3">
+<li>Start the X server: <code>sudo X :1 -config /etc/X11/xorg-nvidia-dummy-monitor.conf</code> (assigns <code>DISPLAY=:1</code> using our custom config without affecting any physical monitor, since the default config remains <code>/etc/X11/xorg.conf</code>).
+<blockquote>
+<p>Verify the resolution and monitor state on the display: run <code>DISPLAY=:1 xrandr</code> and <code>DISPLAY=:1 xrandr --listmonitors</code>. If a monitor model appears in the output, the configuration is working properly.</p>
+</blockquote>
+</li>
+<li>Start <code>x11vnc</code> forwarding (<a href="./#auto-starting-x11vnc-on-boot-with-a-physical-monitor-connected">see above for x11vnc installation</a>):
+<ul>
+<li>Set a VNC password (only needed once): run <code>sudo x11vnc -storepasswd</code>. By default, this saves the password to <code>~/.vnc/passwd</code>—here <code>/root/.vnc/passwd</code>, which makes scripting convenient (note: this runs under <code>root</code>; if you prefer not to use root, store the password in your user directory instead).</li>
+<li>Launch forwarding: <code>sudo x11vnc -display :1 -rfbauth /root/.vnc/passwd -forever -shared -loop</code>. Key flags:
+<ul>
+<li><code>-display :1</code>: forward X display <code>:1</code></li>
+<li><code>-rfbauth /root/.vnc/passwd</code>: authenticate using the stored password file</li>
+<li><code>-forever</code>: keep running after the first client disconnects</li>
+<li><code>-shared</code>: allow multiple simultaneous client connections</li>
+<li><code>-loop</code>: automatically restart and reconnect if an error occurs (e.g., if the X session temporarily drops)</li>
+<li><code>-noxdamage</code>: (optional) disable the X Damage extension to fix screen-refresh issues under certain GPU drivers; when screen changes are minimal, keeping X Damage enabled significantly reduces CPU load and speeds up dirty-region detection</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Start noVNC for browser access: <code>./utils/novnc_proxy --vnc localhost:5900</code> (<a href="./#auto-starting-the-novnc-server">see above for noVNC installation</a>).</li>
+</ol>
+<p>You can now open <code>&lt;server_IP&gt;:6080</code> in your browser to view the VNC desktop. Running <code>DISPLAY=:1 xclock</code> in a terminal will display a clock window, though you won’t be able to drag it yet. Running <code>DISPLAY=:1 openbox</code> enables basic window dragging, but still lacks a full desktop session. Next, let’s launch <code>xfce4</code> or <code>gnome</code>:</p>
+<ol start="6">
+<li>Start a D-Bus session service first: <figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># Start D-Bus</span>
+<span class="token builtin class-name">eval</span> <span class="token variable"><span class="token variable">$(</span>dbus-launch --sh-syntax<span class="token variable">)</span></span>
+<span class="token builtin class-name">export</span> <span class="token environment constant">DBUS_SESSION_BUS_ADDRESS</span>
+<span class="token builtin class-name">export</span> DBUS_SESSION_BUS_PID
+<span class="token comment"># Verify that an address is returned</span>
+<span class="token builtin class-name">echo</span> <span class="token environment constant">$DBUS_SESSION_BUS_ADDRESS</span>
+<span class="token comment"># unix:abstract=/tmp/dbus-7vGHzBEZzq,guid=7fe9bcd482e14c8e918179976829d0cd</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+</li>
+<li>Start GNOME with <code>DISPLAY=:1 gnome-session</code>, or start XFCE4 with <code>DISPLAY=:1 startxfce4</code>.</li>
+<li>To launch GUI applications from any terminal, simply run <code>export DISPLAY=:1</code> once, and all subsequent graphical windows will appear on this remote desktop.</li>
+</ol>
+<p>For example, here is a demo running <code>python -m mujoco.viewer</code>, <code>./isaac-sim.sh</code>, and <code>python 1080_balls_of_solitude.py</code> under GNOME—everything works smoothly! Over an office LAN, it feels nearly as responsive as a local monitor and only requires a web browser (even on a phone):</p>
+<div id="dplayer11" class="dplayer hexo-tag-dplayer-mark" style="margin-bottom: 20px;"></div><script>(function(){var player = new DPlayer({"container":document.getElementById("dplayer11"),"autoplay":true,"theme":"#FADFA3","loop":true,"lang":"en","screenshot":true,"hotkey":true,"preload":"auto","volume":0.9,"mutex":true,"video":{"url":"/figures/computer/Linux/screen_sharing/server_vnc_mujoco_isaac_demo.mp4"}});window.dplayers||(window.dplayers=[]);window.dplayers.push(player);})()</script>
+<p>Verify which renderer is active using <code>glxinfo | grep renderer</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">$ <span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> mesa-utils
+$ glxinfo <span class="token operator">|</span> <span class="token function">grep</span> renderer
+<span class="token comment"># With NVIDIA driver:</span>
+OpenGL renderer string: NVIDIA GeForce RTX <span class="token number">4090</span>/PCIe/SSE2
+<span class="token comment"># Without GPU driver (CPU software rendering):</span>
+OpenGL renderer string: llvmpipe <span class="token punctuation">(</span>LLVM <span class="token punctuation">..</span>.<span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>A second way to verify GPU-accelerated Vulkan rendering is <code>vkcube</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">$ <span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> vulkan-tools
+$ <span class="token builtin class-name">export</span> <span class="token assign-left variable"><span class="token environment constant">DISPLAY</span></span><span class="token operator">=</span>:1
+$ vkcube<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></div></figure>
+<h3 id="one-click-startup-script"><a class="markdownIt-Anchor" href="#one-click-startup-script"></a> One-Click Startup Script</h3>
+<p>Save the script to <code>/usr/local/bin/start-vnc.sh</code> (you can place it anywhere, though <code>/usr/local/bin</code> is convenient since running it requires <code>sudo</code>). Usage:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># Paste the script below into the file</span>
+<span class="token function">sudo</span> <span class="token function">vim</span> /usr/local/bin/start-vnc.sh
+
+<span class="token comment"># Grant execute permission once</span>
+<span class="token function">sudo</span> <span class="token function">chmod</span> +x /usr/local/bin/start-vnc.sh
+
+<span class="token function">sudo</span> <span class="token function">bash</span> start-vnc.sh <span class="token environment constant">$USER</span>  <span class="token comment"># Launch the full stack and start the desktop session under your user account</span>
+
+<span class="token comment"># Press Ctrl+C to exit and automatically terminate all spawned processes</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p><strong>Legacy version: update line 39 to your noVNC path; if you did not set an <code>x11vnc</code> password, comment out line 33 and uncomment line 35.</strong></p>
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        Legacy start-vnc.sh script
+    </div>
+    <div class='spoiler-content'>
+        <figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token shebang important">#!/bin/bash</span>
+
+<span class="token comment"># 使用方法, 第一个参数为当前的用户名, 用于启动gnome会话</span>
+<span class="token comment"># sudo bash /usr/local/bin/start-vnc.sh $USER</span>
+
+<span class="token comment"># 检查端口6080是否被占用</span>
+<span class="token keyword">if</span> <span class="token function">lsof</span> <span class="token parameter variable">-i:6080</span> <span class="token parameter variable">-sTCP:LISTEN</span> <span class="token operator">></span> /dev/null <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+    <span class="token builtin class-name">echo</span> <span class="token string">"端口6080已被占用，脚本将不再继续启动，请用 http://&lt;IP>:6080/vnc.html 连接，export DISPLAY=:1 来可视化命令行启动的界面"</span>
+    <span class="token builtin class-name">exit</span> <span class="token number">1</span>
+<span class="token keyword">fi</span>
+
+<span class="token comment"># 设置进程组，方便退出时统一管理</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-m</span>
+
+<span class="token comment"># 启动 X Server</span>
+<span class="token function">sudo</span> /usr/bin/X :1 <span class="token parameter variable">-config</span> /etc/X11/xorg-nvidia-dummy-monitor.conf <span class="token operator">&amp;</span>
+<span class="token assign-left variable">x_pid</span><span class="token operator">=</span><span class="token variable">$!</span>
+
+<span class="token comment"># 等待 X Server 启动</span>
+<span class="token function">sleep</span> <span class="token number">3</span>
+
+<span class="token comment"># 启动 DBus 会话服务</span>
+<span class="token builtin class-name">eval</span> <span class="token variable"><span class="token variable">$(</span>dbus-launch --sh-syntax<span class="token variable">)</span></span>
+<span class="token builtin class-name">export</span> <span class="token environment constant">DBUS_SESSION_BUS_ADDRESS</span>
+<span class="token builtin class-name">export</span> DBUS_SESSION_BUS_PID
+
+<span class="token comment"># 启动桌面环境（Gnome / Xfce）这里必须要用$1用户身份启动, 避免出现无法登陆的问题</span>
+<span class="token function">sudo</span> <span class="token parameter variable">-u</span> <span class="token variable">$1</span> <span class="token assign-left variable"><span class="token environment constant">DISPLAY</span></span><span class="token operator">=</span>:1 startxfce4 <span class="token operator">&amp;</span>  <span class="token comment"># 或者启动xfce4</span>
+<span class="token comment"># sudo -u $1 DISPLAY=:1 gnome-session &amp;  # 或者启动gnome</span>
+<span class="token assign-left variable">gnome_pid</span><span class="token operator">=</span><span class="token variable">$!</span>
+
+<span class="token comment"># 启动 x11vnc</span>
+x11vnc <span class="token parameter variable">-display</span> :1 <span class="token parameter variable">-rfbauth</span> /root/.vnc/passwd <span class="token parameter variable">-forever</span> <span class="token parameter variable">-shared</span> <span class="token parameter variable">-loop</span> <span class="token parameter variable">-nodpms</span> <span class="token operator">&amp;</span>
+<span class="token comment"># 或者无密码启动 (简单)</span>
+<span class="token comment"># x11vnc -display :1 -forever -shared -loop -nodpms &amp;</span>
+<span class="token assign-left variable">vnc_pid</span><span class="token operator">=</span><span class="token variable">$!</span>
+
+<span class="token comment"># 启动 noVNC proxy</span>
+/data/user/wutianyang/programs/noVNC/utils/novnc_proxy <span class="token parameter variable">--vnc</span> localhost:5900 <span class="token operator">&amp;</span>
+<span class="token assign-left variable">novnc_pid</span><span class="token operator">=</span><span class="token variable">$!</span>
+
+<span class="token function">sleep</span> <span class="token number">5</span>
+<span class="token builtin class-name">echo</span> <span class="token string">"脚本全部启动完毕，请用 http://&lt;IP>:6080/vnc.html 连接，export DISPLAY=:1 来可视化命令行启动的界面"</span>
+
+<span class="token comment"># 定义清理函数</span>
+<span class="token function-name function">cleanup</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+    <span class="token builtin class-name">echo</span> <span class="token string">"正在退出，清理子进程..."</span>
+
+    <span class="token comment"># 杀掉 novnc_proxy</span>
+    <span class="token keyword">if</span> <span class="token function">ps</span> <span class="token parameter variable">-p</span> <span class="token variable">$novnc_pid</span> <span class="token operator">></span> /dev/null <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+        <span class="token builtin class-name">echo</span> <span class="token string">"杀掉 noVNC proxy (PID=<span class="token variable">$novnc_pid</span>)"</span>
+        <span class="token function">kill</span> <span class="token parameter variable">-TERM</span> <span class="token variable">$novnc_pid</span>
+    <span class="token keyword">fi</span>
+
+    <span class="token comment"># 杀掉 x11vnc</span>
+    <span class="token keyword">if</span> <span class="token function">ps</span> <span class="token parameter variable">-p</span> <span class="token variable">$vnc_pid</span> <span class="token operator">></span> /dev/null <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+        <span class="token builtin class-name">echo</span> <span class="token string">"杀掉 x11vnc (PID=<span class="token variable">$vnc_pid</span>)"</span>
+        <span class="token function">kill</span> <span class="token parameter variable">-TERM</span> <span class="token variable">$vnc_pid</span>
+    <span class="token keyword">fi</span>
+
+    <span class="token comment"># 杀掉 XFCE</span>
+    <span class="token keyword">if</span> <span class="token function">ps</span> <span class="token parameter variable">-p</span> <span class="token variable">$gnome_pid</span> <span class="token operator">></span> /dev/null <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+        <span class="token builtin class-name">echo</span> <span class="token string">"杀掉 XFCE (PID=<span class="token variable">$gnome_pid</span>)"</span>
+        <span class="token function">kill</span> <span class="token parameter variable">-TERM</span> <span class="token variable">$gnome_pid</span>
+    <span class="token keyword">fi</span>
+
+    <span class="token comment"># 杀掉 X Server</span>
+    <span class="token keyword">if</span> <span class="token function">ps</span> <span class="token parameter variable">-p</span> <span class="token variable">$x_pid</span> <span class="token operator">></span> /dev/null <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+        <span class="token builtin class-name">echo</span> <span class="token string">"杀掉 X Server (PID=<span class="token variable">$x_pid</span>)"</span>
+        <span class="token function">sudo</span> <span class="token function">kill</span> <span class="token parameter variable">-TERM</span> <span class="token variable">$x_pid</span>
+    <span class="token keyword">fi</span>
+
+    <span class="token comment"># 杀掉 dbus-daemon（如果有）</span>
+    <span class="token keyword">if</span> <span class="token punctuation">[</span> <span class="token parameter variable">-n</span> <span class="token string">"<span class="token variable">$DBUS_SESSION_BUS_PID</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+        <span class="token builtin class-name">echo</span> <span class="token string">"杀掉 dbus-daemon (PID=<span class="token variable">$DBUS_SESSION_BUS_PID</span>)"</span>
+        <span class="token function">kill</span> <span class="token parameter variable">-TERM</span> <span class="token string">"<span class="token variable">$DBUS_SESSION_BUS_PID</span>"</span>
+    <span class="token keyword">fi</span>
+
+    <span class="token builtin class-name">echo</span> <span class="token string">"清理完成，退出脚本。"</span>
+    <span class="token builtin class-name">exit</span> <span class="token number">0</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token comment"># 注册退出清理钩子</span>
+<span class="token builtin class-name">trap</span> cleanup SIGINT SIGTERM EXIT
+
+<span class="token comment"># 当X服务退出（或手动 Ctrl+C）全部kill</span>
+<span class="token function">wait</span> <span class="token variable">$x_pid</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+    </div>
+</div>
+<p><strong>Updated version: update <code>MANUAL_NOVNC_DIR</code> at the top to your cloned <code>noVNC</code> directory, and set <code>MANUAL_VNC_PASSWORD</code> to choose whether password authentication is required for noVNC.</strong></p>
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        Updated start-vnc.sh script (refactored with GPT)
+    </div>
+    <div class='spoiler-content'>
+        <figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+
+<span class="token comment"># Usage:</span>
+<span class="token comment">#   sudo bash /usr/local/bin/start-vnc.sh &lt;username></span>
+<span class="token comment">#</span>
+<span class="token comment"># This script starts a virtual X display, an XFCE desktop, x11vnc, and noVNC.</span>
+<span class="token comment"># It is intentionally verbose: every component gets a log file and every</span>
+<span class="token comment"># startup step is verified so the actual failure point is visible.</span>
+
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-Eeuo</span> pipefail
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-m</span>
+
+<span class="token comment"># ========================= 手动配置区域 =========================</span>
+<span class="token comment"># 换机器或换安装位置时，优先只改这里。</span>
+<span class="token comment">#</span>
+<span class="token comment"># noVNC 页面目录：</span>
+<span class="token comment">#   这里必须是 noVNC 的网页目录，目录下面需要有 vnc.html。</span>
+<span class="token comment">#   脚本会用 websockify 把这个目录发布到 NOVNC_PORT。</span>
+<span class="token assign-left variable">MANUAL_NOVNC_DIR</span><span class="token operator">=</span><span class="token string">"/home/unitree/Programs/noVNC"</span>
+<span class="token comment">#</span>
+<span class="token comment"># x11vnc 连接密码：</span>
+<span class="token comment">#   MANUAL_VNC_PASSWORD：非空则使用密码连接，若密码文件MANUAL_VNC_PASSWORD_FILE存在，</span>
+<span class="token comment">#   通过 MANUAL_VNC_PASSWORD_RESET 判断是否覆盖密码文件。空字符串则不使用密码连接。</span>
+<span class="token assign-left variable">MANUAL_VNC_PASSWORD</span><span class="token operator">=</span><span class="token string">"123"</span>
+<span class="token assign-left variable">MANUAL_VNC_PASSWORD_FILE</span><span class="token operator">=</span><span class="token string">"/root/.vnc/passwd"</span>
+<span class="token assign-left variable">MANUAL_VNC_PASSWORD_RESET</span><span class="token operator">=</span><span class="token number">0</span>
+<span class="token comment"># ==============================================================</span>
+
+<span class="token assign-left variable">DISPLAY_NUM</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$&#123;DISPLAY_NUM<span class="token operator">:-</span>1&#125;</span>"</span>
+<span class="token assign-left variable">DISPLAY_VALUE</span><span class="token operator">=</span><span class="token string">":<span class="token variable">$&#123;DISPLAY_NUM&#125;</span>"</span>
+<span class="token assign-left variable">VNC_PORT</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$&#123;VNC_PORT<span class="token operator">:-</span>5900&#125;</span>"</span>
+<span class="token assign-left variable">NOVNC_PORT</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$&#123;NOVNC_PORT<span class="token operator">:-</span>6080&#125;</span>"</span>
+<span class="token assign-left variable">XORG_CONF</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$&#123;XORG_CONF<span class="token operator">:-</span><span class="token operator">/</span>etc<span class="token operator">/</span>X11<span class="token operator">/</span>xorg-nvidia-dummy-monitor.conf&#125;</span>"</span>
+<span class="token assign-left variable">NOVNC_DIR</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$&#123;NOVNC_DIR<span class="token operator">:-</span>$MANUAL_NOVNC_DIR&#125;</span>"</span>
+<span class="token assign-left variable">VNC_PASSWORD</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$&#123;VNC_PASSWORD<span class="token operator">:-</span>$MANUAL_VNC_PASSWORD&#125;</span>"</span>
+<span class="token assign-left variable">VNC_PASSWORD_FILE</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$&#123;VNC_PASSWORD_FILE<span class="token operator">:-</span>$MANUAL_VNC_PASSWORD_FILE&#125;</span>"</span>
+<span class="token assign-left variable">VNC_PASSWORD_RESET</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$&#123;VNC_PASSWORD_RESET<span class="token operator">:-</span>$MANUAL_VNC_PASSWORD_RESET&#125;</span>"</span>
+<span class="token assign-left variable">TARGET_USER</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$&#123;1<span class="token operator">:-</span>&#125;</span>"</span>
+<span class="token assign-left variable">LOG_DIR</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$&#123;LOG_DIR<span class="token operator">:-</span><span class="token operator">/</span>tmp<span class="token operator">/</span>start-vnc&#125;</span>"</span>
+
+<span class="token assign-left variable">x_pid</span><span class="token operator">=</span><span class="token string">""</span>
+<span class="token assign-left variable">dbus_pid</span><span class="token operator">=</span><span class="token string">""</span>
+<span class="token assign-left variable">desktop_pid</span><span class="token operator">=</span><span class="token string">""</span>
+<span class="token assign-left variable">vnc_pid</span><span class="token operator">=</span><span class="token string">""</span>
+<span class="token assign-left variable">novnc_pid</span><span class="token operator">=</span><span class="token string">""</span>
+<span class="token assign-left variable">vnc_auth_args</span><span class="token operator">=</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token parameter variable">-t</span> <span class="token number">1</span> <span class="token operator">&amp;&amp;</span> <span class="token parameter variable">-z</span> <span class="token string">"<span class="token variable">$&#123;NO_COLOR<span class="token operator">:-</span>&#125;</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+  <span class="token assign-left variable">COLOR_INFO</span><span class="token operator">=</span><span class="token string">$'<span class="token entity" title="\033">\033</span>[1;34m'</span>
+  <span class="token assign-left variable">COLOR_SUCCESS</span><span class="token operator">=</span><span class="token string">$'<span class="token entity" title="\033">\033</span>[1;32m'</span>
+  <span class="token assign-left variable">COLOR_WARNING</span><span class="token operator">=</span><span class="token string">$'<span class="token entity" title="\033">\033</span>[1;33m'</span>
+  <span class="token assign-left variable">COLOR_ERROR</span><span class="token operator">=</span><span class="token string">$'<span class="token entity" title="\033">\033</span>[1;31m'</span>
+  <span class="token assign-left variable">COLOR_HINT</span><span class="token operator">=</span><span class="token string">$'<span class="token entity" title="\033">\033</span>[1;36m'</span>
+  <span class="token assign-left variable">COLOR_RESET</span><span class="token operator">=</span><span class="token string">$'<span class="token entity" title="\033">\033</span>[0m'</span>
+<span class="token keyword">else</span>
+  <span class="token assign-left variable">COLOR_INFO</span><span class="token operator">=</span><span class="token string">""</span>
+  <span class="token assign-left variable">COLOR_SUCCESS</span><span class="token operator">=</span><span class="token string">""</span>
+  <span class="token assign-left variable">COLOR_WARNING</span><span class="token operator">=</span><span class="token string">""</span>
+  <span class="token assign-left variable">COLOR_ERROR</span><span class="token operator">=</span><span class="token string">""</span>
+  <span class="token assign-left variable">COLOR_HINT</span><span class="token operator">=</span><span class="token string">""</span>
+  <span class="token assign-left variable">COLOR_RESET</span><span class="token operator">=</span><span class="token string">""</span>
+<span class="token keyword">fi</span>
+
+<span class="token function-name function">log_msg</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+  <span class="token builtin class-name">local</span> <span class="token assign-left variable">level</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$1</span>"</span>
+  <span class="token builtin class-name">local</span> <span class="token assign-left variable">color</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$2</span>"</span>
+  <span class="token builtin class-name">shift</span> <span class="token number">2</span>
+  <span class="token builtin class-name">printf</span> <span class="token string">'%s[%(%F %T)T] [%s]%s %s\n'</span> <span class="token string">"<span class="token variable">$color</span>"</span> <span class="token parameter variable">-1</span> <span class="token string">"<span class="token variable">$level</span>"</span> <span class="token string">"<span class="token variable">$COLOR_RESET</span>"</span> <span class="token string">"<span class="token variable">$*</span>"</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token function-name function">info</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+  log_msg <span class="token string">"INFO"</span> <span class="token string">"<span class="token variable">$COLOR_INFO</span>"</span> <span class="token string">"<span class="token variable">$*</span>"</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token function-name function">success</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+  log_msg <span class="token string">"SUCCESS"</span> <span class="token string">"<span class="token variable">$COLOR_SUCCESS</span>"</span> <span class="token string">"<span class="token variable">$*</span>"</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token function-name function">warning</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+  log_msg <span class="token string">"WARNING"</span> <span class="token string">"<span class="token variable">$COLOR_WARNING</span>"</span> <span class="token string">"<span class="token variable">$*</span>"</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token function-name function">error</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+  log_msg <span class="token string">"ERROR"</span> <span class="token string">"<span class="token variable">$COLOR_ERROR</span>"</span> <span class="token string">"<span class="token variable">$*</span>"</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token function-name function">hint</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+  log_msg <span class="token string">"HINT"</span> <span class="token string">"<span class="token variable">$COLOR_HINT</span>"</span> <span class="token string">"<span class="token variable">$*</span>"</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token function-name function">fail</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+  error <span class="token string">"<span class="token variable">$*</span>"</span>
+  hint <span class="token string">"Logs are in: <span class="token variable">$&#123;LOG_DIR&#125;</span>"</span>
+  <span class="token builtin class-name">exit</span> <span class="token number">1</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token function-name function">show_tail</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+  <span class="token builtin class-name">local</span> <span class="token assign-left variable">file</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$1</span>"</span>
+  <span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token parameter variable">-f</span> <span class="token string">"<span class="token variable">$file</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+    warning <span class="token string">"Last lines of <span class="token variable">$&#123;file&#125;</span>:"</span>
+    <span class="token function">tail</span> <span class="token parameter variable">-n</span> <span class="token number">80</span> <span class="token string">"<span class="token variable">$file</span>"</span> <span class="token operator">||</span> <span class="token boolean">true</span>
+  <span class="token keyword">fi</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token function-name function">need_cmd</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+  <span class="token builtin class-name">local</span> <span class="token assign-left variable">cmd</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$1</span>"</span>
+  <span class="token builtin class-name">local</span> <span class="token assign-left variable">hint</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$2</span>"</span>
+  <span class="token keyword">if</span> <span class="token operator">!</span> <span class="token builtin class-name">command</span> <span class="token parameter variable">-v</span> <span class="token string">"<span class="token variable">$cmd</span>"</span> <span class="token operator">></span>/dev/null <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+    fail <span class="token string">"Missing command '<span class="token variable">$&#123;cmd&#125;</span>'. <span class="token variable">$&#123;hint&#125;</span>"</span>
+  <span class="token keyword">fi</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token function-name function">port_in_use</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+  <span class="token builtin class-name">local</span> <span class="token assign-left variable">port</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$1</span>"</span>
+  ss <span class="token parameter variable">-ltnH</span> <span class="token string">"sport = :<span class="token variable">$&#123;port&#125;</span>"</span> <span class="token operator"><span class="token file-descriptor important">2</span>></span>/dev/null <span class="token operator">|</span> <span class="token function">grep</span> <span class="token parameter variable">-q</span> <span class="token builtin class-name">.</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token function-name function">show_port_owner</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+  <span class="token builtin class-name">local</span> <span class="token assign-left variable">port</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$1</span>"</span>
+  warning <span class="token string">"Port <span class="token variable">$&#123;port&#125;</span> status:"</span>
+  ss <span class="token parameter variable">-ltnp</span> <span class="token string">"sport = :<span class="token variable">$&#123;port&#125;</span>"</span> <span class="token operator"><span class="token file-descriptor important">2</span>></span>/dev/null <span class="token operator">||</span> <span class="token boolean">true</span>
+  <span class="token keyword">if</span> <span class="token builtin class-name">command</span> <span class="token parameter variable">-v</span> <span class="token function">lsof</span> <span class="token operator">></span>/dev/null <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+    <span class="token function">lsof</span> <span class="token parameter variable">-nP</span> -iTCP:<span class="token string">"<span class="token variable">$&#123;port&#125;</span>"</span> <span class="token parameter variable">-sTCP:LISTEN</span> <span class="token operator"><span class="token file-descriptor important">2</span>></span>/dev/null <span class="token operator">||</span> <span class="token boolean">true</span>
+  <span class="token keyword">fi</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token function-name function">wait_for_process</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+  <span class="token builtin class-name">local</span> <span class="token assign-left variable">pid</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$1</span>"</span>
+  <span class="token builtin class-name">local</span> <span class="token assign-left variable">name</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$2</span>"</span>
+  <span class="token builtin class-name">local</span> <span class="token assign-left variable">logfile</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$3</span>"</span>
+  <span class="token function">sleep</span> <span class="token number">0.5</span>
+  <span class="token keyword">if</span> <span class="token operator">!</span> <span class="token function">kill</span> <span class="token parameter variable">-0</span> <span class="token string">"<span class="token variable">$pid</span>"</span> <span class="token operator">></span>/dev/null <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+    show_tail <span class="token string">"<span class="token variable">$logfile</span>"</span>
+    fail <span class="token string">"<span class="token variable">$&#123;name&#125;</span> exited during startup."</span>
+  <span class="token keyword">fi</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token function-name function">wait_for_socket</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+  <span class="token builtin class-name">local</span> <span class="token assign-left variable">port</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$1</span>"</span>
+  <span class="token builtin class-name">local</span> <span class="token assign-left variable">name</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$2</span>"</span>
+  <span class="token builtin class-name">local</span> <span class="token assign-left variable">logfile</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$3</span>"</span>
+  <span class="token builtin class-name">local</span> i
+  <span class="token keyword">for</span> <span class="token for-or-select variable">i</span> <span class="token keyword">in</span> <span class="token punctuation">&#123;</span><span class="token number">1</span><span class="token punctuation">..</span><span class="token number">30</span><span class="token punctuation">&#125;</span><span class="token punctuation">;</span> <span class="token keyword">do</span>
+    <span class="token keyword">if</span> port_in_use <span class="token string">"<span class="token variable">$port</span>"</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+      success <span class="token string">"<span class="token variable">$&#123;name&#125;</span> is listening on TCP <span class="token variable">$&#123;port&#125;</span>."</span>
+      <span class="token builtin class-name">return</span> <span class="token number">0</span>
+    <span class="token keyword">fi</span>
+    <span class="token function">sleep</span> <span class="token number">0.3</span>
+  <span class="token keyword">done</span>
+  show_tail <span class="token string">"<span class="token variable">$logfile</span>"</span>
+  show_port_owner <span class="token string">"<span class="token variable">$port</span>"</span>
+  fail <span class="token string">"<span class="token variable">$&#123;name&#125;</span> did not start listening on TCP <span class="token variable">$&#123;port&#125;</span>."</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token function-name function">wait_for_x_socket</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+  <span class="token builtin class-name">local</span> <span class="token assign-left variable">sock</span><span class="token operator">=</span><span class="token string">"/tmp/.X11-unix/X<span class="token variable">$&#123;DISPLAY_NUM&#125;</span>"</span>
+  <span class="token builtin class-name">local</span> <span class="token assign-left variable">logfile</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$1</span>"</span>
+  <span class="token builtin class-name">local</span> i
+  <span class="token keyword">for</span> <span class="token for-or-select variable">i</span> <span class="token keyword">in</span> <span class="token punctuation">&#123;</span><span class="token number">1</span><span class="token punctuation">..</span><span class="token number">30</span><span class="token punctuation">&#125;</span><span class="token punctuation">;</span> <span class="token keyword">do</span>
+    <span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token parameter variable">-S</span> <span class="token string">"<span class="token variable">$sock</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+      success <span class="token string">"X server socket is ready: <span class="token variable">$&#123;sock&#125;</span>"</span>
+      <span class="token builtin class-name">return</span> <span class="token number">0</span>
+    <span class="token keyword">fi</span>
+    <span class="token function">sleep</span> <span class="token number">0.3</span>
+  <span class="token keyword">done</span>
+  show_tail <span class="token string">"<span class="token variable">$logfile</span>"</span>
+  fail <span class="token string">"X server did not create <span class="token variable">$&#123;sock&#125;</span>."</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token function-name function">ensure_vnc_password</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+  <span class="token assign-left variable">vnc_auth_args</span><span class="token operator">=</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+  <span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token parameter variable">-z</span> <span class="token string">"<span class="token variable">$VNC_PASSWORD</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+    warning <span class="token string">"MANUAL_VNC_PASSWORD is empty; native VNC will start without a password."</span>
+    <span class="token assign-left variable">vnc_auth_args</span><span class="token operator">=</span><span class="token punctuation">(</span>-nopw<span class="token punctuation">)</span>
+    <span class="token builtin class-name">return</span> <span class="token number">0</span>
+  <span class="token keyword">fi</span>
+
+  <span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token parameter variable">-z</span> <span class="token string">"<span class="token variable">$VNC_PASSWORD_FILE</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+    fail <span class="token string">"VNC_PASSWORD_FILE is empty. Set MANUAL_VNC_PASSWORD_FILE near the top of this script."</span>
+  <span class="token keyword">fi</span>
+
+  <span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token string">"<span class="token variable">$VNC_PASSWORD_RESET</span>"</span> <span class="token operator">==</span> <span class="token string">"1"</span> <span class="token operator">&amp;&amp;</span> <span class="token parameter variable">-f</span> <span class="token string">"<span class="token variable">$VNC_PASSWORD_FILE</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+    warning <span class="token string">"Resetting x11vnc password file: <span class="token variable">$&#123;VNC_PASSWORD_FILE&#125;</span>"</span>
+    <span class="token function">rm</span> <span class="token parameter variable">-f</span> <span class="token string">"<span class="token variable">$VNC_PASSWORD_FILE</span>"</span>
+  <span class="token keyword">fi</span>
+
+  <span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token operator">!</span> <span class="token parameter variable">-f</span> <span class="token string">"<span class="token variable">$VNC_PASSWORD_FILE</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+    <span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token parameter variable">-z</span> <span class="token string">"<span class="token variable">$VNC_PASSWORD</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+      fail <span class="token string">"VNC password file does not exist and VNC_PASSWORD is empty. Set MANUAL_VNC_PASSWORD near the top of this script."</span>
+    <span class="token keyword">fi</span>
+    info <span class="token string">"Creating x11vnc password file: <span class="token variable">$&#123;VNC_PASSWORD_FILE&#125;</span>"</span>
+    <span class="token function">install</span> <span class="token parameter variable">-d</span> <span class="token parameter variable">-m</span> <span class="token number">700</span> <span class="token string">"<span class="token variable"><span class="token variable">$(</span><span class="token function">dirname</span> <span class="token string">"<span class="token variable">$VNC_PASSWORD_FILE</span>"</span><span class="token variable">)</span></span>"</span>
+    x11vnc <span class="token parameter variable">-storepasswd</span> <span class="token string">"<span class="token variable">$VNC_PASSWORD</span>"</span> <span class="token string">"<span class="token variable">$VNC_PASSWORD_FILE</span>"</span> <span class="token operator">></span>/dev/null <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span>
+    <span class="token function">chmod</span> <span class="token number">600</span> <span class="token string">"<span class="token variable">$VNC_PASSWORD_FILE</span>"</span>
+    success <span class="token string">"Created x11vnc password file."</span>
+  <span class="token keyword">else</span>
+    success <span class="token string">"Using existing x11vnc password file: <span class="token variable">$&#123;VNC_PASSWORD_FILE&#125;</span>"</span>
+  <span class="token keyword">fi</span>
+
+  <span class="token assign-left variable">vnc_auth_args</span><span class="token operator">=</span><span class="token punctuation">(</span>-rfbauth <span class="token string">"<span class="token variable">$VNC_PASSWORD_FILE</span>"</span><span class="token punctuation">)</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token function-name function">cleanup</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+  <span class="token builtin class-name">local</span> <span class="token assign-left variable">code</span><span class="token operator">=</span><span class="token variable">$?</span>
+  <span class="token builtin class-name">trap</span> - EXIT INT <span class="token environment constant">TERM</span>
+  warning <span class="token string">"Cleaning up child processes..."</span>
+
+  <span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token parameter variable">-n</span> <span class="token string">"<span class="token variable">$&#123;novnc_pid&#125;</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span> <span class="token operator">&amp;&amp;</span> <span class="token function">kill</span> <span class="token parameter variable">-0</span> <span class="token string">"<span class="token variable">$novnc_pid</span>"</span> <span class="token operator">></span>/dev/null <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+    warning <span class="token string">"Stopping noVNC proxy PID=<span class="token variable">$&#123;novnc_pid&#125;</span>"</span>
+    <span class="token function">kill</span> <span class="token parameter variable">-TERM</span> <span class="token string">"<span class="token variable">$novnc_pid</span>"</span> <span class="token operator"><span class="token file-descriptor important">2</span>></span>/dev/null <span class="token operator">||</span> <span class="token boolean">true</span>
+  <span class="token keyword">fi</span>
+
+  <span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token parameter variable">-n</span> <span class="token string">"<span class="token variable">$&#123;vnc_pid&#125;</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span> <span class="token operator">&amp;&amp;</span> <span class="token function">kill</span> <span class="token parameter variable">-0</span> <span class="token string">"<span class="token variable">$vnc_pid</span>"</span> <span class="token operator">></span>/dev/null <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+    warning <span class="token string">"Stopping x11vnc PID=<span class="token variable">$&#123;vnc_pid&#125;</span>"</span>
+    <span class="token function">kill</span> <span class="token parameter variable">-TERM</span> <span class="token string">"<span class="token variable">$vnc_pid</span>"</span> <span class="token operator"><span class="token file-descriptor important">2</span>></span>/dev/null <span class="token operator">||</span> <span class="token boolean">true</span>
+  <span class="token keyword">fi</span>
+
+  <span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token parameter variable">-n</span> <span class="token string">"<span class="token variable">$&#123;desktop_pid&#125;</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span> <span class="token operator">&amp;&amp;</span> <span class="token function">kill</span> <span class="token parameter variable">-0</span> <span class="token string">"<span class="token variable">$desktop_pid</span>"</span> <span class="token operator">></span>/dev/null <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+    warning <span class="token string">"Stopping XFCE PID=<span class="token variable">$&#123;desktop_pid&#125;</span>"</span>
+    <span class="token function">kill</span> <span class="token parameter variable">-TERM</span> <span class="token string">"<span class="token variable">$desktop_pid</span>"</span> <span class="token operator"><span class="token file-descriptor important">2</span>></span>/dev/null <span class="token operator">||</span> <span class="token boolean">true</span>
+  <span class="token keyword">fi</span>
+
+  <span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token parameter variable">-n</span> <span class="token string">"<span class="token variable">$&#123;x_pid&#125;</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span> <span class="token operator">&amp;&amp;</span> <span class="token function">kill</span> <span class="token parameter variable">-0</span> <span class="token string">"<span class="token variable">$x_pid</span>"</span> <span class="token operator">></span>/dev/null <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+    warning <span class="token string">"Stopping X server PID=<span class="token variable">$&#123;x_pid&#125;</span>"</span>
+    <span class="token function">kill</span> <span class="token parameter variable">-TERM</span> <span class="token string">"<span class="token variable">$x_pid</span>"</span> <span class="token operator"><span class="token file-descriptor important">2</span>></span>/dev/null <span class="token operator">||</span> <span class="token boolean">true</span>
+  <span class="token keyword">fi</span>
+
+  <span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token parameter variable">-n</span> <span class="token string">"<span class="token variable">$&#123;dbus_pid&#125;</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span> <span class="token operator">&amp;&amp;</span> <span class="token function">kill</span> <span class="token parameter variable">-0</span> <span class="token string">"<span class="token variable">$dbus_pid</span>"</span> <span class="token operator">></span>/dev/null <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+    warning <span class="token string">"Stopping dbus-daemon PID=<span class="token variable">$&#123;dbus_pid&#125;</span>"</span>
+    <span class="token function">kill</span> <span class="token parameter variable">-TERM</span> <span class="token string">"<span class="token variable">$dbus_pid</span>"</span> <span class="token operator"><span class="token file-descriptor important">2</span>></span>/dev/null <span class="token operator">||</span> <span class="token boolean">true</span>
+  <span class="token keyword">fi</span>
+
+  success <span class="token string">"Cleanup complete."</span>
+  <span class="token builtin class-name">exit</span> <span class="token string">"<span class="token variable">$code</span>"</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token builtin class-name">trap</span> cleanup EXIT INT <span class="token environment constant">TERM</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token string">"<span class="token environment constant">$EUID</span>"</span> <span class="token parameter variable">-ne</span> <span class="token number">0</span> <span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+  fail <span class="token string">"Please run with sudo: sudo bash /usr/local/bin/start-vnc.sh &lt;username>"</span>
+<span class="token keyword">fi</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token parameter variable">-z</span> <span class="token string">"<span class="token variable">$TARGET_USER</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+  fail <span class="token string">"Missing username. Example: sudo bash /usr/local/bin/start-vnc.sh unitree"</span>
+<span class="token keyword">fi</span>
+
+<span class="token keyword">if</span> <span class="token operator">!</span> <span class="token function">id</span> <span class="token string">"<span class="token variable">$TARGET_USER</span>"</span> <span class="token operator">></span>/dev/null <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+  fail <span class="token string">"User '<span class="token variable">$&#123;TARGET_USER&#125;</span>' does not exist."</span>
+<span class="token keyword">fi</span>
+
+<span class="token function">install</span> <span class="token parameter variable">-d</span> <span class="token parameter variable">-m</span> <span class="token number">1777</span> <span class="token string">"<span class="token variable">$LOG_DIR</span>"</span>
+
+<span class="token assign-left variable">X_LOG</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$&#123;LOG_DIR&#125;</span>/xorg-<span class="token variable">$&#123;DISPLAY_NUM&#125;</span>.log"</span>
+<span class="token assign-left variable">DESKTOP_LOG</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$&#123;LOG_DIR&#125;</span>/xfce-<span class="token variable">$&#123;DISPLAY_NUM&#125;</span>.log"</span>
+<span class="token assign-left variable">VNC_LOG</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$&#123;LOG_DIR&#125;</span>/x11vnc-<span class="token variable">$&#123;DISPLAY_NUM&#125;</span>.log"</span>
+<span class="token assign-left variable">NOVNC_LOG</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$&#123;LOG_DIR&#125;</span>/novnc-<span class="token variable">$&#123;DISPLAY_NUM&#125;</span>.log"</span>
+
+<span class="token builtin class-name">:</span> <span class="token operator">></span> <span class="token string">"<span class="token variable">$X_LOG</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token operator">></span> <span class="token string">"<span class="token variable">$DESKTOP_LOG</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token operator">></span> <span class="token string">"<span class="token variable">$VNC_LOG</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token operator">></span> <span class="token string">"<span class="token variable">$NOVNC_LOG</span>"</span>
+<span class="token function">chmod</span> 0666 <span class="token string">"<span class="token variable">$X_LOG</span>"</span> <span class="token string">"<span class="token variable">$DESKTOP_LOG</span>"</span> <span class="token string">"<span class="token variable">$VNC_LOG</span>"</span> <span class="token string">"<span class="token variable">$NOVNC_LOG</span>"</span>
+
+info <span class="token string">"Starting VNC stack for user '<span class="token variable">$&#123;TARGET_USER&#125;</span>'"</span>
+info <span class="token string">"Ports: noVNC browser=<span class="token variable">$&#123;NOVNC_PORT&#125;</span>, native VNC=<span class="token variable">$&#123;VNC_PORT&#125;</span>, DISPLAY=<span class="token variable">$&#123;DISPLAY_VALUE&#125;</span>"</span>
+info <span class="token string">"Manual config: NOVNC_DIR=<span class="token variable">$&#123;NOVNC_DIR&#125;</span>"</span>
+<span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token parameter variable">-z</span> <span class="token string">"<span class="token variable">$VNC_PASSWORD</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+  warning <span class="token string">"Manual config: VNC password disabled because MANUAL_VNC_PASSWORD is empty."</span>
+<span class="token keyword">else</span>
+  info <span class="token string">"Manual config: VNC_PASSWORD_FILE=<span class="token variable">$&#123;VNC_PASSWORD_FILE&#125;</span>"</span>
+<span class="token keyword">fi</span>
+info <span class="token string">"Logs:"</span>
+info <span class="token string">"  X server: <span class="token variable">$&#123;X_LOG&#125;</span>"</span>
+info <span class="token string">"  XFCE:     <span class="token variable">$&#123;DESKTOP_LOG&#125;</span>"</span>
+info <span class="token string">"  x11vnc:   <span class="token variable">$&#123;VNC_LOG&#125;</span>"</span>
+info <span class="token string">"  noVNC:    <span class="token variable">$&#123;NOVNC_LOG&#125;</span>"</span>
+
+need_cmd X <span class="token string">"Install xserver-xorg or check /usr/bin/X."</span>
+need_cmd dbus-launch <span class="token string">"Install dbus-x11."</span>
+need_cmd startxfce4 <span class="token string">"Install XFCE: sudo apt install xfce4 xfce4-session"</span>
+need_cmd x11vnc <span class="token string">"Install x11vnc: sudo apt install x11vnc"</span>
+need_cmd websockify <span class="token string">"Install websockify: sudo apt install websockify"</span>
+need_cmd ss <span class="token string">"Install iproute2."</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token operator">!</span> <span class="token parameter variable">-f</span> <span class="token string">"<span class="token variable">$XORG_CONF</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+  fail <span class="token string">"Missing Xorg config: <span class="token variable">$&#123;XORG_CONF&#125;</span>"</span>
+<span class="token keyword">fi</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token operator">!</span> <span class="token parameter variable">-d</span> <span class="token string">"<span class="token variable">$NOVNC_DIR</span>"</span> <span class="token operator">||</span> <span class="token operator">!</span> <span class="token parameter variable">-f</span> <span class="token string">"<span class="token variable">$&#123;NOVNC_DIR&#125;</span>/vnc.html"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+  fail <span class="token string">"Missing noVNC web directory or vnc.html: <span class="token variable">$&#123;NOVNC_DIR&#125;</span>"</span>
+<span class="token keyword">fi</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token parameter variable">-d</span> <span class="token string">"<span class="token variable">$&#123;NOVNC_DIR&#125;</span>/utils/websockify"</span> <span class="token operator">&amp;&amp;</span> <span class="token operator">!</span> <span class="token parameter variable">-x</span> <span class="token string">"<span class="token variable">$&#123;NOVNC_DIR&#125;</span>/utils/websockify/run"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+  fail <span class="token string">"Broken local websockify directory: <span class="token variable">$&#123;NOVNC_DIR&#125;</span>/utils/websockify. Remove it or install a valid checkout. System websockify is available at <span class="token variable"><span class="token variable">$(</span><span class="token builtin class-name">command</span> <span class="token parameter variable">-v</span> websockify<span class="token variable">)</span></span>."</span>
+<span class="token keyword">fi</span>
+
+<span class="token keyword">if</span> port_in_use <span class="token string">"<span class="token variable">$NOVNC_PORT</span>"</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+  show_port_owner <span class="token string">"<span class="token variable">$NOVNC_PORT</span>"</span>
+  fail <span class="token string">"TCP <span class="token variable">$&#123;NOVNC_PORT&#125;</span> is already in use. If this is an old noVNC instance, stop it first."</span>
+<span class="token keyword">fi</span>
+
+<span class="token keyword">if</span> port_in_use <span class="token string">"<span class="token variable">$VNC_PORT</span>"</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+  show_port_owner <span class="token string">"<span class="token variable">$VNC_PORT</span>"</span>
+  fail <span class="token string">"TCP <span class="token variable">$&#123;VNC_PORT&#125;</span> is already in use. If this is an old x11vnc instance, stop it first."</span>
+<span class="token keyword">fi</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token parameter variable">-S</span> <span class="token string">"/tmp/.X11-unix/X<span class="token variable">$&#123;DISPLAY_NUM&#125;</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span> <span class="token operator">||</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token parameter variable">-e</span> <span class="token string">"/tmp/.X<span class="token variable">$&#123;DISPLAY_NUM&#125;</span>-lock"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+  warning <span class="token string">"Display <span class="token variable">$&#123;DISPLAY_VALUE&#125;</span> seems to already exist:"</span>
+  <span class="token function">ls</span> <span class="token parameter variable">-l</span> <span class="token string">"/tmp/.X11-unix/X<span class="token variable">$&#123;DISPLAY_NUM&#125;</span>"</span> <span class="token string">"/tmp/.X<span class="token variable">$&#123;DISPLAY_NUM&#125;</span>-lock"</span> <span class="token operator"><span class="token file-descriptor important">2</span>></span>/dev/null <span class="token operator">||</span> <span class="token boolean">true</span>
+  fail <span class="token string">"Display <span class="token variable">$&#123;DISPLAY_VALUE&#125;</span> is already in use. Stop the old VNC stack or choose DISPLAY_NUM=2."</span>
+<span class="token keyword">fi</span>
+
+ensure_vnc_password
+
+info <span class="token string">"Starting X server on <span class="token variable">$&#123;DISPLAY_VALUE&#125;</span>..."</span>
+/usr/bin/X <span class="token string">"<span class="token variable">$DISPLAY_VALUE</span>"</span> <span class="token parameter variable">-config</span> <span class="token string">"<span class="token variable">$XORG_CONF</span>"</span> <span class="token operator">></span><span class="token string">"<span class="token variable">$X_LOG</span>"</span> <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span> <span class="token operator">&amp;</span>
+<span class="token assign-left variable">x_pid</span><span class="token operator">=</span><span class="token variable">$!</span>
+wait_for_process <span class="token string">"<span class="token variable">$x_pid</span>"</span> <span class="token string">"X server"</span> <span class="token string">"<span class="token variable">$X_LOG</span>"</span>
+wait_for_x_socket <span class="token string">"<span class="token variable">$X_LOG</span>"</span>
+
+info <span class="token string">"Starting DBus session..."</span>
+<span class="token assign-left variable">dbus_env</span><span class="token operator">=</span><span class="token string">"<span class="token variable"><span class="token variable">$(</span>dbus-launch --sh-syntax<span class="token variable">)</span></span>"</span>
+<span class="token builtin class-name">eval</span> <span class="token string">"<span class="token variable">$dbus_env</span>"</span>
+<span class="token builtin class-name">export</span> <span class="token environment constant">DBUS_SESSION_BUS_ADDRESS</span>
+<span class="token builtin class-name">export</span> DBUS_SESSION_BUS_PID
+<span class="token assign-left variable">dbus_pid</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$&#123;DBUS_SESSION_BUS_PID<span class="token operator">:-</span>&#125;</span>"</span>
+<span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token parameter variable">-z</span> <span class="token string">"<span class="token variable">$dbus_pid</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span> <span class="token operator">||</span> <span class="token operator">!</span> <span class="token function">kill</span> <span class="token parameter variable">-0</span> <span class="token string">"<span class="token variable">$dbus_pid</span>"</span> <span class="token operator">></span>/dev/null <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+  fail <span class="token string">"dbus-launch did not produce a running dbus-daemon."</span>
+<span class="token keyword">fi</span>
+success <span class="token string">"DBus session PID=<span class="token variable">$&#123;dbus_pid&#125;</span>"</span>
+
+info <span class="token string">"Starting XFCE on <span class="token variable">$&#123;DISPLAY_VALUE&#125;</span> as <span class="token variable">$&#123;TARGET_USER&#125;</span>..."</span>
+<span class="token comment"># Keep this in the same sudo environment-assignment style as the old working</span>
+<span class="token comment"># script. Wrapping startxfce4 with env/DBus overrides can make XFCE settings</span>
+<span class="token comment"># services crash or disconnect on this platform.</span>
+<span class="token function">sudo</span> <span class="token parameter variable">-u</span> <span class="token string">"<span class="token variable">$TARGET_USER</span>"</span> <span class="token assign-left variable"><span class="token environment constant">DISPLAY</span></span><span class="token operator">=</span><span class="token string">"<span class="token variable">$DISPLAY_VALUE</span>"</span> startxfce4 <span class="token operator">></span><span class="token string">"<span class="token variable">$DESKTOP_LOG</span>"</span> <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span> <span class="token operator">&amp;</span>
+<span class="token assign-left variable">desktop_pid</span><span class="token operator">=</span><span class="token variable">$!</span>
+wait_for_process <span class="token string">"<span class="token variable">$desktop_pid</span>"</span> <span class="token string">"XFCE"</span> <span class="token string">"<span class="token variable">$DESKTOP_LOG</span>"</span>
+success <span class="token string">"XFCE started on <span class="token variable">$&#123;DISPLAY_VALUE&#125;</span>."</span>
+
+info <span class="token string">"Starting x11vnc on display <span class="token variable">$&#123;DISPLAY_VALUE&#125;</span>, TCP <span class="token variable">$&#123;VNC_PORT&#125;</span>..."</span>
+x11vnc <span class="token parameter variable">-display</span> <span class="token string">"<span class="token variable">$DISPLAY_VALUE</span>"</span> <span class="token parameter variable">-rfbport</span> <span class="token string">"<span class="token variable">$VNC_PORT</span>"</span> <span class="token string">"<span class="token variable">$&#123;vnc_auth_args<span class="token punctuation">[</span>@<span class="token punctuation">]</span>&#125;</span>"</span> <span class="token parameter variable">-forever</span> <span class="token parameter variable">-shared</span> <span class="token parameter variable">-loop</span> <span class="token parameter variable">-nodpms</span> <span class="token operator">></span><span class="token string">"<span class="token variable">$VNC_LOG</span>"</span> <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span> <span class="token operator">&amp;</span>
+<span class="token assign-left variable">vnc_pid</span><span class="token operator">=</span><span class="token variable">$!</span>
+wait_for_process <span class="token string">"<span class="token variable">$vnc_pid</span>"</span> <span class="token string">"x11vnc"</span> <span class="token string">"<span class="token variable">$VNC_LOG</span>"</span>
+wait_for_socket <span class="token string">"<span class="token variable">$VNC_PORT</span>"</span> <span class="token string">"x11vnc"</span> <span class="token string">"<span class="token variable">$VNC_LOG</span>"</span>
+
+info <span class="token string">"Starting noVNC on TCP <span class="token variable">$&#123;NOVNC_PORT&#125;</span>, proxy target localhost:<span class="token variable">$&#123;VNC_PORT&#125;</span>..."</span>
+websockify <span class="token parameter variable">--web</span> <span class="token string">"<span class="token variable">$NOVNC_DIR</span>"</span> <span class="token string">"<span class="token variable">$NOVNC_PORT</span>"</span> <span class="token string">"localhost:<span class="token variable">$&#123;VNC_PORT&#125;</span>"</span> <span class="token operator">></span><span class="token string">"<span class="token variable">$NOVNC_LOG</span>"</span> <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span> <span class="token operator">&amp;</span>
+<span class="token assign-left variable">novnc_pid</span><span class="token operator">=</span><span class="token variable">$!</span>
+wait_for_process <span class="token string">"<span class="token variable">$novnc_pid</span>"</span> <span class="token string">"noVNC/websockify"</span> <span class="token string">"<span class="token variable">$NOVNC_LOG</span>"</span>
+wait_for_socket <span class="token string">"<span class="token variable">$NOVNC_PORT</span>"</span> <span class="token string">"noVNC/websockify"</span> <span class="token string">"<span class="token variable">$NOVNC_LOG</span>"</span>
+
+<span class="token builtin class-name">mapfile</span> <span class="token parameter variable">-t</span> host_ip_lines <span class="token operator">&lt;</span> <span class="token operator">&lt;</span><span class="token punctuation">(</span><span class="token function">ip</span> <span class="token parameter variable">-br</span> <span class="token parameter variable">-4</span> addr show <span class="token operator"><span class="token file-descriptor important">2</span>></span>/dev/null <span class="token operator">|</span> <span class="token function">awk</span> <span class="token string">'$2 != "DOWN" &#123;split($3, a, "/"); print $1" "a[1]&#125;'</span><span class="token punctuation">)</span>
+
+success <span class="token string">"VNC stack started successfully."</span>
+success <span class="token string">"Connection ports:"</span>
+success <span class="token string">"  noVNC browser port : <span class="token variable">$&#123;NOVNC_PORT&#125;</span>"</span>
+success <span class="token string">"  Native VNC port    : <span class="token variable">$&#123;VNC_PORT&#125;</span>"</span>
+success <span class="token string">"  GUI DISPLAY        : <span class="token variable">$&#123;DISPLAY_VALUE&#125;</span>"</span>
+<span class="token keyword">if</span> <span class="token punctuation">[</span><span class="token punctuation">[</span> <span class="token parameter variable">-z</span> <span class="token string">"<span class="token variable">$VNC_PASSWORD</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+  success <span class="token string">"  VNC password       : disabled"</span>
+<span class="token keyword">else</span>
+  success <span class="token string">"  VNC password file  : <span class="token variable">$&#123;VNC_PASSWORD_FILE&#125;</span>"</span>
+<span class="token keyword">fi</span>
+hint <span class="token string">"Open one of these URLs from your browser:"</span>
+<span class="token keyword">if</span> <span class="token variable"><span class="token punctuation">((</span>$&#123;#host_ip_lines[@]&#125;<span class="token punctuation">))</span></span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+  <span class="token keyword">for</span> <span class="token for-or-select variable">entry</span> <span class="token keyword">in</span> <span class="token string">"<span class="token variable">$&#123;host_ip_lines<span class="token punctuation">[</span>@<span class="token punctuation">]</span>&#125;</span>"</span><span class="token punctuation">;</span> <span class="token keyword">do</span>
+    <span class="token assign-left variable">iface</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$&#123;entry<span class="token operator">%%</span> *&#125;</span>"</span>
+    <span class="token assign-left variable">ip</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$&#123;entry<span class="token operator">#</span>* &#125;</span>"</span>
+    hint <span class="token string">"  <span class="token variable">$&#123;iface&#125;</span>: http://<span class="token variable">$&#123;ip&#125;</span>:<span class="token variable">$&#123;NOVNC_PORT&#125;</span>/vnc.html"</span>
+  <span class="token keyword">done</span>
+<span class="token keyword">else</span>
+  warning <span class="token string">"No active IPv4 address found. Try: http://&lt;IP>:<span class="token variable">$&#123;NOVNC_PORT&#125;</span>/vnc.html"</span>
+<span class="token keyword">fi</span>
+hint <span class="token string">"For GUI apps in shell: export DISPLAY=<span class="token variable">$&#123;DISPLAY_VALUE&#125;</span>"</span>
+hint <span class="token string">"Press Ctrl-C to stop this VNC stack."</span>
+
+<span class="token keyword">while</span> <span class="token boolean">true</span><span class="token punctuation">;</span> <span class="token keyword">do</span>
+  <span class="token keyword">if</span> <span class="token operator">!</span> <span class="token function">kill</span> <span class="token parameter variable">-0</span> <span class="token string">"<span class="token variable">$x_pid</span>"</span> <span class="token operator">></span>/dev/null <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+    show_tail <span class="token string">"<span class="token variable">$X_LOG</span>"</span>
+    fail <span class="token string">"X server exited."</span>
+  <span class="token keyword">fi</span>
+  <span class="token keyword">if</span> <span class="token operator">!</span> <span class="token function">kill</span> <span class="token parameter variable">-0</span> <span class="token string">"<span class="token variable">$vnc_pid</span>"</span> <span class="token operator">></span>/dev/null <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+    show_tail <span class="token string">"<span class="token variable">$VNC_LOG</span>"</span>
+    fail <span class="token string">"x11vnc exited."</span>
+  <span class="token keyword">fi</span>
+  <span class="token keyword">if</span> <span class="token operator">!</span> <span class="token function">kill</span> <span class="token parameter variable">-0</span> <span class="token string">"<span class="token variable">$novnc_pid</span>"</span> <span class="token operator">></span>/dev/null <span class="token operator"><span class="token file-descriptor important">2</span>></span><span class="token file-descriptor important">&amp;1</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+    show_tail <span class="token string">"<span class="token variable">$NOVNC_LOG</span>"</span>
+    fail <span class="token string">"noVNC/websockify exited."</span>
+  <span class="token keyword">fi</span>
+  <span class="token function">sleep</span> <span class="token number">2</span>
+<span class="token keyword">done</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+    </div>
+</div>
+<p>What the script does: sequentially launches the Xorg server, D-Bus session service, desktop session (XFCE/GNOME), <code>x11vnc</code> forwarding, and <code>noVNC</code> web proxy. It also automatically checks whether port <code>6080</code> is already in use—if it is, the stack is already running and will not be launched again.</p>
+<p>For even faster access, add a shell alias in <code>~/.bashrc</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># ~/.bashrc</span>
+<span class="token builtin class-name">alias</span> start-vnc<span class="token operator">=</span><span class="token string">"sudo bash /usr/local/bin/start-vnc.sh <span class="token environment constant">$USER</span>"</span>
+
+<span class="token builtin class-name">source</span> ~/.bashrc
+start-vnc  <span class="token comment"># Launch everything with one command</span>
+<span class="token comment"># Exit with Ctrl+C, or locate and kill the Xorg process</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h3 id="stopping-a-running-x-server"><a class="markdownIt-Anchor" href="#stopping-a-running-x-server"></a> Stopping a Running X Server</h3>
+<p>Run <code>ps aux | grep &quot;Xorg :1&quot;</code> to inspect active Xorg instances (assuming you started on <code>DISPLAY=:1</code>). Terminate the PID belonging to <code>/usr/lib/xorg/Xorg</code>—for example, <code>sudo kill -9 3557223</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">❯ <span class="token function">ps</span> aux <span class="token operator">|</span> <span class="token function">grep</span> <span class="token string">"Xorg :1"</span>
+root     <span class="token number">3557222</span>  <span class="token number">0.2</span>  <span class="token number">0.0</span>  <span class="token number">15008</span>  <span class="token number">4844</span> pts/5    S+   <span class="token number">21</span>:40   <span class="token number">0</span>:00 <span class="token function">sudo</span> Xorg :1
+root     <span class="token number">3557223</span> <span class="token number">20.2</span>  <span class="token number">0.0</span> <span class="token number">26109244</span> <span class="token number">219564</span> tty2  Ssl+ <span class="token number">21</span>:40   <span class="token number">0</span>:00 /usr/lib/xorg/Xorg :1  <span class="token comment"># Note: kill this /usr/lib/xorg/Xorg PID</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></div></figure>
+<h1 id="gui-visualization-setup-on-nvidia-jetson"><a class="markdownIt-Anchor" href="#gui-visualization-setup-on-nvidia-jetson"></a> GUI Visualization Setup on NVIDIA Jetson</h1>
+<p>You only need to install <code>x11vnc</code> and <code>noVNC</code>. For detailed usage, see <a href="./#lan-screen-sharing">LAN Screen Sharing</a> above; here is the direct setup:</p>
+<h3 id="installing-dependencies"><a class="markdownIt-Anchor" href="#installing-dependencies"></a> Installing Dependencies</h3>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> x11vnc xfce4 websockify
+<span class="token comment"># Create a directory for noVNC</span>
+<span class="token function">mkdir</span> ~/Programs
+<span class="token builtin class-name">cd</span> ~/Programs
+<span class="token function">git</span> clone https://github.com/novnc/noVNC.git<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h3 id="adding-the-xorg-configuration-file"><a class="markdownIt-Anchor" href="#adding-the-xorg-configuration-file"></a> Adding the Xorg Configuration File</h3>
+<p>The key difference from a standard desktop NVIDIA GPU is the Xorg configuration file. Create <code>/etc/X11/xorg-nvidia-dummy-monitor.conf</code> with the contents below (as mentioned earlier, download <a href="/file/linux_screen_sharing/edid.bin">edid.bin</a> and place it at <code>/etc/X11/edid.bin</code>):</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">Section <span class="token string">"Module"</span>
+    Disable     <span class="token string">"dri"</span>
+    SubSection  <span class="token string">"extmod"</span>
+        Option  <span class="token string">"omit xfree86-dga"</span>
+    EndSubSection
+EndSection
+
+Section <span class="token string">"Device"</span>
+    Identifier  <span class="token string">"Tegra0"</span>
+    Driver      <span class="token string">"nvidia"</span>
+    Option      <span class="token string">"AllowEmptyInitialConfiguration"</span> <span class="token string">"true"</span>
+    Option      <span class="token string">"ConnectedMonitor"</span> <span class="token string">"DFP-0"</span>
+    Option      <span class="token string">"CustomEDID"</span> <span class="token string">"DFP-0:/etc/X11/edid.bin"</span>
+EndSection
+
+Section <span class="token string">"Monitor"</span>
+    Identifier     <span class="token string">"Monitor0"</span>
+    VendorName     <span class="token string">"Generic"</span>
+    ModelName      <span class="token string">"Virtual Monitor"</span>
+    HorizSync       <span class="token number">28.0</span> - <span class="token number">72.0</span>
+    VertRefresh     <span class="token number">50.0</span> - <span class="token number">75.0</span>
+    Option         <span class="token string">"DPMS"</span>
+EndSection
+
+Section <span class="token string">"Screen"</span>
+    Identifier     <span class="token string">"Screen0"</span>
+    Device         <span class="token string">"Tegra0"</span>
+    Monitor        <span class="token string">"Monitor0"</span>
+    DefaultDepth    <span class="token number">24</span>
+    SubSection <span class="token string">"Display"</span>
+        Depth       <span class="token number">24</span>
+        Modes      <span class="token string">"1920x1080"</span>
+        Virtual     <span class="token number">1920</span> <span class="token number">1080</span>
+    EndSubSection
+EndSection
+
+Section <span class="token string">"ServerLayout"</span>
+    Identifier     <span class="token string">"Layout0"</span>
+    Screen         <span class="token string">"Screen0"</span>
+EndSection<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h3 id="creating-the-one-click-startup-script"><a class="markdownIt-Anchor" href="#creating-the-one-click-startup-script"></a> Creating the One-Click Startup Script</h3>
+<p>Finally, launch the stack using the <a href="./#one-click-startup-script">One-Click Startup Script</a> described above.</p>
+<p>Note: A physical monitor and <code>x11vnc</code> on the virtual display cannot run simultaneously, so log out of the local session or unplug the physical monitor before starting <code>x11vnc</code>.</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/Linux/" class="category-chain-item">Linux</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>Hardware-Accelerated Screen Sharing on Headless Linux</div>
+      <div>https://wty-yy.top/posts/47970-en/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>Author</div>
+          <div>wty</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>Posted on</div>
+          <div>May 15, 2025</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>Licensed under</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - Attribution">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+    <div id="giscus" class="giscus"></div>
+    <script type="text/javascript">
+      Fluid.utils.loadComments('#giscus', function() {
+        var options = {"repo":"wty-yy/wty-yy.github.io","repo-id":"MDEwOlJlcG9zaXRvcnkzODk4MDg2MzY=","category":"Announcements","category-id":"DIC_kwDOFzwB_M4C46GK","theme-light":"light","theme-dark":"dark","mapping":"pathname","reactions-enabled":1,"emit-metadata":0,"input-position":"top","lang":"zh-CN","strict":0,"loading":"lazy"};
+        var attributes = {};
+        for (let option in options) {
+          if (!option.startsWith('theme-')) {
+            var key = option.startsWith('data-') ? option : 'data-' + option;
+            attributes[key] = options[option];
+          }
+        }
+        var light = 'light';
+        var dark = 'dark';
+        window.GiscusThemeLight = light;
+        window.GiscusThemeDark = dark;
+        attributes['data-theme'] = document.documentElement.getAttribute('data-user-color-scheme') === 'dark' ? dark : light;
+        for (let attribute in attributes) {
+          var value = attributes[attribute];
+          if (value === undefined || value === null || value === '') {
+            delete attributes[attribute];
+          }
+        }
+        var s = document.createElement('script');
+        s.setAttribute('src', 'https://giscus.app/client.js');
+        s.setAttribute('crossorigin', 'anonymous');
+        for (let attribute in attributes) {
+          s.setAttribute(attribute, attributes[attribute]);
+        }
+        var ss = document.getElementsByTagName('script');
+        var e = ss.length > 0 ? ss[ss.length - 1] : document.head || document.documentElement;
+        e.parentNode.insertBefore(s, e.nextSibling);
+      });
+    </script>
+    <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>Table of Contents</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">Keyword</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    
+<div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> <br> Enjoy sharing! <br> <span id="runtime_span"></span> <script type="text/javascript">function show_runtime(){if(window.__rtTimer)clearTimeout(window.__rtTimer);window.__rtTimer=window.setTimeout(show_runtime,1000);var X=new Date("3/19/2021 00:00:00");var Y=new Date();var T=Y.getTime()-X.getTime();var M=24*60*60*1000;var a=T/M;var A=Math.floor(a);var b=(a-A)*24;var B=Math.floor(b);var c=(b-B)*60;var C=Math.floor(c);var D=Math.floor((c-C)*60);var el=document.getElementById("runtime_span");if(!el)return;if(document.documentElement.getAttribute("data-blog-lang")==="en"){el.textContent="Site uptime: "+A+"d "+B+"h "+C+"m "+D+"s";}else{el.textContent="小站已运行"+A+"天"+B+"小时"+C+"分"+D+"秒";}}show_runtime();</script> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        Views: 
+        <span id="busuanzi_value_site_pv"></span>
+        
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        Visitors: 
+        <span id="busuanzi_value_site_uv"></span>
+        
+      </span>
+    
+    
+
+  
+
+</div>
+
+  
+  
+  
+  <div class="site-summary">
+    <span>共 170 篇文章</span><span class="mx-1">·</span><span>共 52.6 万字</span>
+    <span class="mx-1">|</span>
+    <a href="https://cloud.umami.is/share/0bfYbtyDX4FH3sYt" target="_blank" rel="nofollow noopener">访问统计详情</a>
+  </div>
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.0/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script  src="https://lib.baomitu.com/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.js" ></script>
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.10/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://cn.vercount.one/js" ></script>
+
+
+
+
+  
+<script src="/js/spoiler.js"></script>
+<script src="/js/bilingual.js"></script>
+<script src="//fastly.jsdelivr.net/gh/bynotes/texiao/source/js/caidai.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">Blog works best with JavaScript enabled</div>
+  </noscript>
+</body>
+</html>

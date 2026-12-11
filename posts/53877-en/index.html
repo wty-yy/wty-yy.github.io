@@ -1,0 +1,1410 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="https://s4.ax1x.com/2021/12/22/TQjIaQ.png">
+  <link rel="icon" href="https://s4.ax1x.com/2021/12/22/TQjIaQ.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="wty">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="These notes are based on Isaac Sim 4.5.0, referencing the official documentation. All examples from this blog are available at wty-yy&#x2F;isaac-sim-use-cases. The official Isaac Sim documentation contains">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Isaac Sim Notes">
+<meta property="og:url" content="https://wty-yy.top/posts/53877-en/index.html">
+<meta property="og:site_name" content="wty&#39;s blog">
+<meta property="og:description" content="These notes are based on Isaac Sim 4.5.0, referencing the official documentation. All examples from this blog are available at wty-yy&#x2F;isaac-sim-use-cases. The official Isaac Sim documentation contains">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/simulator/isaac_sim_note/WorldSceneStage.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/simulator/isaac_sim_note/isaac_sim_core_api_graph.drawio.png">
+<meta property="article:published_time" content="2025-04-17T07:58:37.000Z">
+<meta property="article:modified_time" content="2025-05-18T07:48:58.000Z">
+<meta property="article:author" content="wty">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wty-yy.top/figures/robotics/simulator/isaac_sim_note/WorldSceneStage.png">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+    <style>#toc-body .toc-list-item{display:block;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial;}#toc-body .tocbot-link{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}#toc-body .tocbot-is-collapsed{overflow:hidden;}.markdown-body table th,.markdown-body table td>a{word-break:keep-all;}</style>
+  
+  <title>Isaac Sim Notes - wty&#39;s blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/KaTeX/0.15.2/katex.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/fold_code.css">
+<link rel="stylesheet" href="/css/spoiler.css">
+<link rel="stylesheet" href="/css/bilingual.css">
+<link rel="stylesheet" href="//at.alicdn.com/t/font_3429772_kq6ntj4nzdo.css">
+<link rel="stylesheet" href="//fastly.jsdelivr.net/gh/bynotes/texiao/source/css/toubudaziji.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"wty-yy.top","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":false,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":"843a38ffdc8864dd30e250b723a1a8ca","google":null,"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":"https://cloud.umami.is/script.js","website_id":"5067d511-aff8-431a-9490-1832615d5000","domains":"wty-yy.top,www.wty-yy.top,wty-yy.github.io","start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null,"enable":true,"share_url":"https://cloud.umami.is/share/0bfYbtyDX4FH3sYt"},"gtag":null,"woyaola":null,"cnzz":null},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+
+  <link rel="alternate" hreflang="zh-CN" href="https://wty-yy.top/posts/53877/">
+  <link rel="alternate" hreflang="en" href="https://wty-yy.top/posts/53877-en/">
+  <link rel="alternate" hreflang="x-default" href="https://wty-yy.top/posts/53877/">
+
+
+  <script id="bilingual-config" type="application/json">{"pageType":"post","pageLang":"en","showNavToggle":true,"pair":{"zhUrl":"/posts/53877/","enUrl":"/posts/53877-en/"},"mapUrl":null}</script>
+
+
+  <script>document.documentElement.lang='en';document.documentElement.setAttribute('data-blog-lang','en');try{localStorage.setItem('blog_lang','en');}catch(e){}</script>
+<!-- Umami Analytics -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="5067d511-aff8-431a-9490-1832615d5000" data-domains="wty-yy.top,www.wty-yy.top,wty-yy.github.io"></script>
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/katex@0.11.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 6.3.0"><script src="/assets/js/DPlayer.min.js"></script></head>
+
+
+<body>
+  
+
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Home</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>Home</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>Archives</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>Categories</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>Tags</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>About</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/" target="_self">
+                <i class="iconfont icon-link-fill"></i>
+                <span>Links</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-books"></i>
+                <span>文档</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/18857/" target="_self">
+                    
+                    <span>模板&dotfiles</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/64648/" target="_self">
+                    
+                    <span>常用命令及函数</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/57899/" target="_self">
+                    
+                    <span>算法总结</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/20023/" target="_self">
+                    
+                    <span>Linux杂记</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>Home</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>Archives</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>Categories</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>Tags</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>About</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/links/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-link-fill"></i>
+                  <span>Links</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            
+            <div class="col-12 mobile-grid-group-header">
+              <i class="iconfont icon-books"></i>
+              <span>文档</span>
+            </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/18857/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>模板&dotfiles</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/64648/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>常用命令及函数</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/57899/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>算法总结</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/20023/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>Linux杂记</span>
+                  </div>
+                </a>
+              </div>
+            
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>Search</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="Light"
+               data-label-dark="Dark">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">Dark</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://s4.ax1x.com/2021/12/22/TQOxyT.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="Isaac Sim Notes"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2025-04-17 15:58" pubdate>
+          April 17, 2025 pm
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          18k words
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          150 mins
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> views
+        </span>
+        
+
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">Isaac Sim Notes</h1>
+            
+              <p id="updated-time" class="note note-info" style="">
+                
+                  
+                    <!-- compatible with older versions-->
+                    最新更新于: May 18, 2025 3:48 PM
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <p>These notes are based on Isaac Sim 4.5.0, referencing the <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/index.html">official documentation</a>. All examples from this blog are available at <a target="_blank" rel="noopener" href="https://github.com/wty-yy/isaac-sim-use-cases">wty-yy/isaac-sim-use-cases</a>.</p>
+<p>The official Isaac Sim documentation contains a wealth of code samples and tutorials, though they can feel somewhat scattered. Here, I reorganize the workflow and summarize the key concepts. First, here are the essential documentation and reference links:</p>
+<ol>
+<li>Latest 4.5.0 Isaac Sim documentation: <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/index.html">Isaac Sim Documentation</a></li>
+<li>Legacy 4.2.0 Isaac Sim documentation: <a target="_blank" rel="noopener" href="https://docs.omniverse.nvidia.com/isaacsim/latest/index.html">Isaac Sim 4.2.0 (OLD)</a></li>
+<li>Official extensions documentation: <a target="_blank" rel="noopener" href="https://docs.omniverse.nvidia.com/extensions/latest/index.html">Omniverse Extensions</a></li>
+<li>Official USD editor documentation: <a target="_blank" rel="noopener" href="https://docs.omniverse.nvidia.com/kit/docs/kit-manual/latest/guide/kit_overview.html">Omniverse Kit</a></li>
+<li>Glossary: <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/reference_material/reference_glossary.html">Reference Glossary</a></li>
+</ol>
+<blockquote>
+<p>If anything in the 4.5.0 docs feels unclear—especially GUI operations—check the 4.2.0 tutorials, which include more animated GIFs and visual walkthroughs.</p>
+</blockquote>
+<h2 id="installation"><a class="markdownIt-Anchor" href="#installation"></a> Installation</h2>
+<p>First, you need a machine with an NVIDIA GPU (RTX 3070 or higher). You can verify hardware compatibility in <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/installation/requirements.html">Isaac Sim Requirements</a>.</p>
+<p>Installing Isaac Sim: starting from <code>4.5.0</code>, prebuilt Isaac Sim executables can be downloaded directly from the official site for both Linux and Windows. All steps below were performed on Ubuntu 24.04 (Windows should be largely similar). There are three common installation methods:</p>
+<blockquote>
+<p>If you already use Conda, the second method (<code>pip</code>) is recommended for convenience—and if you later install <a target="_blank" rel="noopener" href="https://isaac-sim.github.io/IsaacLab/main/index.html">IsaacLab</a> for reinforcement learning, you can install it directly on top of the same environment.</p>
+</blockquote>
+<ol>
+<li>Binary package: <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/installation/download.html">Download Isaac Sim</a>
+<ul>
+<li>After installing, you can also set up a Conda environment following <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_python.html#advanced-running-with-anaconda">Advanced: Running with Anaconda</a>.</li>
+<li><strong>Recommended post-setup for Conda</strong>: Running <code>source $ISAAC_PATH/setup_conda_env.sh</code> manually every time you activate the environment is tedious. You can automate it on environment activation:  <figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda activate isaac-sim
+<span class="token builtin class-name">cd</span> <span class="token variable">$CONDA_PREFIX</span>/etc/conda/activate.d
+<span class="token function">vim</span> isaacsim_hook.sh
+<span class="token comment"># ================= Add the following to the file =================</span>
+<span class="token comment">#!/bin/bash</span>
+<span class="token builtin class-name">source</span> <span class="token operator">&lt;</span>replace-with-IsaacSim-install-path<span class="token operator">></span>/setup_conda_env.sh<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+This automatically loads Isaac Sim’s environment variables whenever you activate the Conda environment.</li>
+</ul>
+</li>
+<li>Installing via <code>pip</code> into an environment: <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_python.html#install-isaac-sim-using-pip">Install Isaac Sim using PIP</a>. This installs Isaac Sim inside Conda’s <code>site-packages</code> directory, making the files slightly harder to locate, though there are otherwise no drawbacks.</li>
+<li>Docker installation: <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_container.html">Install Container</a></li>
+</ol>
+<p><strong>Notes</strong>:</p>
+<ol>
+<li>The very first launch of Isaac Sim is quite slow because it compiles a large number of shaders and files. You can watch CPU usage in a system monitor—once CPU utilization drops, compilation is complete.</li>
+<li>Keep your network proxy/VPN active when using Isaac Sim, as it may need to download robot and environment assets from Omniverse Nucleus servers; otherwise it may appear to hang. You can monitor network download traffic to check whether Isaac Sim is actively fetching assets or stuck.</li>
+</ol>
+<h2 id="fundamentals"><a class="markdownIt-Anchor" href="#fundamentals"></a> Fundamentals</h2>
+<h3 id="isaac-sim-architecture"><a class="markdownIt-Anchor" href="#isaac-sim-architecture"></a> Isaac Sim Architecture</h3>
+<h4 id="workflows"><a class="markdownIt-Anchor" href="#workflows"></a> Workflows</h4>
+<p>According to <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/introduction/workflows.html">IsaacSim/workflows</a>, Isaac Sim can be driven in three ways:</p>
+<ol>
+<li>Interactive GUI:
+<ul>
+<li>Launch: If installed via <code>pip</code>, simply run <code>isaacsim</code>. If installed from the binary package, run <code>./isaac-sim.sh</code> in the installation directory to open the GUI.</li>
+<li>Recommended tutorials: Follow <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/gui/index.html#tutorials">GUI/tutorial</a> to build a simple mobile robot (the legacy 4.2.0 tutorial <a target="_blank" rel="noopener" href="https://docs.omniverse.nvidia.com/isaacsim/latest/gui_tutorials/index.html">Build Your First Virtual World</a> covers the same material with more animated GIFs). Whenever you encounter an unfamiliar panel, consult <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/gui/index.html#windows">GUI/Windows</a>.</li>
+<li>Use case: Convenient for inspecting and editing robot models, assembling scenes, and visually debugging while running Python code.</li>
+</ul>
+</li>
+<li>Extensions:
+<ul>
+<li>Launch:
+<ul>
+<li>Using the Interactive Examples extension: see the official guide <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/introduction/examples.html#interactive-examples">Interactive Examples</a>, or check <a target="_blank" rel="noopener" href="https://github.com/wty-yy/isaac-sim-use-cases/blob/master/interactive/README.md">wty-yy/isaac-sim-use-cases: Interactive Usage</a> for how to create and launch custom scripts.</li>
+<li>Other extensions: Every panel in the GUI can be thought of as an extension, managed under <code>Window &gt; Extensions</code>.</li>
+</ul>
+</li>
+<li>Recommended tutorials:
+<ul>
+<li>Controlling the simulation via Python scripts: read through <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/core_api_tutorials/index.html#core-api-tutorial-series">Core API Tutorial Series</a>.</li>
+<li>Sample exploration: browse examples of interest in <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/introduction/menu_examples.html#examples-reference-table">Examples Reference Table</a>.</li>
+<li>Writing extensions: <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/utilities/extension_template_generator.html">Extension Template Generator</a>.</li>
+<li>OmniGraph tutorials: <a target="_blank" rel="noopener" href="https://docs.omniverse.nvidia.com/extensions/latest/ext_omnigraph.html">Omniverse Extensions/OmniGraph</a>.</li>
+</ul>
+</li>
+<li>Use case: When you edit code, Interactive Examples hot-reloads immediately; clicking <code>LOAD</code> applies your changes right away, making it ideal for iterating on scripts and testing robots.</li>
+</ul>
+</li>
+<li>Standalone Python:
+<ul>
+<li>Launch:
+<ul>
+<li>Run directly via <code>python.sh &lt;script_path&gt;</code> (<code>python.bat</code> on Windows).</li>
+<li><strong>Recommended</strong>: Launch from a Conda environment (following either the <strong>Binary package</strong> or <strong>pip</strong> method in <a href="./#installation">Installation</a>), activate <code>isaac-sim</code>, and run <code>python &lt;script_path&gt;</code>.</li>
+</ul>
+</li>
+<li>Recommended tutorials: Under <code>$ISAAC_PATH/standalone_examples/api</code> in the Isaac Sim installation directory, you will find standalone API examples for each extension.</li>
+<li>Use case: Launches the simulation directly from Python. The downside is startup overhead per run, so it is most commonly used for RL training.</li>
+</ul>
+</li>
+</ol>
+<h4 id="key-concepts-and-core-api-relationships"><a class="markdownIt-Anchor" href="#key-concepts-and-core-api-relationships"></a> Key Concepts and Core API Relationships</h4>
+<p><img src="/figures/robotics/simulator/isaac_sim_note/WorldSceneStage.png" srcset="/img/loading.gif" lazyload alt="Core API call relationships diagram" /></p>
+<p>The official <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/python_scripting/core_api_overview.html#application-vs-simulation-vs-world-vs-scene-vs-stage">Core API Overview</a> introduces all these interfaces. Below is my mental model based on how they fit together in code:</p>
+<ul>
+<li><code>Prim</code> (Primitive): Represents an object’s intrinsic definition, such as mass, geometry, and joint connections.</li>
+<li><code>Attri</code> (Attribute): Represents an object’s runtime properties in the environment, such as position, orientation, velocity, and acceleration.</li>
+<li><code>USD</code>: Contains <code>Prim</code>s and their corresponding <code>Attri</code>s—that is, object descriptions along with transforms and metadata (a USD file acts as a <code>Stage</code>, and can also be referenced into another <code>Stage</code>/USD).</li>
+<li><code>Simulation</code>: Updates <code>Prim</code> attributes (<code>Attri</code>) according to simulation logic and physics.</li>
+<li><code>Stage</code>: Manages all <code>Prim</code>s and their associated <code>Attri</code>s.</li>
+<li><code>World</code>: Manages both <code>Simulation</code> and <code>Stage</code>, binding them together into a runnable simulation scene with start/reset controls.</li>
+<li><code>Scene</code>: Manages <code>Prim</code>s and <code>Attri</code>s at a higher level—adding <code>Prim</code>s to the <code>Stage</code>, initializing attributes, and assigning <code>prim_path</code>s.</li>
+<li><code>App</code>: Top-level management of the <code>Simulation</code>, handling rendering and user interaction (adding objects, pausing/stepping the simulation, etc.).</li>
+</ul>
+<p>I summarize these relationships in the diagram below; the common API sections later in this post follow the same breakdown:<br />
+<img src="/figures/robotics/simulator/isaac_sim_note/isaac_sim_core_api_graph.drawio.png" srcset="/img/loading.gif" lazyload alt="Isaac Sim Core API relationship graph" /></p>
+<h2 id="common-gui-operations"><a class="markdownIt-Anchor" href="#common-gui-operations"></a> Common GUI Operations</h2>
+<h3 id="keyboard-shortcuts"><a class="markdownIt-Anchor" href="#keyboard-shortcuts"></a> Keyboard Shortcuts</h3>
+<p>Reference: <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/gui/reference_keyboard_shortcuts.html">isaacsim/reference_keyboard_shortcuts</a></p>
+<p>Viewport navigation (see <a target="_blank" rel="noopener" href="https://docs.omniverse.nvidia.com/extensions/latest/ext_core/ext_viewport/navigation.html">Ext/Viewport/navigation</a>):</p>
+<ul>
+<li>Minecraft-style Creative Fly Mode:
+<ul>
+<li><code>Right-click + W/S/A/D</code>: Fly forward/backward/left/right</li>
+<li><code>Right-click + Q/E</code>: Move down/up</li>
+<li><code>Right-click + Scroll / Ctrl / Shift</code>: Adjust / decrease / increase fly speed</li>
+</ul>
+</li>
+<li>Focus on an object: Select the object and press <code>F</code></li>
+<li>Capture Viewport screenshots:
+<ul>
+<li><code>F10</code>: Capture the current viewport frame to <code>~/Documents/Kit/shared/screenshots</code></li>
+<li>Continuous frame capture: See <a target="_blank" rel="noopener" href="https://docs.omniverse.nvidia.com/extensions/latest/ext_core/ext_movie-capture.html">Ext/Movie Capture</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="tips"><a class="markdownIt-Anchor" href="#tips"></a> Tips</h3>
+<ul>
+<li>
+<p>Persistent Menus: Every menu in Isaac Sim can be torn off by clicking the horizontal bar at the top and dragging it out, keeping it permanently visible. See <a target="_blank" rel="noopener" href="https://docs.omniverse.nvidia.com/extensions/latest/ext_core/ext_viewport/persistent-menus.html">Ext/viewport/Persistent Menus</a>.</p>
+</li>
+<li>
+<p>Left Toolbar:</p>
+<ul>
+<li>Transform Manipulator: See <a target="_blank" rel="noopener" href="https://docs.omniverse.nvidia.com/extensions/latest/ext_core/ext_viewport/transform-manipulator.html">Ext/Viewport/Transform Manipulator</a>. Includes Translation (<code>W</code>), Rotation (<code>E</code>), and Scale (<code>R</code>).<br />
+Translation and Rotation have two coordinate modes—<strong>Local</strong> and <strong>Global</strong> (toggle by pressing the same shortcut twice, or clicking the small triangle <code>&gt;</code> under the gizmo after selecting an object and clicking the globe icon). They transform relative to the object’s local frame or the world frame, respectively. To see the difference, add a Cube, rotate it to an arbitrary angle, and toggle between Local and Global.</li>
+<li>Transform Context Menu: See <a target="_blank" rel="noopener" href="https://docs.omniverse.nvidia.com/extensions/latest/ext_core/ext_viewport/transform-context-menu.html">Ext/Viewport/Transform Context Menu</a>. Clicking the small <code>&gt;</code> triangle opens the context toolbar, containing space switching (Local/Global), Snapping (<code>S</code>), and pivot/coordinate toggles.<br />
+To use Snapping, right-click the magnet icon on the left toolbar and choose <code>Grid</code>, <code>Prim</code>, or <code>Surface</code> mode so translation snaps to the selected constraint.</li>
+</ul>
+</li>
+<li>
+<p>Saving USD files and importing only the robot as a reference: See <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/omniverse_usd/intro_to_usd.html#isaac-sim-app-tutorial-intro-usd">USD/Working with USD</a>. Before saving a USD, isolate the robot under its own root <code>Xform</code> (in the Stage tree, drag the robot’s <code>Xform</code> to the top level, or select it and click <code>Edit &gt; Unparent</code>), then right-click the <code>Xform</code> and select <code>Set as Default Prim</code>. When importing via <code>Add Reference</code> or Python later, only contents under <code>defaultPrim</code> will be loaded.</p>
+<p>There are two ways to add a reference in the GUI:</p>
+<ol>
+<li>Top-left menu: <code>File &gt; Add Reference</code> and select the USD file.</li>
+<li>Open the <code>Content</code> browser at the bottom (or <code>Window &gt; Browsers &gt; Content</code>), locate the USD file, right-click it, and choose <code>Add at Current Selection</code>.</li>
+</ol>
+</li>
+<li>
+<p>Joint Visualization: When adding a <code>RevoluteJoint</code> manually, it helps to visualize its axis and frames. Click the eye icon in the top Viewport toolbar &gt; <code>Show By Type &gt; Physics &gt; Joints</code>.</p>
+</li>
+</ul>
+<h2 id="important-notes"><a class="markdownIt-Anchor" href="#important-notes"></a> Important Notes</h2>
+<p>URDF, MJCF, and USD are all configuration formats for describing robots (the latter two can also encode rich environment data). Each uses different terminology for rigid body components:</p>
+<table>
+<thead>
+<tr>
+<th>URDF</th>
+<th>MJCF</th>
+<th>USD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Link</td>
+<td>Body</td>
+<td>Rigid</td>
+</tr>
+</tbody>
+</table>
+<h3 id="joint-definition"><a class="markdownIt-Anchor" href="#joint-definition"></a> Joint Definition</h3>
+<p>In URDF and MJCF files, links/bodies form a strict parent-child hierarchy, where a child link’s frame is defined relative to its parent link via a coordinate transform. Consequently, defining a joint only requires specifying the joint frame relative to the parent link.</p>
+<blockquote>
+<p>The experiment below assumes you know how to add a <code>RevoluteJoint</code>. Complete <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/gui/tutorial_gui_simple_robot.html">Assemble a Simple Robot</a> first. The USD file used in this experiment is <a target="_blank" rel="noopener" href="https://github.com/wty-yy/isaac-sim-use-cases/blob/master/usd_demos/revolute_joint.usd">revolute_joint.usd</a>.</p>
+</blockquote>
+<p>In USD, however, rigid bodies do not inherently encode relative parent-child transforms between one another—each rigid body’s pose is stored independently. To define a joint, you bind two rigid bodies as parent and child (<code>body0</code> and <code>body1</code>) and specify the joint frame relative to both, resulting in two transforms in Isaac Sim:</p>
+<ul>
+<li><code>Local Position/Rotation 0</code>: Transform from <code>body0</code> (parent frame) to the joint frame, denoted <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">R_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.00773em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></li>
+<li><code>Local Position/Rotation 1</code>: Transform from <code>body1</code> (child frame) to the joint frame, denoted <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">R_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.00773em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></li>
+</ul>
+<p>Thus, the transform from the parent frame to the child frame implied by the joint is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub><msubsup><mi>R</mi><mn>2</mn><mrow><mo>−</mo><mn>1</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">R_1 R_2^{-1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.120547em;vertical-align:-0.266308em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.00773em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.854239em;"><span style="top:-2.433692em;margin-left:-0.00773em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span><span style="top:-3.1031310000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.266308em;"><span></span></span></span></span></span></span></span></span></span> (note that both <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">R_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.00773em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">R_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.00773em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> target the joint frame).</p>
+<p>Since the child body’s pose is already defined independently in USD, what happens if the joint’s implied transform conflicts with it? See the video below:</p>
+<div id="dplayer13" class="dplayer hexo-tag-dplayer-mark" style="margin-bottom: 20px;"></div><script>(function(){var player = new DPlayer({"container":document.getElementById("dplayer13"),"autoplay":true,"theme":"true","loop":true,"lang":"en//","screenshot":true,"hotkey":true,"preload":"true","video":{"url":"/figures/robotics/simulator/isaac_sim_note/revolute_joint_missing_position.mp4"}});window.dplayers||(window.dplayers=[]);window.dplayers.push(player);})()</script>
+<blockquote>
+<p>To display joint frames, enable Joint Visualization as described in <a href="./#tips">Common GUI Operations / Tips</a>.</p>
+</blockquote>
+<p>When the child frame computed by the joint mismatches the child rigid body’s pose in USD, a blue wireframe indicates the joint’s expected pose while green shows the actual USD pose. As soon as simulation starts, the physics solver applies a huge impulse to snap the child body to the expected pose—which is almost never what you want.</p>
+<p>Computing <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">R_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.00773em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> manually from <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">R_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.00773em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> to match the current USD pose is tedious. Instead, move and rotate the joint frame directly using the left-toolbar Translation/Rotation gizmos—Isaac Sim automatically updates both <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">R_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.00773em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">R_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.00773em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> to stay consistent with the child body’s current pose. If you need exact coordinates, drag it close with the gizmo first and then fine-tune the numerical fields.</p>
+<h2 id="common-apis"><a class="markdownIt-Anchor" href="#common-apis"></a> Common APIs</h2>
+<h3 id="simulation"><a class="markdownIt-Anchor" href="#simulation"></a> Simulation</h3>
+<p>In standalone scripts, <strong>you must instantiate <code>SimulationApp</code> before importing any other <code>isaacsim.*</code> packages so those modules become available</strong>, and configure whether to run with the GUI enabled (see the source code for full configuration options):</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> isaacsim<span class="token punctuation">.</span>simulation_app <span class="token keyword">import</span> SimulationApp
+SimulationApp<span class="token punctuation">(</span><span class="token punctuation">&#123;</span><span class="token string">"headless"</span><span class="token punctuation">:</span> <span class="token boolean">False</span><span class="token punctuation">&#125;</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<h3 id="world"><a class="markdownIt-Anchor" href="#world"></a> World</h3>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> isaacsim<span class="token punctuation">.</span>core<span class="token punctuation">.</span>api<span class="token punctuation">.</span>world <span class="token keyword">import</span> World
+world <span class="token operator">=</span> World<span class="token punctuation">(</span>
+    physics_dt<span class="token operator">=</span><span class="token boolean">None</span><span class="token punctuation">,</span>  <span class="token comment"># Physics step size, defaults to 60 Hz</span>
+    rendering_dt<span class="token operator">=</span><span class="token boolean">None</span><span class="token punctuation">,</span>  <span class="token comment"># Rendering step size (camera rendering, etc.; also runs in headless mode), defaults to 60 Hz</span>
+    stage_units_in_meters<span class="token operator">=</span><span class="token boolean">None</span><span class="token punctuation">,</span>  <span class="token comment"># Unit scale factor, defaults to 0.01 (centimeters)</span>
+    backend<span class="token operator">=</span><span class="token string">'numpy'</span><span class="token punctuation">,</span>  <span class="token comment"># [numpy, torch, warp], defaults to numpy</span>
+    device<span class="token operator">=</span><span class="token boolean">None</span>  <span class="token comment"># Execution device when using torch or warp: cpu / cuda / cuda:0</span>
+<span class="token punctuation">)</span>
+<span class="token comment"># Common usage</span>
+world <span class="token operator">=</span> World<span class="token punctuation">(</span>stage_units_in_meters<span class="token operator">=</span><span class="token number">1.0</span><span class="token punctuation">)</span>
+world <span class="token operator">=</span> World<span class="token punctuation">(</span>stage_units_in_meters<span class="token operator">=</span><span class="token number">1.0</span><span class="token punctuation">,</span> backend<span class="token operator">=</span><span class="token string">'torch'</span><span class="token punctuation">,</span> device<span class="token operator">=</span><span class="token string">'cuda'</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h4 id="environment-stepping"><a class="markdownIt-Anchor" href="#environment-stepping"></a> Environment Stepping</h4>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python">world<span class="token punctuation">.</span>step<span class="token punctuation">(</span>render<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>  <span class="token comment"># Whether to run a rendering step; if False, only steps physics</span>
+world<span class="token punctuation">.</span>render<span class="token punctuation">(</span><span class="token punctuation">)</span>  <span class="token comment"># Run a rendering step only</span>
+world<span class="token punctuation">.</span>stop<span class="token punctuation">(</span><span class="token punctuation">)</span>  <span class="token comment"># Pause the simulation; both physics and rendering steps become 0</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Let the rendering step size be <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mrow><mi>r</mi><mi>e</mi><mi>n</mi><mi>d</mi><mi>e</mi><mi>r</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\delta_{render}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.84444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-left:-0.03785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> and the physics step size be <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mrow><mi>p</mi><mi>h</mi><mi>y</mi><mi>s</mi><mi>i</mi><mi>c</mi><mi>s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\delta_{physics}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.980548em;vertical-align:-0.286108em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361079999999999em;"><span style="top:-2.5500000000000003em;margin-left:-0.03785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span></span></span></span>.<br />
+<code>world.step(render=True)</code> behaves in two regimes:</p>
+<ul>
+<li>When <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mrow><mi>r</mi><mi>e</mi><mi>n</mi><mi>d</mi><mi>e</mi><mi>r</mi></mrow></msub><mo>⩾</mo><msub><mi>δ</mi><mrow><mi>p</mi><mi>h</mi><mi>y</mi><mi>s</mi><mi>i</mi><mi>c</mi><mi>s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\delta_{render} \geqslant \delta_{physics}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.84444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-left:-0.03785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel amsrm">⩾</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.980548em;vertical-align:-0.286108em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361079999999999em;"><span style="top:-2.5500000000000003em;margin-left:-0.03785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span></span></span></span>: it executes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌊</mo><msub><mi>δ</mi><mrow><mi>r</mi><mi>e</mi><mi>n</mi><mi>d</mi><mi>e</mi><mi>r</mi></mrow></msub><mi mathvariant="normal">/</mi><msub><mi>δ</mi><mrow><mi>p</mi><mi>h</mi><mi>y</mi><mi>s</mi><mi>i</mi><mi>c</mi><mi>s</mi></mrow></msub><mo stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor\delta_{render}/\delta_{physics}\rfloor</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.036108em;vertical-align:-0.286108em;"></span><span class="mopen">⌊</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-left:-0.03785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361079999999999em;"><span style="top:-2.5500000000000003em;margin-left:-0.03785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span><span class="mclose">⌋</span></span></span></span> physics steps, followed by one rendering step.</li>
+<li>When <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mrow><mi>r</mi><mi>e</mi><mi>n</mi><mi>d</mi><mi>e</mi><mi>r</mi></mrow></msub><mo>&lt;</mo><msub><mi>δ</mi><mrow><mi>p</mi><mi>h</mi><mi>y</mi><mi>s</mi><mi>i</mi><mi>c</mi><mi>s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\delta_{render} &lt; \delta_{physics}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.84444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-left:-0.03785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.980548em;vertical-align:-0.286108em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361079999999999em;"><span style="top:-2.5500000000000003em;margin-left:-0.03785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span></span></span></span>: it executes only one rendering step per call; after accumulating <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌈</mo><msub><mi>δ</mi><mrow><mi>p</mi><mi>h</mi><mi>y</mi><mi>s</mi><mi>i</mi><mi>c</mi><mi>s</mi></mrow></msub><mi mathvariant="normal">/</mi><msub><mi>δ</mi><mrow><mi>r</mi><mi>e</mi><mi>n</mi><mi>d</mi><mi>e</mi><mi>r</mi></mrow></msub><mo stretchy="false">⌉</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lceil\delta_{physics}/\delta_{render}\rceil - 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.036108em;vertical-align:-0.286108em;"></span><span class="mopen">⌈</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361079999999999em;"><span style="top:-2.5500000000000003em;margin-left:-0.03785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-left:-0.03785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">⌉</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">1</span></span></span></span> rendering steps, the next call executes one physics step and one rendering step.</li>
+</ul>
+<p>For reference test code, see <code>$&#123;ISAAC_PATH&#125;/standalone_examples/api/isaacsim.core.api/time_stepping.py</code>.</p>
+<h4 id="gui-fps-calculation"><a class="markdownIt-Anchor" href="#gui-fps-calculation"></a> GUI FPS Calculation</h4>
+<p>Given physics step size <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mrow><mi>p</mi><mi>h</mi><mi>y</mi><mi>s</mi><mi>i</mi><mi>c</mi><mi>s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\delta_{physics}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.980548em;vertical-align:-0.286108em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361079999999999em;"><span style="top:-2.5500000000000003em;margin-left:-0.03785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span></span></span></span>, rendering step size <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mrow><mi>r</mi><mi>e</mi><mi>n</mi><mi>d</mi><mi>e</mi><mi>r</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\delta_{render}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.84444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-left:-0.03785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, physics step compute time <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>p</mi><mi>h</mi><mi>y</mi><mi>s</mi><mi>i</mi><mi>c</mi><mi>s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_{physics}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.969438em;vertical-align:-0.286108em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361079999999999em;"><span style="top:-2.5500000000000003em;margin-left:-0.13889em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span></span></span></span>, and rendering step compute time <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>r</mi><mi>e</mi><mi>n</mi><mi>d</mi><mi>e</mi><mi>r</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_{render}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-left:-0.13889em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, the FPS displayed in the GUI is:</p>
+<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mtext>FPS</mtext><mrow><mi>g</mi><mi>u</mi><mi>i</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mfrac><msub><mi>T</mi><mrow><mi>p</mi><mi>h</mi><mi>y</mi><mi>s</mi><mi>i</mi><mi>c</mi><mi>s</mi></mrow></msub><msub><mi>δ</mi><mrow><mi>p</mi><mi>h</mi><mi>y</mi><mi>s</mi><mi>i</mi><mi>c</mi><mi>s</mi></mrow></msub></mfrac><mo>+</mo><mfrac><msub><mi>T</mi><mrow><mi>r</mi><mi>e</mi><mi>n</mi><mi>d</mi><mi>e</mi><mi>r</mi></mrow></msub><msub><mi>δ</mi><mrow><mi>r</mi><mi>e</mi><mi>n</mi><mi>d</mi><mi>e</mi><mi>r</mi></mrow></msub></mfrac></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{FPS}_{gui}=\frac{1}{\frac{T_{physics}}{\delta_{physics}} + \frac{T_{render}}{\delta_{render}}}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.969438em;vertical-align:-0.286108em;"></span><span class="mord"><span class="mord text"><span class="mord">FPS</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.311664em;"><span style="top:-2.5500000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">g</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:2.7509309999999996em;vertical-align:-1.4294909999999996em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.32144em;"><span style="top:-2.118589em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9914109999999998em;"><span style="top:-2.6550000000000002em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03785em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3487714285714287em;margin-left:-0.03785em;margin-right:0.07142857142857144em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.29011428571428566em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.51308em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3487714285714287em;margin-left:-0.13889em;margin-right:0.07142857142857144em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.29011428571428566em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.5480799999999999em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.894191em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03785em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3487714285714287em;margin-left:-0.03785em;margin-right:0.07142857142857144em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15122857142857138em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.41586em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3487714285714287em;margin-left:-0.13889em;margin-right:0.07142857142857144em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15122857142857138em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4508599999999999em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4294909999999996em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
+<h3 id="scene"><a class="markdownIt-Anchor" href="#scene"></a> Scene</h3>
+<p><code>Scene</code> adds <code>XForm</code> objects (wrapping <code>Prim</code> and <code>Attri</code>) to the <code>Stage</code> via <code>scene.add(obj: SingleXFormPrim)</code>. Helpers in <code>utils</code> can construct various standard primitives as <code>SingleXFormPrim</code> instances:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> isaacsim<span class="token punctuation">.</span>core<span class="token punctuation">.</span>api<span class="token punctuation">.</span>scenes <span class="token keyword">import</span> Scene
+scene <span class="token operator">=</span> Scene<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<h4 id="creating-a-ground-plane"><a class="markdownIt-Anchor" href="#creating-a-ground-plane"></a> Creating a Ground Plane</h4>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python">scene<span class="token punctuation">.</span>add_ground_plane<span class="token punctuation">(</span>color<span class="token operator">=</span>np<span class="token punctuation">.</span>array<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+scene<span class="token punctuation">.</span>add_default_ground_plane<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<h3 id="stage"><a class="markdownIt-Anchor" href="#stage"></a> Stage</h3>
+<p><code>stage</code> is a USD stage handle. To add USD objects manually to <code>stage</code>, obtain the handle first and then use the APIs covered in <a href="./#pxr-usd-api">pxr-usd-api</a>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> omni<span class="token punctuation">.</span>usd  <span class="token comment"># Obtain the C++ stage handle</span>
+stage <span class="token operator">=</span> omni<span class="token punctuation">.</span>usd<span class="token punctuation">.</span>get_context<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>get_stage<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<p>Other useful helpers:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> isaacsim<span class="token punctuation">.</span>core<span class="token punctuation">.</span>utils<span class="token punctuation">.</span>stage <span class="token keyword">import</span> add_reference_to_stage<span class="token punctuation">,</span> get_stage_units<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></div></figure>
+<ul>
+<li><code>add_reference_to_stage(usd_path, prim_path)</code>: Adds another USD file as a reference in the current Stage (placed at the origin by default).</li>
+<li><code>get_stage_units</code>: Returns the unit scale of the current Stage (<code>default_units / get_stage_units()</code> converts into Stage units; defaults to <code>1.0</code> when <code>stage_units_in_meters=1.0</code>).</li>
+</ul>
+<h3 id="replicator"><a class="markdownIt-Anchor" href="#replicator"></a> Replicator</h3>
+<p>Replicator enables spawning randomized instances—varying environment lighting, surface materials, object poses, etc.—for Synthetic Data Generation (SDG) and data augmentation. A major convenience is that it provides simple Python APIs to create common USD primitives (boxes, ellipsoids, lights, cameras, etc.) without having to call the low-level <code>pxr</code> C++ bindings directly (which lack IDE autocompletion and require checking the <a target="_blank" rel="noopener" href="https://docs.omniverse.nvidia.com/kit/docs/pxr-usd-api/latest/pxr.html">pxr-usd-api docs</a>).</p>
+<p>Official tutorials:</p>
+<ul>
+<li>Latest tutorial: <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/replicator_tutorials/index.html">Isaac Sim Doc/Replicator</a></li>
+<li>Legacy tutorial: <a target="_blank" rel="noopener" href="https://docs.omniverse.nvidia.com/extensions/latest/ext_replicator.html">Omniverse Extensions/Replicator</a></li>
+</ul>
+<h4 id="creating-environment-lighting"><a class="markdownIt-Anchor" href="#creating-environment-lighting"></a> Creating Environment Lighting</h4>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> omni<span class="token punctuation">.</span>replicator<span class="token punctuation">.</span>core <span class="token keyword">as</span> rep<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></div></figure>
+<h3 id="utils"><a class="markdownIt-Anchor" href="#utils"></a> Utils</h3>
+<h4 id="setting-the-initial-default-camera-view"><a class="markdownIt-Anchor" href="#setting-the-initial-default-camera-view"></a> Setting the Initial Default Camera View</h4>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> isaacsim<span class="token punctuation">.</span>core<span class="token punctuation">.</span>utils<span class="token punctuation">.</span>viewports <span class="token keyword">import</span> set_camera_view
+set_camera_view<span class="token punctuation">(</span>eye<span class="token operator">=</span><span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">,</span> target<span class="token operator">=</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<p>For Interactive scripts, call this inside <code>setup_post_load</code>; for Standalone scripts, call it before <code>world.reset()</code>.</p>
+<h4 id="creating-a-cuboid"><a class="markdownIt-Anchor" href="#creating-a-cuboid"></a> Creating a Cuboid</h4>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> isaacsim<span class="token punctuation">.</span>core<span class="token punctuation">.</span>api<span class="token punctuation">.</span>scenes <span class="token keyword">import</span> Scene
+<span class="token keyword">from</span> scipy<span class="token punctuation">.</span>spatial<span class="token punctuation">.</span>transform <span class="token keyword">import</span> Rotation <span class="token keyword">as</span> R  <span class="token comment"># Needed for quaternion conversion</span>
+
+self<span class="token punctuation">.</span>scene<span class="token punctuation">:</span> Scene <span class="token operator">=</span> self<span class="token punctuation">.</span>world<span class="token punctuation">.</span>scene
+<span class="token comment"># Convert Euler angles to quaternion (w, x, y, z)</span>
+euler_angles <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">45</span><span class="token punctuation">,</span> <span class="token number">30</span><span class="token punctuation">]</span>
+quat <span class="token operator">=</span> R<span class="token punctuation">.</span>from_euler<span class="token punctuation">(</span><span class="token string">'xyz'</span><span class="token punctuation">,</span> euler_angles<span class="token punctuation">,</span> degrees<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span><span class="token punctuation">.</span>as_quat<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+<span class="token comment"># Instantiate cuboid</span>
+cube1 <span class="token operator">=</span> DynamicCuboid<span class="token punctuation">(</span>
+    prim_path<span class="token operator">=</span><span class="token string">"/World/Cube1"</span><span class="token punctuation">,</span> name<span class="token operator">=</span><span class="token string">'Cube1'</span><span class="token punctuation">,</span> color<span class="token operator">=</span>np<span class="token punctuation">.</span>array<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    position<span class="token operator">=</span>np<span class="token punctuation">.</span>array<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span> scale<span class="token operator">=</span>np<span class="token punctuation">.</span>array<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    orientation<span class="token operator">=</span>np<span class="token punctuation">.</span>array<span class="token punctuation">(</span>quat<span class="token punctuation">)</span>
+<span class="token punctuation">)</span>
+<span class="token comment"># Add to scene</span>
+self<span class="token punctuation">.</span>scene<span class="token punctuation">.</span>add<span class="token punctuation">(</span>cube1<span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h3 id="pxr-usd-api"><a class="markdownIt-Anchor" href="#pxr-usd-api"></a> pxr-usd-api</h3>
+<p><code>pxr</code> is the Python binding for OpenUSD’s C++ API:</p>
+<ul>
+<li>Python API (signatures only): <a target="_blank" rel="noopener" href="https://docs.omniverse.nvidia.com/kit/docs/pxr-usd-api/latest/pxr.html">pxr-usd-api</a></li>
+<li>Full C++ API reference: <a target="_blank" rel="noopener" href="https://openusd.org/release/api/index.html">openusd-api</a></li>
+<li>C++ API class index: <a target="_blank" rel="noopener" href="https://openusd.org/release/api/classes.html">openusd-api/classes</a></li>
+<li>Python vs. C++ naming conventions: <a target="_blank" rel="noopener" href="https://developer.nvidia.com/usd/apinotes">USD/api-notes</a></li>
+</ul>
+<p>Functions in <code>pxr</code> operate directly on a <code>stage</code> handle, obtained after app startup via <code>stage = omni.usd.get_context().get_stage()</code>.</p>
+<p>For full code examples, see <a target="_blank" rel="noopener" href="https://github.com/wty-yy/isaac-sim-use-cases/tree/master/interactive/my_hello_world/pxr_demos">wty-yy/isaac-sim-use-cases - pxr_demos</a>.</p>
+<p>You can inspect available classes and methods with <code>dir()</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> pxr <span class="token keyword">import</span> UsdLux
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token builtin">dir</span><span class="token punctuation">(</span>UsdLux<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token comment"># Output:</span>
+<span class="token comment"># ['BlackbodyTemperatureAsRgb', 'BoundableLightBase', 'CylinderLight', 'DiskLight', 'DistantLight', 'DomeLight', 'GeometryLight', 'LightAPI', 'LightFilter', 'LightListAPI', 'ListAPI', 'MeshLightAPI', 'NonboundableLightBase', 'PluginLight', 'PluginLightFilter', 'PortalLight', 'RectLight', 'ShadowAPI', 'ShapingAPI', 'SphereLight', 'Tokens', 'VolumeLightAPI', '_CanApplyResult', '__MFB_FULL_PACKAGE_NAME', '__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__path__', '__spec__']</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Example script: <a target="_blank" rel="noopener" href="https://github.com/wty-yy/isaac-sim-use-cases/blob/master/interactive/my_hello_world/pxr_demos/pxr_demo.py">wty-yy/isaac-sim-use-cases/pxr_demos/pxr_demo.py</a></p>
+<h4 id="creating-lights"><a class="markdownIt-Anchor" href="#creating-lights"></a> Creating Lights</h4>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> pxr <span class="token keyword">import</span> UsdLux<span class="token punctuation">,</span> Sdf<span class="token punctuation">,</span> Gf
+
+<span class="token comment"># Get UsdStagePtr</span>
+stage <span class="token operator">=</span> omni<span class="token punctuation">.</span>usd<span class="token punctuation">.</span>get_context<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>get_stage<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+<span class="token comment"># Create a distant (directional) light</span>
+light_path <span class="token operator">=</span> <span class="token string">"/World/DistantLight"</span>  <span class="token comment"># Set prim_path</span>
+light <span class="token operator">=</span> UsdLux<span class="token punctuation">.</span>DistantLight<span class="token punctuation">.</span>Define<span class="token punctuation">(</span>self<span class="token punctuation">.</span>stage<span class="token punctuation">,</span> Sdf<span class="token punctuation">.</span>Path<span class="token punctuation">(</span>light_path<span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># Create DistantLight instance</span>
+light<span class="token punctuation">.</span>CreateIntensityAttr<span class="token punctuation">(</span><span class="token number">2e5</span><span class="token punctuation">)</span>  <span class="token comment"># Set light intensity</span>
+light<span class="token punctuation">.</span>CreateColorAttr<span class="token punctuation">(</span>Gf<span class="token punctuation">.</span>Vec3f<span class="token punctuation">(</span><span class="token number">0.2</span><span class="token punctuation">,</span> <span class="token number">0.1</span><span class="token punctuation">,</span> <span class="token number">0.5</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># Set RGB color</span>
+light<span class="token punctuation">.</span>AddRotateXYZOp<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>Set<span class="token punctuation">(</span>Gf<span class="token punctuation">.</span>Vec3f<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">45</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># Set rotation</span>
+
+
+<span class="token comment"># Create a sphere light</span>
+light_path <span class="token operator">=</span> <span class="token string">"/World/SphereLight"</span>  <span class="token comment"># Set prim_path</span>
+light <span class="token operator">=</span> UsdLux<span class="token punctuation">.</span>SphereLight<span class="token punctuation">.</span>Define<span class="token punctuation">(</span>stage<span class="token punctuation">,</span> Sdf<span class="token punctuation">.</span>Path<span class="token punctuation">(</span>light_path<span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># Create SphereLight instance</span>
+light<span class="token punctuation">.</span>CreateIntensityAttr<span class="token punctuation">(</span><span class="token number">2e5</span><span class="token punctuation">)</span>  <span class="token comment"># Set light intensity</span>
+light<span class="token punctuation">.</span>CreateColorAttr<span class="token punctuation">(</span>Gf<span class="token punctuation">.</span>Vec3f<span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># Set RGB color</span>
+light<span class="token punctuation">.</span>AddScaleOp<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>Set<span class="token punctuation">(</span>Gf<span class="token punctuation">.</span>Vec3f<span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># Set scale</span>
+light<span class="token punctuation">.</span>AddTranslateOp<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>Set<span class="token punctuation">(</span>Gf<span class="token punctuation">.</span>Vec3f<span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># Set translation</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h4 id="creating-a-plane"><a class="markdownIt-Anchor" href="#creating-a-plane"></a> Creating a Plane</h4>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token comment"># Create a plane</span>
+plane_path <span class="token operator">=</span> <span class="token string">"/World/Plane"</span>  <span class="token comment"># Set prim_path</span>
+plane <span class="token operator">=</span> UsdGeom<span class="token punctuation">.</span>Plane<span class="token punctuation">.</span>Define<span class="token punctuation">(</span>self<span class="token punctuation">.</span>stage<span class="token punctuation">,</span> Sdf<span class="token punctuation">.</span>Path<span class="token punctuation">(</span>plane_path<span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># Create Plane instance</span>
+plane<span class="token punctuation">.</span>CreateLengthAttr<span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">)</span>  <span class="token comment"># Length along y (when normal is Z)</span>
+plane<span class="token punctuation">.</span>CreateWidthAttr<span class="token punctuation">(</span><span class="token number">20</span><span class="token punctuation">)</span>  <span class="token comment"># Width along x (when normal is Z)</span>
+plane<span class="token punctuation">.</span>CreateAxisAttr<span class="token punctuation">(</span><span class="token string">'Z'</span><span class="token punctuation">)</span>  <span class="token comment"># Normal axis ['X', 'Y', 'Z']</span>
+UsdPhysics<span class="token punctuation">.</span>CollisionAPI<span class="token punctuation">.</span>Apply<span class="token punctuation">(</span>plane<span class="token punctuation">.</span>GetPrim<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># Apply default collision API</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h4 id="creating-a-cuboid-2"><a class="markdownIt-Anchor" href="#creating-a-cuboid-2"></a> Creating a Cuboid</h4>
+<p>Using <code>pxr</code> directly to create collision-enabled objects is not recommended—the default collision parameters differ from Isaac Sim’s defaults and can cause tunneling/penetration bugs. Prefer <a href="./#creating-a-cuboid"><code>isaacsim.core.api.scenes.Scene</code></a>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token comment"># Create Cube (BAD)</span>
+cube_path <span class="token operator">=</span> <span class="token string">"/World/Cube"</span>
+cube <span class="token operator">=</span> UsdGeom<span class="token punctuation">.</span>Cube<span class="token punctuation">.</span>Define<span class="token punctuation">(</span>self<span class="token punctuation">.</span>stage<span class="token punctuation">,</span> Sdf<span class="token punctuation">.</span>Path<span class="token punctuation">(</span>cube_path<span class="token punctuation">)</span><span class="token punctuation">)</span>
+cube<span class="token punctuation">.</span>AddScaleOp<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>Set<span class="token punctuation">(</span>Gf<span class="token punctuation">.</span>Vec3f<span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">0.5</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+cube<span class="token punctuation">.</span>AddTranslateOp<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>Set<span class="token punctuation">(</span>Gf<span class="token punctuation">.</span>Vec3f<span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+cube<span class="token punctuation">.</span>AddRotateXYZOp<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>Set<span class="token punctuation">(</span>Gf<span class="token punctuation">.</span>Vec3f<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">45</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># Set rotation</span>
+cube<span class="token punctuation">.</span>CreateDisplayColorAttr<span class="token punctuation">(</span><span class="token punctuation">[</span>Gf<span class="token punctuation">.</span>Vec3f<span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+UsdPhysics<span class="token punctuation">.</span>CollisionAPI<span class="token punctuation">.</span>Apply<span class="token punctuation">(</span>cube<span class="token punctuation">.</span>GetPrim<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+UsdPhysics<span class="token punctuation">.</span>RigidBodyAPI<span class="token punctuation">.</span>Apply<span class="token punctuation">(</span>cube<span class="token punctuation">.</span>GetPrim<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h3 id="sensors"><a class="markdownIt-Anchor" href="#sensors"></a> Sensors</h3>
+<h4 id="camera"><a class="markdownIt-Anchor" href="#camera"></a> Camera</h4>
+<p>Reference: <a target="_blank" rel="noopener" href="https://docs.isaacsim.omniverse.nvidia.com/latest/sensors/isaacsim_sensors_camera.html">sensors/Camera Sensors</a>. Basic usage for capturing RGB images:</p>
+<p>Many additional annotators are also available via <code>camera.add*</code>, such as 2D/3D bounding boxes, semantic segmentation, motion vectors, and more.</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> isaacsim<span class="token punctuation">.</span>sensors<span class="token punctuation">.</span>camera <span class="token keyword">import</span> Camera
+<span class="token keyword">import</span> isaacsim<span class="token punctuation">.</span>core<span class="token punctuation">.</span>utils<span class="token punctuation">.</span>numpy<span class="token punctuation">.</span>rotations <span class="token keyword">as</span> rot_utils  <span class="token comment"># Wraps scipy.spatial.transform.Rotation</span>
+<span class="token comment"># Initialization</span>
+camera <span class="token operator">=</span> Camera<span class="token punctuation">(</span>
+    <span class="token string">"/World/Camera"</span><span class="token punctuation">,</span>  <span class="token comment"># prim_path</span>
+    position<span class="token operator">=</span><span class="token punctuation">(</span><span class="token number">150</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">20</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    resolution<span class="token operator">=</span><span class="token punctuation">(</span>width<span class="token punctuation">,</span> height<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    frequency<span class="token operator">=</span>fps<span class="token punctuation">,</span>  <span class="token comment"># Only affects self.camera.get_current_frame()</span>
+    <span class="token comment"># Automatically enforces (1/render_dt) % fps == 0, interpolating rendered frames for current_frame</span>
+    orientation<span class="token operator">=</span>rot_utils<span class="token punctuation">.</span>euler_angles_to_quats<span class="token punctuation">(</span>np<span class="token punctuation">.</span>array<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">180</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span> degrees<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>
+<span class="token punctuation">)</span>
+<span class="token comment"># Call when the environment starts</span>
+camera<span class="token punctuation">.</span>initialize<span class="token punctuation">(</span><span class="token punctuation">)</span>
+world<span class="token punctuation">.</span>add_render_callback<span class="token punctuation">(</span><span class="token string">"render_step"</span><span class="token punctuation">,</span> render_step<span class="token punctuation">)</span>
+<span class="token comment"># Typically fetched on each render step</span>
+<span class="token keyword">def</span> <span class="token function">render_step</span><span class="token punctuation">(</span>dt<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    img <span class="token operator">=</span> camera<span class="token punctuation">.</span>get_rgb<span class="token punctuation">(</span><span class="token punctuation">)</span>  <span class="token comment"># fps = 1 / render_dt</span>
+    img <span class="token operator">=</span> self<span class="token punctuation">.</span>camera<span class="token punctuation">.</span>get_current_frame<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token string">'rgba'</span><span class="token punctuation">]</span><span class="token punctuation">[</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">,</span><span class="token punctuation">:</span><span class="token number">3</span><span class="token punctuation">]</span><span class="token punctuation">.</span>astype<span class="token punctuation">(</span>np<span class="token punctuation">.</span>uint8<span class="token punctuation">)</span>  <span class="token comment"># fps = frequency</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>  <span class="token comment"># Record or process the image</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/Robotics/" class="category-chain-item">Robotics</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/Robotics/Simulator/" class="category-chain-item">Simulator</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>Isaac Sim Notes</div>
+      <div>https://wty-yy.top/posts/53877-en/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>Author</div>
+          <div>wty</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>Posted on</div>
+          <div>April 17, 2025</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>Licensed under</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - Attribution">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+    <div id="giscus" class="giscus"></div>
+    <script type="text/javascript">
+      Fluid.utils.loadComments('#giscus', function() {
+        var options = {"repo":"wty-yy/wty-yy.github.io","repo-id":"MDEwOlJlcG9zaXRvcnkzODk4MDg2MzY=","category":"Announcements","category-id":"DIC_kwDOFzwB_M4C46GK","theme-light":"light","theme-dark":"dark","mapping":"pathname","reactions-enabled":1,"emit-metadata":0,"input-position":"top","lang":"zh-CN","strict":0,"loading":"lazy"};
+        var attributes = {};
+        for (let option in options) {
+          if (!option.startsWith('theme-')) {
+            var key = option.startsWith('data-') ? option : 'data-' + option;
+            attributes[key] = options[option];
+          }
+        }
+        var light = 'light';
+        var dark = 'dark';
+        window.GiscusThemeLight = light;
+        window.GiscusThemeDark = dark;
+        attributes['data-theme'] = document.documentElement.getAttribute('data-user-color-scheme') === 'dark' ? dark : light;
+        for (let attribute in attributes) {
+          var value = attributes[attribute];
+          if (value === undefined || value === null || value === '') {
+            delete attributes[attribute];
+          }
+        }
+        var s = document.createElement('script');
+        s.setAttribute('src', 'https://giscus.app/client.js');
+        s.setAttribute('crossorigin', 'anonymous');
+        for (let attribute in attributes) {
+          s.setAttribute(attribute, attributes[attribute]);
+        }
+        var ss = document.getElementsByTagName('script');
+        var e = ss.length > 0 ? ss[ss.length - 1] : document.head || document.documentElement;
+        e.parentNode.insertBefore(s, e.nextSibling);
+      });
+    </script>
+    <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>Table of Contents</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">Keyword</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    
+<div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> <br> Enjoy sharing! <br> <span id="runtime_span"></span> <script type="text/javascript">function show_runtime(){if(window.__rtTimer)clearTimeout(window.__rtTimer);window.__rtTimer=window.setTimeout(show_runtime,1000);var X=new Date("3/19/2021 00:00:00");var Y=new Date();var T=Y.getTime()-X.getTime();var M=24*60*60*1000;var a=T/M;var A=Math.floor(a);var b=(a-A)*24;var B=Math.floor(b);var c=(b-B)*60;var C=Math.floor(c);var D=Math.floor((c-C)*60);var el=document.getElementById("runtime_span");if(!el)return;if(document.documentElement.getAttribute("data-blog-lang")==="en"){el.textContent="Site uptime: "+A+"d "+B+"h "+C+"m "+D+"s";}else{el.textContent="小站已运行"+A+"天"+B+"小时"+C+"分"+D+"秒";}}show_runtime();</script> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        Views: 
+        <span id="busuanzi_value_site_pv"></span>
+        
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        Visitors: 
+        <span id="busuanzi_value_site_uv"></span>
+        
+      </span>
+    
+    
+
+  
+
+</div>
+
+  
+  
+  
+  <div class="site-summary">
+    <span>共 170 篇文章</span><span class="mx-1">·</span><span>共 52.6 万字</span>
+    <span class="mx-1">|</span>
+    <a href="https://cloud.umami.is/share/0bfYbtyDX4FH3sYt" target="_blank" rel="nofollow noopener">访问统计详情</a>
+  </div>
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.0/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script  src="https://lib.baomitu.com/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.js" ></script>
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.10/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://cn.vercount.one/js" ></script>
+
+
+
+
+  
+<script src="/js/spoiler.js"></script>
+<script src="/js/bilingual.js"></script>
+<script src="//fastly.jsdelivr.net/gh/bynotes/texiao/source/js/caidai.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">Blog works best with JavaScript enabled</div>
+  </noscript>
+</body>
+</html>

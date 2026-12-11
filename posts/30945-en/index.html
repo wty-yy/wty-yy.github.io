@@ -1,0 +1,1702 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="https://s4.ax1x.com/2021/12/22/TQjIaQ.png">
+  <link rel="icon" href="https://s4.ax1x.com/2021/12/22/TQjIaQ.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="wty">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="Most of the topic architecture diagrams in this post come from YouTube - Articulated Robotics. His video series is an excellent, thorough resource for learning ROS 2 and building a mobile robot.   De">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ROS 2 Notes">
+<meta property="og:url" content="https://wty-yy.top/posts/30945-en/index.html">
+<meta property="og:site_name" content="wty&#39;s blog">
+<meta property="og:description" content="Most of the topic architecture diagrams in this post come from YouTube - Articulated Robotics. His video series is an excellent, thorough resource for learning ROS 2 and building a mobile robot.   De">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/ros/ros2_note/urdf_joint_and_link.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/ros/ros2_note/urdf_common_joint_types.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/ros/ros2_note/urdf_rsp_struct.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/ros/ros2_note/rsp_no_joint_state.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/ros/ros2_note/rsp_with_joint_state.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/ros/ros2_note/sw2urdf_sw_links.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/ros/ros2_note/sw2urdf_sw_axises.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/ros/ros2_note/rviz2_cubot_urdf.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/ros/ros2_note/gazebo_cubot_urdf.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/ros/ros2_note/gazebo_control_plugin_part_struct.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/ros/ros2_note/gazebo_control_plugin_full_struct.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/ros/ros2_note/gazebo_rsp_teleop_twist_keyboard.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/ros/ros2_note/gazebo_rsp_joystick_node_graph.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/ros/ros2_note/ros2_control_car_example.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/ros/ros2_note/ros2_controller_struct.drawio.png">
+<meta property="og:image" content="https://wty-yy.top/figures/robotics/ros/ros2_note/ros2_controller_start_success.png">
+<meta property="article:published_time" content="2025-01-12T02:07:41.000Z">
+<meta property="article:modified_time" content="2025-11-08T09:23:56.000Z">
+<meta property="article:author" content="wty">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wty-yy.top/figures/robotics/ros/ros2_note/urdf_joint_and_link.png">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+    <style>#toc-body .toc-list-item{display:block;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial;}#toc-body .tocbot-link{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}#toc-body .tocbot-is-collapsed{overflow:hidden;}.markdown-body table th,.markdown-body table td>a{word-break:keep-all;}</style>
+  
+  <title>ROS 2 Notes - wty&#39;s blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/KaTeX/0.15.2/katex.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/fold_code.css">
+<link rel="stylesheet" href="/css/spoiler.css">
+<link rel="stylesheet" href="/css/bilingual.css">
+<link rel="stylesheet" href="//at.alicdn.com/t/font_3429772_kq6ntj4nzdo.css">
+<link rel="stylesheet" href="//fastly.jsdelivr.net/gh/bynotes/texiao/source/css/toubudaziji.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"wty-yy.top","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":false,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":"843a38ffdc8864dd30e250b723a1a8ca","google":null,"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":"https://cloud.umami.is/script.js","website_id":"5067d511-aff8-431a-9490-1832615d5000","domains":"wty-yy.top,www.wty-yy.top,wty-yy.github.io","start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null,"enable":true,"share_url":"https://cloud.umami.is/share/0bfYbtyDX4FH3sYt"},"gtag":null,"woyaola":null,"cnzz":null},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+
+  <link rel="alternate" hreflang="zh-CN" href="https://wty-yy.top/posts/30945/">
+  <link rel="alternate" hreflang="en" href="https://wty-yy.top/posts/30945-en/">
+  <link rel="alternate" hreflang="x-default" href="https://wty-yy.top/posts/30945/">
+
+
+  <script id="bilingual-config" type="application/json">{"pageType":"post","pageLang":"en","showNavToggle":true,"pair":{"zhUrl":"/posts/30945/","enUrl":"/posts/30945-en/"},"mapUrl":null}</script>
+
+
+  <script>document.documentElement.lang='en';document.documentElement.setAttribute('data-blog-lang','en');try{localStorage.setItem('blog_lang','en');}catch(e){}</script>
+<!-- Umami Analytics -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="5067d511-aff8-431a-9490-1832615d5000" data-domains="wty-yy.top,www.wty-yy.top,wty-yy.github.io"></script>
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/katex@0.11.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 6.3.0"><script src="/assets/js/DPlayer.min.js"></script></head>
+
+
+<body>
+  
+
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Home</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>Home</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>Archives</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>Categories</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>Tags</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>About</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/" target="_self">
+                <i class="iconfont icon-link-fill"></i>
+                <span>Links</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-books"></i>
+                <span>文档</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/18857/" target="_self">
+                    
+                    <span>模板&dotfiles</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/64648/" target="_self">
+                    
+                    <span>常用命令及函数</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/57899/" target="_self">
+                    
+                    <span>算法总结</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/posts/20023/" target="_self">
+                    
+                    <span>Linux杂记</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>Home</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>Archives</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>Categories</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>Tags</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>About</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/links/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-link-fill"></i>
+                  <span>Links</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            
+            <div class="col-12 mobile-grid-group-header">
+              <i class="iconfont icon-books"></i>
+              <span>文档</span>
+            </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/18857/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>模板&dotfiles</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/64648/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>常用命令及函数</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/57899/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>算法总结</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/posts/20023/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>Linux杂记</span>
+                  </div>
+                </a>
+              </div>
+            
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>Search</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="Light"
+               data-label-dark="Dark">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">Dark</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://s4.ax1x.com/2021/12/22/TQOxyT.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="ROS 2 Notes"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2025-01-12 10:07" pubdate>
+          January 12, 2025 am
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          27k words
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          227 mins
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> views
+        </span>
+        
+
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">ROS 2 Notes</h1>
+            
+              <p id="updated-time" class="note note-info" style="">
+                
+                  
+                    <!-- compatible with older versions-->
+                    最新更新于: November 8, 2025 5:23 PM
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p>Most of the topic architecture diagrams in this post come from <a target="_blank" rel="noopener" href="https://www.youtube.com/@ArticulatedRobotics">YouTube - Articulated Robotics</a>. His video series is an excellent, thorough resource for learning ROS 2 and building a mobile robot.</p>
+</blockquote>
+<h2 id="debugging-tools"><a class="markdownIt-Anchor" href="#debugging-tools"></a> Debugging Tools</h2>
+<p><code>rqt</code> is a handy ROS 2 debugging tool that visualizes the graph of nodes and topics. Run <code>rqt</code>, then open <code>Plugins -&gt; Introspection -&gt; Node Graph</code> from the top menu bar to launch the node graph plugin.</p>
+<h2 id="project-initialization"><a class="markdownIt-Anchor" href="#project-initialization"></a> Project Initialization</h2>
+<blockquote>
+<p>For a starter template to set up a robot project, see <a target="_blank" rel="noopener" href="https://github.com/joshnewans/my_bot">GitHub - joshnewans/my_bot</a>. For a full differential-drive robot and Gazebo simulation example built on top of that template, see <a target="_blank" rel="noopener" href="https://github.com/joshnewans/articubot_one/tree/420dc2b4d1a14274d38e3e3c76f7aa0ee7842427">GitHub - joshnewans/articubot_one</a>.</p>
+</blockquote>
+<p>Initialize a Python package:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">ros2 pkg create --build-type ament_python my_python_package<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></div></figure>
+<p>Initialize a CMake package:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">ros2 pkg create my_cmake_package<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></div></figure>
+<p>You can also include Python scripts and assets inside a CMake package—just add the following to <code>CMakeLists.txt</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-cmake" data-language="cmake"><code class="language-cmake"><span class="token keyword">install</span><span class="token punctuation">(</span>
+  DIRECTORY directory1 directory2 directory3 ...
+  DESTINATION share/<span class="token punctuation">$&#123;</span><span class="token variable">PROJECT_NAME</span><span class="token punctuation">&#125;</span>
+<span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Build the workspace with <code>colcon</code> (install <code>colcon</code> via <code>sudo apt install python3-colcon-common-extensions</code>):</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">cd</span> /ros2_ws
+colcon build --symlink-install  <span class="token comment"># Build all packages</span>
+colcon build --symlink-install --packages-select <span class="token operator">&lt;</span>package<span class="token operator"><span class="token file-descriptor important">1</span>></span> <span class="token punctuation">..</span>.  <span class="token comment"># Build specific packages</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></div></figure>
+<p><code>--symlink-install</code> creates symbolic links for files that do not require compilation—such as Python scripts, URDF files, and YAML configs—so edits take effect immediately on the next run without rebuilding.</p>
+<h2 id="conda-installation"><a class="markdownIt-Anchor" href="#conda-installation"></a> Conda Installation</h2>
+<blockquote>
+<p>Reference: <a target="_blank" rel="noopener" href="https://blog.csdn.net/FRIGIDWINTER/article/details/136502435">CSDN - https://blog.csdn.net/FRIGIDWINTER/article/details/136502435</a>, though the actual setup is much simpler.</p>
+</blockquote>
+<p>Installation is straightforward—just three commands:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># Must be Python 3.10 (Humble) or Python 3.8 (Foxy)</span>
+conda create <span class="token parameter variable">-n</span> ros2 <span class="token assign-left variable">python</span><span class="token operator">=</span><span class="token number">3.10</span>  <span class="token comment"># Python version must match the ROS 2 default</span>
+conda activate ros2
+pip <span class="token function">install</span> colcon-common-extensions  <span class="token comment"># Only this package is required</span>
+
+<span class="token comment"># Install essential packages</span>
+pip <span class="token function">install</span> numpy matplotlib lark pyqt opencv-python
+<span class="token comment"># For Foxy, pin empy to this specific version</span>
+pip <span class="token function">install</span> <span class="token assign-left variable">empy</span><span class="token operator">==</span><span class="token number">3.3</span>.4<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>Let’s run a quick test:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">ros2 pkg create my_test  <span class="token comment"># Create a test package named my_test</span>
+
+<span class="token comment"># First edit CMakeLists.txt so it installs the Python script</span>
+<span class="token function">vim</span> my_test/CMakeLists.txt
+<span class="token comment"># Add the following line:</span>
+install<span class="token punctuation">(</span>PROGRAMS scripts/my_test.py DESTINATION lib/<span class="token variable">$&#123;PROJECT_NAME&#125;</span><span class="token punctuation">)</span>
+
+<span class="token comment"># Then create and configure the script</span>
+<span class="token function">mkdir</span> my_test/scripts
+<span class="token function">touch</span> my_test/scripts/my_test.py
+<span class="token function">chmod</span> +x my_test/scripts/my_test.py<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>With <code>my_test.py</code> written (shown below), simply activate the <code>ros2</code> Conda environment before building so it uses the Conda Python environment by default:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda activate ros2  <span class="token comment"># Activate the Conda environment</span>
+colcon build --symlink-install  <span class="token comment"># Build the package</span>
+<span class="token builtin class-name">source</span> install/setup.sh
+ros2 run my_test my_test.py  <span class="token comment"># Run the node</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p><strong>Note</strong>: <code>#!/usr/bin/env python3</code> is required at the top of the script (hardcoding the Python path also works, though it is not recommended), and you must grant execute permissions with <code>chmod +x path/to/your/script.py</code>.</p>
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        my_test.py
+    </div>
+    <div class='spoiler-content'>
+        <figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token comment">#!/usr/bin/env python3</span>
+<span class="token keyword">import</span> sys
+<span class="token keyword">import</span> rclpy
+<span class="token keyword">from</span> rclpy<span class="token punctuation">.</span>node <span class="token keyword">import</span> Node
+<span class="token keyword">from</span> std_msgs<span class="token punctuation">.</span>msg <span class="token keyword">import</span> String
+<span class="token keyword">from</span> threading <span class="token keyword">import</span> Thread
+
+<span class="token keyword">class</span> <span class="token class-name">MyTestNode</span><span class="token punctuation">(</span>Node<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">def</span> <span class="token function">__init__</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token builtin">super</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>__init__<span class="token punctuation">(</span><span class="token string">'my_test_node'</span><span class="token punctuation">)</span>
+        self<span class="token punctuation">.</span>get_logger<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>info<span class="token punctuation">(</span><span class="token string">'MyTestNode has been initialized!'</span><span class="token punctuation">)</span>
+        self<span class="token punctuation">.</span>hello_publisher <span class="token operator">=</span> self<span class="token punctuation">.</span>create_publisher<span class="token punctuation">(</span>String<span class="token punctuation">,</span> <span class="token string">'hello_topic'</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">)</span>
+        self<span class="token punctuation">.</span>hello_publisher_thread <span class="token operator">=</span> Thread<span class="token punctuation">(</span>target<span class="token operator">=</span>self<span class="token punctuation">.</span>publish_hello<span class="token punctuation">)</span>
+        self<span class="token punctuation">.</span>hello_publisher_thread<span class="token punctuation">.</span>start<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">def</span> <span class="token function">publish_hello</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        msg <span class="token operator">=</span> String<span class="token punctuation">(</span><span class="token punctuation">)</span>
+        msg<span class="token punctuation">.</span>data <span class="token operator">=</span> <span class="token string">'Hello, ROS 2!'</span>
+        rate <span class="token operator">=</span> self<span class="token punctuation">.</span>create_rate<span class="token punctuation">(</span><span class="token number">1.0</span><span class="token punctuation">)</span>
+        <span class="token keyword">while</span> rclpy<span class="token punctuation">.</span>ok<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+            self<span class="token punctuation">.</span>hello_publisher<span class="token punctuation">.</span>publish<span class="token punctuation">(</span>msg<span class="token punctuation">)</span>
+            self<span class="token punctuation">.</span>get_logger<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>info<span class="token punctuation">(</span><span class="token string">'Published: "%s"'</span> <span class="token operator">%</span> msg<span class="token punctuation">.</span>data<span class="token punctuation">)</span>
+            rate<span class="token punctuation">.</span>sleep<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+
+<span class="token keyword">if</span> __name__ <span class="token operator">==</span> <span class="token string">'__main__'</span><span class="token punctuation">:</span>
+    rclpy<span class="token punctuation">.</span>init<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span>sys<span class="token punctuation">.</span>version<span class="token punctuation">)</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Hello, ROS 2!"</span><span class="token punctuation">)</span>
+    rclpy<span class="token punctuation">.</span>spin<span class="token punctuation">(</span>MyTestNode<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    rclpy<span class="token punctuation">.</span>shutdown<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+    </div>
+</div>
+<h2 id="launch-files"><a class="markdownIt-Anchor" href="#launch-files"></a> Launch Files</h2>
+<h3 id="basic-commands"><a class="markdownIt-Anchor" href="#basic-commands"></a> Basic Commands</h3>
+<h4 id="launch-file-basics"><a class="markdownIt-Anchor" href="#launch-file-basics"></a> Launch File Basics</h4>
+<p>A launch file only needs to implement a <code>generate_launch_description</code> function that returns a <code>launch.LaunchDescription</code> instance.</p>
+<h4 id="running-a-launch-file"><a class="markdownIt-Anchor" href="#running-a-launch-file"></a> Running a Launch File</h4>
+<p>Create a <code>*.launch.py</code> file, typically placed under the package’s <code>launch/</code> directory:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> launch <span class="token keyword">import</span> LaunchDescription
+<span class="token keyword">from</span> launch<span class="token punctuation">.</span>actions <span class="token keyword">import</span> DeclareLaunchArgument<span class="token punctuation">,</span> IncludeLaunchDescription<span class="token punctuation">,</span> ExecuteProcess
+<span class="token keyword">from</span> launch<span class="token punctuation">.</span>launch_description_sources <span class="token keyword">import</span> PythonLaunchDescriptionSource
+<span class="token keyword">from</span> launch_ros<span class="token punctuation">.</span>actions <span class="token keyword">import</span> Node
+<span class="token keyword">from</span> launch<span class="token punctuation">.</span>conditions <span class="token keyword">import</span> IfCondition
+<span class="token keyword">def</span> <span class="token function">generate_launch_description</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+  <span class="token keyword">return</span> LaunchDescription<span class="token punctuation">(</span><span class="token punctuation">[</span>  <span class="token comment"># Define actions to launch</span>
+    <span class="token comment"># Define CLI arguments for the launch file</span>
+    <span class="token comment"># Usage: ros2 launch *.launch.py robot_name:=cubot</span>
+    DeclareLaunchArgument<span class="token punctuation">(</span>  
+      name<span class="token operator">=</span><span class="token string">'robot_name'</span><span class="token punctuation">,</span>  <span class="token comment"># Argument name: robot_name</span>
+      default_value<span class="token operator">=</span><span class="token string">'cubot'</span><span class="token punctuation">,</span>  <span class="token comment"># Default value</span>
+      description<span class="token operator">=</span><span class="token string">'Define your robot name'</span>  <span class="token comment"># Argument description</span>
+    <span class="token punctuation">)</span><span class="token punctuation">,</span>
+    DeclareLaunchArgument<span class="token punctuation">(</span>  
+      name<span class="token operator">=</span><span class="token string">'rviz'</span><span class="token punctuation">,</span>  <span class="token comment"># Argument name: rviz</span>
+      default_value<span class="token operator">=</span>false<span class="token punctuation">,</span>  <span class="token comment"># Default value</span>
+      description<span class="token operator">=</span><span class="token string">'Run Rviz2'</span>  <span class="token comment"># Argument description</span>
+    <span class="token punctuation">)</span><span class="token punctuation">,</span>
+    ExecuteProcess<span class="token punctuation">(</span>cmd<span class="token operator">=</span><span class="token punctuation">[</span><span class="token string">'gazebo'</span><span class="token punctuation">]</span><span class="token punctuation">,</span> output<span class="token operator">=</span><span class="token string">'screen'</span><span class="token punctuation">)</span><span class="token punctuation">,</span>  <span class="token comment"># Shell command to execute</span>
+    <span class="token comment"># Launch a node, equivalent to:</span>
+    <span class="token comment"># ros2 run turtlesim turtlesim_node</span>
+    Node<span class="token punctuation">(</span>  
+      package<span class="token operator">=</span><span class="token string">'turtlesim'</span><span class="token punctuation">,</span>  <span class="token comment"># Package name</span>
+      executable<span class="token operator">=</span><span class="token string">'turtlesim_node'</span><span class="token punctuation">,</span>  <span class="token comment"># Executable name</span>
+      arguments<span class="token operator">=</span><span class="token punctuation">[</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">]</span>  <span class="token comment"># Command-line arguments to pass</span>
+      parameters<span class="token operator">=</span><span class="token punctuation">[</span><span class="token punctuation">&#123;</span><span class="token string">'data'</span><span class="token punctuation">:</span> <span class="token number">123</span><span class="token punctuation">&#125;</span><span class="token punctuation">]</span>  <span class="token comment"># Node parameters, stored under turtlesim_node/data in ros2 param</span>
+      remappings<span class="token operator">=</span><span class="token punctuation">[</span><span class="token punctuation">(</span><span class="token string">'origin_topic'</span><span class="token punctuation">,</span> <span class="token string">'target_topic'</span><span class="token punctuation">)</span><span class="token punctuation">]</span>  <span class="token comment"># Remap origin_topic created by the node to target_topic</span>
+      name<span class="token operator">=</span><span class="token string">'turtlesim_node'</span>  <span class="token comment"># Node name</span>
+    <span class="token punctuation">)</span><span class="token punctuation">,</span>
+    Node<span class="token punctuation">(</span>
+      package<span class="token operator">=</span><span class="token string">'rviz2'</span><span class="token punctuation">,</span>
+      executable<span class="token operator">=</span><span class="token string">'rviz2'</span><span class="token punctuation">,</span>
+      name<span class="token operator">=</span><span class="token string">'rviz2'</span><span class="token punctuation">,</span>
+      output<span class="token operator">=</span><span class="token string">'screen'</span><span class="token punctuation">,</span>
+      condition<span class="token operator">=</span>IfCondition<span class="token punctuation">(</span>LaunchConfiguration<span class="token punctuation">(</span><span class="token string">"rviz"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>  <span class="token comment"># Launch this node only when rviz is true</span>
+      parameters<span class="token operator">=</span><span class="token punctuation">[</span><span class="token punctuation">&#123;</span><span class="token string">'use_sim_time'</span><span class="token punctuation">:</span> LaunchConfiguration<span class="token punctuation">(</span><span class="token string">'use_sim_time'</span><span class="token punctuation">)</span><span class="token punctuation">&#125;</span><span class="token punctuation">]</span>
+    <span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token comment"># Include another launch file, equivalent to:</span>
+    <span class="token comment"># ros2 launch *.launch.py</span>
+    IncludeLaunchDescription<span class="token punctuation">(</span>
+      <span class="token comment"># Path to the launch file to include</span>
+      PythonLaunchDescriptionSource<span class="token punctuation">(</span>description_launch_path<span class="token punctuation">)</span><span class="token punctuation">,</span>  <span class="token comment"># When path is a FindPackage substitution</span>
+      <span class="token comment"># description_launch_path,  # When path is a plain string</span>
+      launch_arguments<span class="token operator">=</span><span class="token punctuation">&#123;</span>
+        <span class="token string">'use_sim_time'</span><span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">(</span>use_sim_time<span class="token punctuation">)</span><span class="token punctuation">,</span>
+        <span class="token string">'publish_joints'</span><span class="token punctuation">:</span> <span class="token string">'false'</span><span class="token punctuation">,</span>
+      <span class="token punctuation">&#125;</span><span class="token punctuation">.</span>items<span class="token punctuation">(</span><span class="token punctuation">)</span>  <span class="token comment"># Note: must be converted to an iterator via .items()</span>
+    <span class="token punctuation">)</span>
+  <span class="token punctuation">]</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h4 id="getting-absolute-paths-by-package-name"><a class="markdownIt-Anchor" href="#getting-absolute-paths-by-package-name"></a> Getting Absolute Paths by Package Name</h4>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> launch<span class="token punctuation">.</span>substitutions <span class="token keyword">import</span> PathJoinSubstitution
+<span class="token keyword">from</span> launch_ros<span class="token punctuation">.</span>substitutions <span class="token keyword">import</span> FindPackageShare<span class="token punctuation">,</span> FindPackagePrefix
+<span class="token comment"># /ros2_ws/install/&lt;package_name>/share/&lt;package_name></span>
+path_install_pkg <span class="token operator">=</span> FindPackageShare<span class="token punctuation">(</span><span class="token string">'package_name'</span><span class="token punctuation">)</span>
+<span class="token comment"># /ros2_ws/install/&lt;package_name>/share/&lt;package_name>/config/robot.urdf</span>
+path_urdf <span class="token operator">=</span> PathJoinSubstitution<span class="token punctuation">(</span><span class="token punctuation">[</span>
+  path_install_pkg<span class="token punctuation">,</span> <span class="token string">'config'</span><span class="token punctuation">,</span> <span class="token string">'robot.urdf'</span>
+<span class="token punctuation">]</span><span class="token punctuation">)</span>
+<span class="token comment"># /ros2_ws/install/&lt;package_name></span>
+path_prefix_pkg <span class="token operator">=</span> FindPackagePrefix<span class="token punctuation">(</span><span class="token string">'package_name'</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        Legacy method using get_package_share_directory
+    </div>
+    <div class='spoiler-content'>
+        <figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> ament_index_python<span class="token punctuation">.</span>packages <span class="token keyword">import</span> get_package_share_directory<span class="token punctuation">,</span> get_package_prefix
+<span class="token comment"># /ros2_ws/install/&lt;package_name>/share/&lt;package_name></span>
+path_install_pkg <span class="token operator">=</span> get_package_share_directory<span class="token punctuation">(</span><span class="token string">'package_name'</span><span class="token punctuation">)</span>
+<span class="token comment"># /ros2_ws/install/&lt;package_name></span>
+path_prefix_pkg <span class="token operator">=</span> get_package_prefix<span class="token punctuation">(</span><span class="token string">'package_name'</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+    </div>
+</div>
+<h3 id="loading-urdf"><a class="markdownIt-Anchor" href="#loading-urdf"></a> Loading URDF</h3>
+<h4 id="parsing-a-xacro-file"><a class="markdownIt-Anchor" href="#parsing-a-xacro-file"></a> Parsing a Xacro File</h4>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> xacro
+path_xacro_file <span class="token operator">=</span> <span class="token string">".../xx.xacro"</span>
+robot_xacro <span class="token operator">=</span> xacro<span class="token punctuation">.</span>process_file<span class="token punctuation">(</span>path_xacro_file<span class="token punctuation">)</span>
+robot_description <span class="token operator">=</span> robot_xacro<span class="token punctuation">.</span>toxml<span class="token punctuation">(</span><span class="token punctuation">)</span>  <span class="token comment"># Convert to URDF XML format</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h4 id="reading-a-urdf-file"><a class="markdownIt-Anchor" href="#reading-a-urdf-file"></a> Reading a URDF File</h4>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span>path_urdf_file<span class="token punctuation">,</span> <span class="token string">'r'</span><span class="token punctuation">)</span> <span class="token keyword">as</span> urdf_file<span class="token punctuation">:</span>
+  robot_description <span class="token operator">=</span> urdf_file<span class="token punctuation">.</span>read<span class="token punctuation">(</span><span class="token punctuation">)</span>  <span class="token comment"># Read directly</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<h2 id="working-with-urdf"><a class="markdownIt-Anchor" href="#working-with-urdf"></a> Working with URDF</h2>
+<h3 id="brief-overview-of-the-urdf-format"><a class="markdownIt-Anchor" href="#brief-overview-of-the-urdf-format"></a> Brief Overview of the URDF Format</h3>
+<p><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=CwdbsvcpOHM">YouTube - How do we describe a robot? With URDF! | Getting Ready to build Robots with ROS #7</a> gives an excellent explanation. Fundamentally, a URDF describes the spatial transforms (<code>joint</code>s) connecting pairs of rigid bodies (<code>link</code>s), as illustrated below.</p>
+<p>This robot has 4 links (<code>Base</code>, <code>Slider</code>, <code>Arm</code>, <code>Camera</code>) with relative transforms between adjacent pairs. Each parent-to-child transform is expressed via 3D translation and Euler-angle rotation through <code>Slider Joint</code> (from <code>Base</code> to <code>Slider</code>, and similarly for the rest), <code>Arm Joint</code>, and <code>Cam Joint</code>. Notice that only one link in the entire robot has no parent joint—typically called <code>Base</code> or <code>base_link</code>, which serves as the robot’s origin.<br />
+<img src="/figures/robotics/ros/ros2_note/urdf_joint_and_link.png" srcset="/img/loading.gif" lazyload alt="URDF joint and link example" /></p>
+<blockquote>
+<p>Two URDF examples for reference: a hand-written Xacro simple mobile robot <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2-cubot-sim-demo/description/demo/robot_main.xacro">GitHub - demo/robot_main.xacro</a>, and a detailed mesh-based robot exported with <code>sw2urdf</code> <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2-cubot-sim-demo/description/cubot_v2/urdf/cubot_v2_sw2urdf.urdf">GitHub - cubot_v2/urdf/cubot_v2_sw2urdf.urdf</a>.</p>
+</blockquote>
+<p>A URDF is simply an XML document containing the following elements:</p>
+<ol>
+<li>
+<p>The first line must be <code>&lt;?xml version=&quot;1.0&quot; ?&gt;</code>.</p>
+</li>
+<li>
+<p>All content must be enclosed inside <code>&lt;robot name=&quot;your_robot_name&quot;&gt; ... &lt;/robot&gt;</code>.</p>
+<p>Excluding plugins and extensions, a URDF only requires two primary tag types:</p>
+</li>
+<li>
+<p><code>&lt;link name=&quot;**_link&quot;&gt;</code>: Defines a rigid body and typically includes three child tags:</p>
+<ul>
+<li><code>&lt;visual&gt;</code>: Visual rendering properties:
+<ul>
+<li><code>&lt;geometry&gt;</code>: Geometric primitive (commonly <code>cylinder</code>, <code>sphere</code>, or <code>box</code>)</li>
+<li><code>&lt;origin xyz=&quot;* * *&quot; rpy=&quot;* * *&quot;&gt;</code>: Origin of <code>&lt;geometry&gt;</code>, relative to the frame defined by the link’s parent <code>joint</code></li>
+<li><code>&lt;material&gt;</code>: Surface color/material</li>
+</ul>
+</li>
+<li><code>&lt;collision&gt;</code>: Collision volume:
+<ul>
+<li><code>&lt;geometry&gt;</code>: Collision geometry (can match <code>&lt;visual&gt;&lt;geometry&gt;</code> or be a simplified proxy)</li>
+<li><code>&lt;origin xyz=&quot;* * *&quot; rpy=&quot;* * *&quot;&gt;</code>: Origin of <code>&lt;geometry&gt;</code>, relative to the frame defined by the link’s parent <code>joint</code></li>
+</ul>
+</li>
+<li><code>&lt;inertial&gt;</code>: Inertial properties:
+<ul>
+<li><code>&lt;mass&gt;</code>: Mass in kilograms (<code>kg</code>)</li>
+<li><code>&lt;origin xyz=&quot;* * *&quot; rpy=&quot;* * *&quot;&gt;</code>: Center of mass position, relative to the frame defined by the link’s parent <code>joint</code></li>
+<li><code>&lt;inertial&gt;</code>: 3x3 inertia tensor; formulas for simple shapes are listed on <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/List_of_moments_of_inertia">Wikipedia - List of moments of inertia</a> (for complex assemblies, model them in SolidWorks and export directly to URDF—see <a href="./#converting-solidworks-models-to-urdf">Converting SolidWorks Models to URDF</a>)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><code>&lt;joint name=&quot;**_joint&quot; type=&quot;...&quot;&gt;</code>: Defines the Euler-angle transform between two link frames and its joint <code>type</code>. The four most common types—<code>revolute</code>, <code>prismatic</code>, <code>continuous</code>, and <code>fixed</code>—are illustrated below. A joint can include up to five child tags:</p>
+<ul>
+<li><code>&lt;parent link=&quot;**_link&quot;&gt;</code>: Parent link</li>
+<li><code>&lt;child link=&quot;**_link&quot;&gt;</code>: Child link</li>
+<li><code>&lt;origin xyz=&quot;* * *&quot; rpy=&quot;* * *&quot;&gt;</code>: Transform of the child link frame relative to the parent link frame</li>
+<li><code>&lt;axis xyz=&quot;1 0 0&quot;&gt;</code>: Axis of motion for the joint type, such as the axis of rotation for <code>revolute</code> (omitted for <code>fixed</code> joints)</li>
+<li><code>&lt;limit lower=* upper=* velocity=* effort=*&gt;</code>: Motion, velocity, and effort limits (optional)</li>
+</ul>
+</li>
+</ol>
+<p><img src="/figures/robotics/ros/ros2_note/urdf_common_joint_types.png" srcset="/img/loading.gif" lazyload alt="Common URDF joint types" /></p>
+<h3 id="visualizing-a-urdf-model"><a class="markdownIt-Anchor" href="#visualizing-a-urdf-model"></a> Visualizing a URDF Model</h3>
+<p>Using <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/tree/v2-cubot-sim-demo">GitHub - wty-yy/ros-car-cubot tag:v2-cubot-sim-demo</a> as an example, <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2-cubot-sim-demo/launch/rsp.launch.py"><code>launch/rsp.launch.py</code></a> converts the Xacro file into URDF, publishes it to <code>/tf</code> and <code>/robot_description</code> via <code>robot_state_publisher</code>, and exposes the URDF content in the <code>/robot_state_publisher</code> node’s <code>robot_description</code> parameter:<br />
+<img src="/figures/robotics/ros/ros2_note/urdf_rsp_struct.png" srcset="/img/loading.gif" lazyload alt="URDF robot_state_publisher architecture" /></p>
+<blockquote>
+<p>Diagram from <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=BcjHyhV0kIs&amp;t=208s">YouTube - Creating a rough 3D model of our robot with URDF 208s</a>.</p>
+</blockquote>
+<p>If you open <code>rviz2</code> at this stage to view the robot model, you will notice that the two wheels do not render properly. This is because their joints are <code>continuous</code>—their transforms vary over a range, and <code>robot_state_publisher</code> has no current joint values for them. We therefore need a <code>joint_state_publisher</code> to publish dummy values on <code>/joint_states</code> so <code>robot_state_publisher</code> knows the current transforms (on physical hardware, <code>/joint_states</code> is supplied by the robot itself). Running <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2-cubot-sim-demo/launch/display.launch.py"><code>launch/display.launch.py</code></a> displays the complete robot. The full node graph is shown above, and the visual comparison is shown below.</p>
+<table>
+<thead>
+<tr>
+<th>No joint state</th>
+<th>With joint state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="/figures/robotics/ros/ros2_note/rsp_no_joint_state.png" srcset="/img/loading.gif" lazyload alt="No joint state" /></td>
+<td><img src="/figures/robotics/ros/ros2_note/rsp_with_joint_state.png" srcset="/img/loading.gif" lazyload alt="With joint state" /></td>
+</tr>
+</tbody>
+</table>
+<h3 id="converting-solidworks-models-to-urdf"><a class="markdownIt-Anchor" href="#converting-solidworks-models-to-urdf"></a> Converting SolidWorks Models to URDF</h3>
+<h4 id="exporting-a-ros-1-urdf-from-solidworks"><a class="markdownIt-Anchor" href="#exporting-a-ros-1-urdf-from-solidworks"></a> Exporting a ROS 1 URDF from SolidWorks</h4>
+<blockquote>
+<p>First install the SolidWorks add-in <a target="_blank" rel="noopener" href="https://github.com/ros/solidworks_urdf_exporter">ros/solidworks_urdf_exporter</a> and export the assembly as a ROS 1 URDF. For a detailed walkthrough with video, see <a target="_blank" rel="noopener" href="https://blog.csdn.net/weixin_42899627/article/details/141901240">CSDN - Exporting URDF from SolidWorks Models (Detailed Guide)</a>.</p>
+</blockquote>
+<p>The main thing to keep in mind is to minimize the number of links and define a dedicated coordinate system for every link (add a reference point first, then define the X, Y, and Z axes). During export, assign each link to its corresponding coordinate system.</p>
+<blockquote>
+<p>Assigning coordinate systems to some links while leaving others unassigned will trigger an export error.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Links</th>
+<th>Coordinate Systems</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="/figures/robotics/ros/ros2_note/sw2urdf_sw_links.png" srcset="/img/loading.gif" lazyload alt="Links in SolidWorks" /></td>
+<td><img src="/figures/robotics/ros/ros2_note/sw2urdf_sw_axises.png" srcset="/img/loading.gif" lazyload alt="Coordinate systems in SolidWorks" /></td>
+</tr>
+</tbody>
+</table>
+<h4 id="converting-a-ros-1-urdf-to-ros-2"><a class="markdownIt-Anchor" href="#converting-a-ros-1-urdf-to-ros-2"></a> Converting a ROS 1 URDF to ROS 2</h4>
+<p>Here we use fish1sheep’s conversion script <a target="_blank" rel="noopener" href="https://github.com/fish1sheep/sw2urdf_ROS2">GitHub - sw2urdf_ROS2</a>, along with my fork that adds a few convenience features: <a target="_blank" rel="noopener" href="https://github.com/wty-yy/sw2urdf_ROS2">GitHub - wty-yy/sw2urdf_ROS2</a>. Usage (also documented in the repo’s <code>README.md</code>):</p>
+<ol>
+<li>Export the assembly as a ROS 1 URDF package folder using <a target="_blank" rel="noopener" href="https://github.com/ros/solidworks_urdf_exporter">ros/solidworks_urdf_exporter</a>, referred to below as <code>urdf_proj</code>: <figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># Exported directory structure from solidworks_urdf_exporter should look like this:</span>
+path/to/urdf_proj
+├── CMakeLists.txt
+├── config
+├── export.log
+├── launch
+├── meshes
+├── package.xml
+├── textures  <span class="token comment"># Fine if absent</span>
+└── urdf<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+</li>
+<li>Update <code>base_link</code> in <code>insert_urdf.py</code> to match the name of your robot’s root link (the first link you configured, <code>base_link</code> by default; since a <code>base_footprint</code> frame is added as the ground reference, adjust the <code>xyz</code> offset of <code>base_footprint_joint</code> to fit your robot).</li>
+<li>Inside your ROS 2 workspace, run <code>python3 dir_ros2.py</code>, <strong>navigate into</strong> the <code>urdf_proj</code> folder, and confirm. Output like the following indicates success: <div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        Successful export output
+    </div>
+    <div class='spoiler-content'>
+        <figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">Selected directory: path/to/urdf_proj
+Successfully deleted the <span class="token string">'launch'</span> folder.
+Successfully deleted the <span class="token string">'CMakeLists.txt'</span> file.
+Successfully deleted the <span class="token string">'package.xml'</span> file.
+Successfully created an empty <span class="token string">'launch'</span> folder.
+Successfully saved <span class="token string">'display.launch.py'</span> as: path/to/urdf_proj/launch/display.launch.py
+Successfully saved <span class="token string">'CMakeLists.txt'</span> as: path/to/urdf_proj/CMakeLists.txt
+Successfully saved <span class="token string">'package.xml'</span> as: path/to/urdf_proj/package.xml
+Content successfully inserted into path/to/urdf_proj/urdf/urdf_proj.urdf at line <span class="token number">7</span>
+Content successfully inserted into path/to/urdf_proj/urdf/model.sdf at line <span class="token number">1</span>
+Directory /root/.gazebo/models/urdf_proj already exists.
+File path/to/urdf_proj/urdf/model.sdf successfully copied to /root/.gazebo/models/urdf_proj.
+Successfully saved <span class="token string">'sdf.config'</span> as: /root/.gazebo/models/urdf_proj
+Target directory /root/.gazebo/models/urdf_proj/meshes already exists<span class="token operator">!</span>
+Target directory /root/.gazebo/models/urdf_proj/materials/textures already exists<span class="token operator">!</span>
+File path/to/urdf_proj/urdf/model.sdf successfully deleted.
+Successfully saved <span class="token string">'gazebo.launch.py'</span> as: path/to/urdf_proj/launch/gazebo.launch.py<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+    </div>
+</div>
+</li>
+<li>Copy the converted ROS 2 URDF package <code>urdf_proj</code> into your ROS 2 workspace (for example, <code>/ros2_ws/src</code>) and run:</li>
+</ol>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">cp</span> <span class="token parameter variable">-r</span> path/to/urdf_proj /ros2_ws/src
+<span class="token builtin class-name">cd</span> /ros2_ws
+colcon build --symlink-install
+<span class="token builtin class-name">source</span> ./install/setup.sh
+
+ros2 launch urdf_proj display.launch.py  <span class="token comment"># Launch RViz2 to visualize the robot</span>
+<span class="token comment"># Or</span>
+ros2 launch urdf_proj gazebo.launch.py  <span class="token comment"># Launch Gazebo simulation</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<table>
+<thead>
+<tr>
+<th>RViz2</th>
+<th>Gazebo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="/figures/robotics/ros/ros2_note/rviz2_cubot_urdf.png" srcset="/img/loading.gif" lazyload alt="RViz2" /></td>
+<td><img src="/figures/robotics/ros/ros2_note/gazebo_cubot_urdf.png" srcset="/img/loading.gif" lazyload alt="Gazebo" /></td>
+</tr>
+</tbody>
+</table>
+<h4 id="fixing-urdf-failing-to-open-in-gazebo"><a class="markdownIt-Anchor" href="#fixing-urdf-failing-to-open-in-gazebo"></a> Fixing URDF Failing to Open in Gazebo</h4>
+<blockquote>
+<p>References: <a target="_blank" rel="noopener" href="https://robotics.stackexchange.com/questions/1170/where-does-gazebo-set-the-gazebo-model-path-environment-variable">Robotics Stack Exchange - Where does Gazebo set the GAZEBO_MODEL_PATH environment variable?</a>, <a target="_blank" rel="noopener" href="https://github.com/justagist/panda_simulator/issues/58">GitHub panda_simulator issues - How do I add an .stl to the gazebo simulation?</a>.</p>
+</blockquote>
+<p>When running <code>ros2 launch urdf_proj gazebo.launch.py</code>, <strong>Gazebo may hang indefinitely on the startup screen</strong>. This happens because Gazebo cannot locate the <code>STL</code> meshes—specifically, the <code>package</code> referenced in <code>package://.../*.STL</code> is missing from the <code>GAZEBO_MODEL_PATH</code> environment variable.</p>
+<p>Because <code>echo $GAZEBO_MODEL_PATH</code> is empty by default (Gazebo 11 did not set it on my machine), assigning a custom path directly without including Gazebo’s default model directories will prevent Gazebo from opening altogether. First make sure the default paths are preserved (for example, add <code>export GAZEBO_MODEL_PATH=/usr/share/gazebo-11/models:$&#123;HOME&#125;/.gazebo/models</code> to <code>~/.bashrc</code>, replacing <code>gazebo-11</code> with your installed Gazebo version), then append your package path in the launch file.</p>
+<p>To update <code>launch/gazebo.launch.py</code> (automatically generated by the SolidWorks-to-URDF converter), add the following snippet:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> ament_index_python<span class="token punctuation">.</span>packages <span class="token keyword">import</span> get_package_prefix
+
+package_name <span class="token operator">=</span> <span class="token string">'cubot_v2_sw2urdf'</span>
+pkg_share <span class="token operator">=</span> os<span class="token punctuation">.</span>pathsep <span class="token operator">+</span> os<span class="token punctuation">.</span>path<span class="token punctuation">.</span>join<span class="token punctuation">(</span>get_package_prefix<span class="token punctuation">(</span>package_name<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">'share'</span><span class="token punctuation">)</span>
+<span class="token keyword">if</span> <span class="token string">'GAZEBO_MODEL_PATH'</span> <span class="token keyword">in</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">:</span>  <span class="token comment"># Executed if GAZEBO_MODEL_PATH is set in ~/.bashrc</span>
+    os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'GAZEBO_MODEL_PATH'</span><span class="token punctuation">]</span> <span class="token operator">+=</span> pkg_share
+<span class="token keyword">else</span><span class="token punctuation">:</span>  <span class="token comment"># Replace gazebo-11 with your installed Gazebo version</span>
+    os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'GAZEBO_MODEL_PATH'</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">"/usr/share/gazebo-11/models"</span> <span class="token operator">+</span> pkg_share<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        Complete gazebo.launch.py file
+    </div>
+    <div class='spoiler-content'>
+        <figure><div class="code-wrapper"><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> launch
+<span class="token keyword">import</span> launch_ros
+<span class="token keyword">from</span> ament_index_python<span class="token punctuation">.</span>packages <span class="token keyword">import</span> get_package_share_directory<span class="token punctuation">,</span> get_package_prefix
+<span class="token keyword">from</span> launch<span class="token punctuation">.</span>launch_description_sources <span class="token keyword">import</span> PythonLaunchDescriptionSource
+<span class="token keyword">import</span> os
+
+
+<span class="token keyword">def</span> <span class="token function">generate_launch_description</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token comment"># Get default path</span>
+    robot_name_in_model <span class="token operator">=</span> <span class="token string">"cubot_v2_sw2urdf"</span>
+    urdf_tutorial_path <span class="token operator">=</span> get_package_share_directory<span class="token punctuation">(</span><span class="token string">'cubot_v2_sw2urdf'</span><span class="token punctuation">)</span>
+    default_model_path <span class="token operator">=</span> os<span class="token punctuation">.</span>path<span class="token punctuation">.</span>join<span class="token punctuation">(</span>
+        urdf_tutorial_path<span class="token punctuation">,</span> <span class="token string">'urdf'</span><span class="token punctuation">,</span> <span class="token string">'cubot_v2_sw2urdf.urdf'</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># Read URDF file content</span>
+    <span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span>default_model_path<span class="token punctuation">,</span> <span class="token string">'r'</span><span class="token punctuation">)</span> <span class="token keyword">as</span> urdf_file<span class="token punctuation">:</span>
+        robot_description <span class="token operator">=</span> urdf_file<span class="token punctuation">.</span>read<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+    robot_state_publisher_node <span class="token operator">=</span> launch_ros<span class="token punctuation">.</span>actions<span class="token punctuation">.</span>Node<span class="token punctuation">(</span>
+        package<span class="token operator">=</span><span class="token string">'robot_state_publisher'</span><span class="token punctuation">,</span>
+        executable<span class="token operator">=</span><span class="token string">'robot_state_publisher'</span><span class="token punctuation">,</span>
+        parameters<span class="token operator">=</span><span class="token punctuation">[</span><span class="token punctuation">&#123;</span><span class="token string">'robot_description'</span><span class="token punctuation">:</span> robot_description<span class="token punctuation">&#125;</span><span class="token punctuation">]</span>
+    <span class="token punctuation">)</span>
+
+    <span class="token comment"># Include another launch file for Gazebo</span>
+    launch_gazebo <span class="token operator">=</span> launch<span class="token punctuation">.</span>actions<span class="token punctuation">.</span>IncludeLaunchDescription<span class="token punctuation">(</span>
+        PythonLaunchDescriptionSource<span class="token punctuation">(</span><span class="token punctuation">[</span>get_package_share_directory<span class="token punctuation">(</span>
+            <span class="token string">'gazebo_ros'</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">'/launch'</span><span class="token punctuation">,</span> <span class="token string">'/gazebo.launch.py'</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">)</span>
+
+    <span class="token comment"># Request Gazebo to spawn the robot</span>
+    spawn_entity_node <span class="token operator">=</span> launch_ros<span class="token punctuation">.</span>actions<span class="token punctuation">.</span>Node<span class="token punctuation">(</span>
+        package<span class="token operator">=</span><span class="token string">'gazebo_ros'</span><span class="token punctuation">,</span>
+        executable<span class="token operator">=</span><span class="token string">'spawn_entity.py'</span><span class="token punctuation">,</span>
+        arguments<span class="token operator">=</span><span class="token punctuation">[</span><span class="token string">'-topic'</span><span class="token punctuation">,</span> <span class="token string">'/robot_description'</span><span class="token punctuation">,</span>
+                   <span class="token string">'-entity'</span><span class="token punctuation">,</span> robot_name_in_model<span class="token punctuation">]</span><span class="token punctuation">)</span>
+
+    package_name <span class="token operator">=</span> <span class="token string">'cubot_v2_sw2urdf'</span>
+    pkg_share <span class="token operator">=</span> os<span class="token punctuation">.</span>pathsep <span class="token operator">+</span> os<span class="token punctuation">.</span>path<span class="token punctuation">.</span>join<span class="token punctuation">(</span>get_package_prefix<span class="token punctuation">(</span>package_name<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">'share'</span><span class="token punctuation">)</span>
+    <span class="token keyword">if</span> <span class="token string">'GAZEBO_MODEL_PATH'</span> <span class="token keyword">in</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">:</span>
+        os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'GAZEBO_MODEL_PATH'</span><span class="token punctuation">]</span> <span class="token operator">+=</span> pkg_share
+    <span class="token keyword">else</span><span class="token punctuation">:</span>
+        os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'GAZEBO_MODEL_PATH'</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">"/usr/share/gazebo-11/models"</span> <span class="token operator">+</span> pkg_share
+
+    <span class="token keyword">return</span> launch<span class="token punctuation">.</span>LaunchDescription<span class="token punctuation">(</span><span class="token punctuation">[</span>
+        robot_state_publisher_node<span class="token punctuation">,</span>
+        launch_gazebo<span class="token punctuation">,</span>
+        spawn_entity_node
+    <span class="token punctuation">]</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+    </div>
+</div>
+<p>Run <code>ros2 launch urdf_proj gazebo.launch.py</code> again and Gazebo will open cleanly.</p>
+<h2 id="working-with-gazebo"><a class="markdownIt-Anchor" href="#working-with-gazebo"></a> Working with Gazebo</h2>
+<h3 id="controlling-a-simulated-model-with-gazebo-controller-plugins"><a class="markdownIt-Anchor" href="#controlling-a-simulated-model-with-gazebo-controller-plugins"></a> Controlling a Simulated Model with Gazebo Controller Plugins</h3>
+<p>Spawning a bare model in Gazebo (without any controllers) is straightforward—see <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2-cubot-sim-demo/launch/launch_sim.launch.py">launch/launch_sim.launch.py</a>—and only takes three steps:</p>
+<ol>
+<li>Start <code>robot_state_publisher</code> to publish <code>/robot_description</code> and <code>/tf</code>.</li>
+<li>Launch an empty Gazebo world: <code>ros2 launch gazebo_ros gazebo.launch.py</code>.</li>
+<li>Spawn the model into Gazebo: <code>ros2 run gazebo_ros spawn_entity.py -topic robot_description -entity &lt;your_robot_name&gt;</code>.</li>
+</ol>
+<p>When you open <code>rviz2</code>, you can see the robot model, but without a controller attached, the wheel joint states will not display properly. There are two controller options:</p>
+<ol>
+<li><code>ros2_controller</code>: Controls both real hardware and Gazebo simulations; configuration is more involved and is covered later in this post.</li>
+<li><code>gazebo_controller</code>: Uses a Gazebo plugin to control the simulated model directly; we will start with this approach.</li>
+</ol>
+<p>Add the Gazebo controller plugin to your URDF (see the full placement in <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2-cubot-sim-demo/description/cubot_v2/urdf/cubot_v2_sw2urdf.urdf#L215C2-L215C9">cubot_v2_sw2urdf.urdf #215</a>, and refer to the plugin docs at <a target="_blank" rel="noopener" href="https://docs.ros.org/en/rolling/p/gazebo_plugins/generated/classgazebo__plugins_1_1GazeboRosDiffDrive.html">gazebo_plugins.doc - GazeboRosDiffDrive</a>). Gazebo will then publish the simulated wheel transforms directly to <code>/tf</code> (instead of going through <code>/joint_states</code>).</p>
+<div class='spoiler collapsed'>
+    <div class='spoiler-title'>
+        Differential drive control plugin
+    </div>
+    <div class='spoiler-content'>
+        <figure><div class="code-wrapper"><pre class="line-numbers language-markup" data-language="markup"><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>gazebo</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>plugin</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>diff_drive<span class="token punctuation">"</span></span> <span class="token attr-name">filename</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>libgazebo_ros_diff_drive.so<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token comment">&lt;!-- Plugin documentation: https://docs.ros.org/en/rolling/p/gazebo_plugins/generated/classgazebo__plugins_1_1GazeboRosDiffDrive.html --></span>
+    <span class="token comment">&lt;!-- Wheel Information: left and right wheel joints --></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>left_joint</span><span class="token punctuation">></span></span>left_wheel_joint<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>left_joint</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>right_joint</span><span class="token punctuation">></span></span>right_wheel_joint<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>right_joint</span><span class="token punctuation">></span></span>
+    <span class="token comment">&lt;!-- wheel separation: distance between wheel frame centers (0.175 * 2 in robot_main) --></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>wheel_separation</span><span class="token punctuation">></span></span>0.35<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>wheel_separation</span><span class="token punctuation">></span></span>
+    <span class="token comment">&lt;!-- wheel diameter: diameter of both wheels (radius 0.05 * 2) --></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>wheel_diameter</span><span class="token punctuation">></span></span>0.1<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>wheel_diameter</span><span class="token punctuation">></span></span>
+
+    <span class="token comment">&lt;!-- Limits --></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>max_wheel_torque</span><span class="token punctuation">></span></span>200<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>max_wheel_torque</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>max_wheel_acceleration</span><span class="token punctuation">></span></span>10.0<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>max_wheel_acceleration</span><span class="token punctuation">></span></span>
+
+    <span class="token comment">&lt;!-- Output: odom is Gazebo's virtual reference frame; base_link transforms relative to it --></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>odometry_frame</span><span class="token punctuation">></span></span>odom<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>odometry_frame</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>robot_base_frame</span><span class="token punctuation">></span></span>base_footprint<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>robot_base_frame</span><span class="token punctuation">></span></span>
+
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>publish_odom</span><span class="token punctuation">></span></span>true<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>publish_odom</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>publish_odom_tf</span><span class="token punctuation">></span></span>true<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>publish_odom_tf</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>publish_wheel_tf</span><span class="token punctuation">></span></span>true<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>publish_wheel_tf</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>plugin</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>gazebo</span><span class="token punctuation">></span></span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+    </div>
+</div>
+<p><strong>Note</strong>: When using Gazebo control, because the robot moves and its origin shifts over time, you need a fixed world reference frame—called <strong><code>odometry_frame</code></strong> in Gazebo and conventionally named <code>odom</code>. The robot’s base frame (<code>base_link</code> or <code>base_footprint</code>) then transforms relative to <code>odom</code>, as configured in the plugin above.</p>
+<table>
+<thead>
+<tr>
+<th>Gazebo Controller Plugin Architecture</th>
+<th>Gazebo and RSP Architecture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="/figures/robotics/ros/ros2_note/gazebo_control_plugin_part_struct.png" srcset="/img/loading.gif" lazyload alt="Gazebo controller plugin architecture" /></td>
+<td><img src="/figures/robotics/ros/ros2_note/gazebo_control_plugin_full_struct.png" srcset="/img/loading.gif" lazyload alt="Gazebo and RSP architecture" /></td>
+</tr>
+</tbody>
+</table>
+<p><img src="/figures/robotics/ros/ros2_note/gazebo_rsp_teleop_twist_keyboard.png" srcset="/img/loading.gif" lazyload alt="Node graph for Gazebo + diff_drive + RSP + teleop_twist_keyboard" /></p>
+<h3 id="configuring-friction-and-colors-in-gazebo"><a class="markdownIt-Anchor" href="#configuring-friction-and-colors-in-gazebo"></a> Configuring Friction and Colors in Gazebo</h3>
+<figure><div class="code-wrapper"><pre class="line-numbers language-markup" data-language="markup"><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>gazebo</span> <span class="token attr-name">reference</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>**_link<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+  <span class="token comment">&lt;!-- Link color in Gazebo; colors defined directly in URDF are ignored --></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>material</span><span class="token punctuation">></span></span>Gazebo/Blue<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>material</span><span class="token punctuation">></span></span>
+  <span class="token comment">&lt;!-- Link friction coefficients; configure mu1 and mu2 together --></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>mu1</span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>0.001<span class="token punctuation">"</span></span><span class="token punctuation">/></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>mu2</span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>0.001<span class="token punctuation">"</span></span><span class="token punctuation">/></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>gazebo</span><span class="token punctuation">></span></span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h2 id="teleop-remote-controllers"><a class="markdownIt-Anchor" href="#teleop-remote-controllers"></a> Teleop Remote Controllers</h2>
+<h3 id="controller-input"><a class="markdownIt-Anchor" href="#controller-input"></a> Controller Input</h3>
+<p>Once the <code>/cmd_vel</code> topic is running, we need to publish control messages of the matching type—such as <code>Twist</code>, which carries three linear velocity components and three angular velocity components. For a differential-drive robot, only linear <code>x</code> and angular <code>z</code> are needed (see <a href="./#controlling-a-simulated-model-with-gazebo-controller-plugins">launching in Gazebo simulation</a>), allowing us to drive it with a keyboard or gamepad.</p>
+<h4 id="keyboard-input"><a class="markdownIt-Anchor" href="#keyboard-input"></a> Keyboard Input</h4>
+<p>You can send <code>Twist</code> commands using <code>teleop_twist_keyboard</code>:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> ros-<span class="token variable">$&#123;ROS_DISTRO&#125;</span>-teleop-twist-keyboard
+ros2 run teleop_twist_keyboard teleop_twist_keyboard<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<p>Drive the robot using the 9 keys below (make sure the terminal window is focused):</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">Moving around:
+   u    i    o
+   j    k    l
+   m    ,    <span class="token builtin class-name">.</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<h4 id="gamepad-input"><a class="markdownIt-Anchor" href="#gamepad-input"></a> Gamepad Input</h4>
+<blockquote>
+<p>Reference launch file: <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2-cubot-sim-demo/launch/joy.launch.py">GitHub - launch/joy.launch.py</a>; configuration file: <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2-cubot-sim-demo/config/joystick.yaml">GitHub - config/joystick.yaml</a>.</p>
+</blockquote>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># Install joystick-related packages</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> <span class="token string">"ros-<span class="token variable">$&#123;ROS_DISTRO&#125;</span>-joy*"</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<p>First start the joystick reader node with <code>ros2 run joy joy_node</code>, inspect the live controller stream using <code>ros2 topic echo /joy</code>, and note the indices of the axes and buttons you want to bind. Then create a configuration file mapping each <code>teleop_twist</code> action to the corresponding joystick axis or button:</p>
+<blockquote>
+<p>Note: Axis indices refer to continuous analog axes, while button indices refer to discrete buttons—the two are indexed separately.</p>
+</blockquote>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># Map teleop_twist parameters to gamepad controls for driving the robot (Xbox Series controller)</span>
+teleop_node:
+  ros__parameters:
+    <span class="token comment"># Axis for forward/backward linear motion (typically right stick Y-axis)</span>
+    axis_linear.x: <span class="token number">4</span>  <span class="token comment"># Right stick Y-axis (forward/reverse)</span>
+
+    <span class="token comment"># Axis for angular yaw motion (typically right stick X-axis)</span>
+    axis_angular.yaw: <span class="token number">3</span>  <span class="token comment"># Right stick X-axis (turning)</span>
+
+    <span class="token comment"># Deadman button that must be held to drive the robot</span>
+    enable_button: <span class="token number">4</span>  <span class="token comment"># Enable button (LB)</span>
+    enable_turbo_button: <span class="token number">5</span>  <span class="token comment"># Turbo boost button (RB)</span>
+
+    <span class="token comment"># Scaling factors for linear and angular velocities</span>
+    scale_linear: <span class="token number">0.5</span>  <span class="token comment"># Linear velocity scale</span>
+    scale_angular: <span class="token number">0.5</span>  <span class="token comment"># Angular velocity scale</span>
+    scale_linear_turbo: <span class="token number">1.0</span>  <span class="token comment"># Turbo linear velocity scale</span>
+    scale_angular_turbo: <span class="token number">1.0</span>  <span class="token comment"># Turbo angular velocity scale</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></div></figure>
+<p>I wrote a launch file that starts Gazebo, <code>robot_state_publisher</code>, and the joystick node together: <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2-cubot-sim-demo/launch/launch_all_sim_rsp_joy.launch.py">GitHub - launch/launch_all_sim_rsp_joy.launch.py</a>. Launching it produces the following node graph:<br />
+<img src="/figures/robotics/ros/ros2_note/gazebo_rsp_joystick_node_graph.png" srcset="/img/loading.gif" lazyload alt="Gazebo + RSP + joystick node graph" /></p>
+<p>Now you can drive the simulated robot directly with a gamepad—even while the terminal is in the background—as shown below:</p>
+<div id="dplayer16" class="dplayer hexo-tag-dplayer-mark" style="margin-bottom: 20px;"></div><script>(function(){var player = new DPlayer({"container":document.getElementById("dplayer16"),"autoplay":true,"theme":"true","loop":true,"lang":"en//","screenshot":true,"hotkey":true,"preload":"auto","video":{"url":"/figures/robotics/ros/ros2_note/gazebo_rsp_joystick_control.mp4"}});window.dplayers||(window.dplayers=[]);window.dplayers.push(player);})()</script>
+<h2 id="ros-2-controller"><a class="markdownIt-Anchor" href="#ros-2-controller"></a> ROS 2 Controller</h2>
+<blockquote>
+<p>Related tutorials (using a differential-drive mobile robot as an example):</p>
+<ol>
+<li>Using Gazebo simulation as the hardware interface: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=4QKsDf1c4hc">YouTube - Solving the problem EVERY robot has (with ros2_control)</a></li>
+<li>Using a real robot driver as the hardware interface: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=4VVrTCnxvSw">YouTube - Using ros2_control to drive our robot (off the edge of the bench…)</a></li>
+<li>Writing a custom hardware interface: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=J02jEKawE5U">YouTube - You can use ANY hardware with ros2_control</a></li>
+<li>Official ROS 2 <code>ros2_control</code> examples (a good starting point for building a custom hardware interface): <a target="_blank" rel="noopener" href="https://github.com/ros-controls/ros2_control_demos">GitHub - ros2_control_demos</a></li>
+</ol>
+</blockquote>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># Install ros2_control packages</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> ros-<span class="token variable">$&#123;ROS_DISTRO&#125;</span>-ros2-control ros-<span class="token variable">$&#123;ROS_DISTRO&#125;</span>-ros2-controllers<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<p>The architecture of <code>ros2_control</code> can be summarized by the diagram below. From left to right, it consists of three layers: <strong>control commands</strong>, <strong>controllers</strong>, and <strong>hardware interfaces (drivers)</strong>. The implementation language and interface contracts across every layer must match for the pipeline to run cleanly.<br />
+<img src="/figures/robotics/ros/ros2_note/ros2_control_car_example.png" srcset="/img/loading.gif" lazyload alt="ros2_control mobile robot example" /></p>
+<p>A detailed breakdown of each layer is shown below. Once the driver and controller are in place, you only need to configure two files (YAML and URDF) to bring up both. As shown, the hardware interface uses either a simulator or a physical robot (one or the other). Below we walk through using Gazebo and real hardware as the hardware interface.<br />
+<img src="/figures/robotics/ros/ros2_note/ros2_controller_struct.drawio.png" srcset="/img/loading.gif" lazyload alt="ros2_control architecture diagram" /></p>
+<h3 id="simulated-hardware-interface-with-gazebosystem"><a class="markdownIt-Anchor" href="#simulated-hardware-interface-with-gazebosystem"></a> Simulated Hardware Interface with GazeboSystem</h3>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> ros-<span class="token variable">$&#123;ROS_DISTRO&#125;</span>-gazebo-ros2-control<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></div></figure>
+<p>Full source code: <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/tree/v2.1-cubot-gazebo-ros2-control">GitHub - v2.1-cubot-gazebo-ros2-control</a></p>
+<p>Usage: run <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2.1-cubot-gazebo-ros2-control/launch/launch_sim.launch.py"><code>launch_sim.launch.py</code></a> or <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2.1-cubot-gazebo-ros2-control/launch/launch_all_sim_rsp_joy.launch.py"><code>launch_all_sim_rsp_joy.launch.py</code></a>, then start keyboard teleoperation:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args <span class="token parameter variable">-r</span> /cmd_vel:<span class="token operator">=</span>/diff_cont/cmd_vel_unstamped<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></div></figure>
+<p>You can now send keyboard commands to <code>DiffDriveController</code> to drive the robot. (Unlike the <code>gazebo_ros_diff_drive</code> plugin in <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/tree/v2-cubot-sim-demo">v2-cubot-sim-demo</a>, each keypress moves the robot a short distance before stopping, and driving in a full circle back to the origin may show slight drift between Gazebo and RViz2.)</p>
+<hr />
+<p>Enabling <code>ros2_control</code> only requires changes in four places:</p>
+<ol>
+<li>Add the YAML file <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2.1-cubot-gazebo-ros2-control/config/my_controllers.yaml"><code>config/my_controllers.yaml</code></a>, which configures:
+<ul>
+<li>The controller names managed by <code>controller_manager</code>—here, <code>diff_cont</code> (<code>DiffDriveController</code>) and <code>joint_broad</code> (<code>JointStateBroadcaster</code>).</li>
+<li>Per-controller parameters—here, <code>diff_cont</code> defines the driven wheel joints, wheel separation, wheel radius, update rate, and related settings.</li>
+</ul>
+</li>
+<li>Update the URDF file <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2.1-cubot-gazebo-ros2-control/description/ros2_control.xacro"><code>description/ros2_control.xacro</code></a>:
+<ul>
+<li>Use <code>gazebo_ros2_control/GazeboSystem</code> as the simulated hardware plugin and configure simulation parameters such as maximum velocity (for velocity control).</li>
+<li>Because <code>GazeboSystem</code> launches <code>controller_manager</code> automatically, pass <code>config/my_controllers.yaml</code> into the plugin initialization on <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2.1-cubot-gazebo-ros2-control/description/ros2_control.xacro#L26">line 26</a>.</li>
+</ul>
+</li>
+<li>Update <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2.1-cubot-gazebo-ros2-control/description/robot.xacro"><code>description/robot.xacro</code></a>: replace the previous <code>gazebo_control.xacro</code> include.</li>
+<li>Update the launch file <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2.1-cubot-gazebo-ros2-control/launch/launch_sim.launch.py"><code>launch/launch_sim.launch.py</code></a> to spawn both controllers (<code>ros2 run controller_manager spawner [diff_cont|joint_broad]</code>), matching the controller names declared in <code>my_controllers.yaml</code> in Step 1.</li>
+</ol>
+<blockquote>
+<p>Make sure <code>use_sim_time</code> is set to <code>true</code> across simulation nodes (configured in <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2.1-cubot-gazebo-ros2-control/launch/launch_sim.launch.py">launch/launch_sim.launch.py</a>).</p>
+</blockquote>
+<p><strong>Note</strong>: You do not need to launch <code>controller_manager</code> separately. When <code>ros2 run gazebo_ros spawn_entity.py -topic robot_description -entity my_cubot</code> runs, Gazebo parses the URDF, loads the <code>GazeboSystem</code> plugin, and starts <code>controller_manager</code> automatically, so spawning it again is unnecessary.</p>
+<p><strong>Watch out</strong>: When writing <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2.1-cubot-gazebo-ros2-control/config/my_controllers.yaml"><code>config/my_controllers.yaml</code></a>, do <strong>not</strong> put a decimal point in <code>controller_manager</code>’s <code>update_rate</code>—otherwise it fails to start silently with no error message 😑.</p>
+<blockquote>
+<p>Since Gazebo already provides the simulated hardware interface out of the box, the setup is very clean!</p>
+</blockquote>
+<h3 id="real-hardware-interface"><a class="markdownIt-Anchor" href="#real-hardware-interface"></a> Real Hardware Interface</h3>
+<p>Full source code: <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/tree/v2.2-cubot-real-ros2-control">GitHub - v2.2-cubot-real-ros2-control</a></p>
+<p>When targeting physical hardware, you need to write your own hardware interface. Following <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=J02jEKawE5U">YouTube - You can use ANY hardware with ros2_control</a>, Josh Newans starts from <a target="_blank" rel="noopener" href="https://github.com/ros-controls/ros2_control_demos">GitHub - ros2_control_demos</a> and adds serial communication to interface with an Arduino.</p>
+<p>Because I rewrote the Arduino PID firmware (<a target="_blank" rel="noopener" href="https://github.com/wty-yy/arduino_pid_controlled_motor/">GitHub - wty-yy/arduino_pid_controlled_motor</a>), I also made minor updates to <a target="_blank" rel="noopener" href="https://github.com/wty-yy/diffdrive_arduino">GitHub - wty-yy/diffdrive_arduino</a>. Once the custom driver is ready, the configuration mirrors <code>GazeboSystem</code> across four files:</p>
+<ol>
+<li>Update the URDF file <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2.2-cubot-real-ros2-control/description/ros2_control.xacro"><code>description/ros2_control.xacro</code></a>: specify our custom <code>diffdrive_arduino/DiffDriveArduinoHardware</code> as the hardware plugin (the <strong>plugin name</strong> is declared in <a target="_blank" rel="noopener" href="https://github.com/wty-yy/diffdrive_arduino/blob/master/diffdrive_arduino.xml">diffdrive_arduino.xml</a>) and set hardware parameters such as joint names, baud rate, and encoder counts per revolution.</li>
+<li>Update <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2.2-cubot-real-ros2-control/description/robot.xacro"><code>description/robot.xacro</code></a>: replace the previous <code>gazebo_control.xacro</code> include.</li>
+<li>Add the YAML file <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2.2-cubot-real-ros2-control/config/my_controllers.yaml"><code>config/my_controllers.yaml</code></a>, configuring:
+<ul>
+<li>The controller names managed by <code>controller_manager</code>—here, <code>diff_cont</code> (<code>DiffDriveController</code>) and <code>joint_broad</code> (<code>JointStateBroadcaster</code>).</li>
+<li>Per-controller parameters—here, <code>diff_cont</code> defines the driven wheel joints, wheel separation, wheel radius, update rate, maximum velocity, and related settings.</li>
+</ul>
+</li>
+<li>Add the launch file <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2.2-cubot-real-ros2-control/launch/launch_robot.launch.py"><code>launch/launch_robot.launch.py</code></a>. Pay <strong>close attention</strong> to three key details here:
+<ol>
+<li>Set <code>use_sim_time</code> to <code>false</code> in <code>robot_state_publisher</code> (<a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2.2-cubot-real-ros2-control/launch/launch_robot.launch.py#L22">line 22</a>).</li>
+<li>Because <code>GazeboSystem</code> is no longer starting <code>controller_manager</code> automatically, we must launch the <code>controller_manager</code> node explicitly and pass in both the URDF and controller config. <strong>This is critical—check here first if startup fails</strong> (<a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2.2-cubot-real-ros2-control/launch/launch_robot.launch.py#L31">line 31</a>): in ROS 2 Humble, <code>controller_manager</code> reads the URDF from <code>~/robot_description</code> by default, so we must remap that topic.</li>
+<li>Both controller spawners must wait until <code>controller_manager</code> is running, so <a target="_blank" rel="noopener" href="https://github.com/wty-yy/ros-car-cubot/blob/v2.2-cubot-real-ros2-control/launch/launch_robot.launch.py#L59">line 59</a> uses <code>OnProcessStart</code> to run <code>ros2 run controller_manager spawner [diff_cont|joint_broad]</code>, matching the controller names defined in <code>my_controllers.yaml</code> in Step 3.</li>
+</ol>
+</li>
+</ol>
+<p>Upon successful startup, you will see log output similar to the following:<br />
+<img src="/figures/robotics/ros/ros2_note/ros2_controller_start_success.png" srcset="/img/loading.gif" lazyload alt="Successful ros2_control startup log" /></p>
+<p>Commands to launch the teleop controllers:</p>
+<figure><div class="code-wrapper"><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">ros2 launch cubot joy.launch.py  <span class="token comment"># Start gamepad teleop</span>
+ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args <span class="token parameter variable">-r</span>  /cmd_vel:<span class="token operator">=</span>/diff_cont/cmd_vel_unstamped  <span class="token comment"># Start keyboard teleop</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></div></figure>
+<p>Control verification tests:</p>
+<ol>
+<li>Check whether driving 1 m forward matches one grid square in RViz2 (<code>i</code> for forward, <code>,</code> for reverse on the keyboard).</li>
+<li>Check in-place rotation (<code>j</code> counterclockwise, <code>l</code> clockwise).</li>
+<li>Test smooth continuous control with a gamepad.</li>
+</ol>
+<p>If the first two tests are inaccurate, tune the PID gains in <a target="_blank" rel="noopener" href="https://github.com/wty-yy/arduino_pid_controlled_motor/blob/master/pid.h">arduino_pid_controlled_motor/pid.h</a> using the following tuning procedure (suggested by DeepSeek):</p>
+<ol>
+<li>Tune <code>Kp</code> first: set <code>Ki</code> and <code>Kd</code> to <code>0</code>, and adjust <code>Kp</code> until the system responds quickly without excessive oscillation.</li>
+<li>Add <code>Kd</code>: once <code>Kp</code> is tuned, introduce <code>Kd</code> to damp oscillations and speed up settling.</li>
+<li>Tune <code>Ki</code> last: add <code>Ki</code> to eliminate steady-state error, taking care not to make <code>Ki</code> too large.</li>
+</ol>
+<p>My final tuned values were: <code>kp=15, ki=0, kd=0.1</code>.</p>
+<div id="dplayer17" class="dplayer hexo-tag-dplayer-mark" style="margin-bottom: 20px;"></div><script>(function(){var player = new DPlayer({"container":document.getElementById("dplayer17"),"autoplay":true,"theme":"true","loop":true,"lang":"en//","screenshot":true,"hotkey":true,"preload":"auto","video":{"url":"/figures/robotics/ros/ros2_note/cubot_real_ros2_control.mp4"}});window.dplayers||(window.dplayers=[]);window.dplayers.push(player);})()</script>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/Robotics/" class="category-chain-item">Robotics</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/Robotics/ROS/" class="category-chain-item">ROS</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>ROS 2 Notes</div>
+      <div>https://wty-yy.top/posts/30945-en/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>Author</div>
+          <div>wty</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>Posted on</div>
+          <div>January 12, 2025</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>Licensed under</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - Attribution">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+    <div id="giscus" class="giscus"></div>
+    <script type="text/javascript">
+      Fluid.utils.loadComments('#giscus', function() {
+        var options = {"repo":"wty-yy/wty-yy.github.io","repo-id":"MDEwOlJlcG9zaXRvcnkzODk4MDg2MzY=","category":"Announcements","category-id":"DIC_kwDOFzwB_M4C46GK","theme-light":"light","theme-dark":"dark","mapping":"pathname","reactions-enabled":1,"emit-metadata":0,"input-position":"top","lang":"zh-CN","strict":0,"loading":"lazy"};
+        var attributes = {};
+        for (let option in options) {
+          if (!option.startsWith('theme-')) {
+            var key = option.startsWith('data-') ? option : 'data-' + option;
+            attributes[key] = options[option];
+          }
+        }
+        var light = 'light';
+        var dark = 'dark';
+        window.GiscusThemeLight = light;
+        window.GiscusThemeDark = dark;
+        attributes['data-theme'] = document.documentElement.getAttribute('data-user-color-scheme') === 'dark' ? dark : light;
+        for (let attribute in attributes) {
+          var value = attributes[attribute];
+          if (value === undefined || value === null || value === '') {
+            delete attributes[attribute];
+          }
+        }
+        var s = document.createElement('script');
+        s.setAttribute('src', 'https://giscus.app/client.js');
+        s.setAttribute('crossorigin', 'anonymous');
+        for (let attribute in attributes) {
+          s.setAttribute(attribute, attributes[attribute]);
+        }
+        var ss = document.getElementsByTagName('script');
+        var e = ss.length > 0 ? ss[ss.length - 1] : document.head || document.documentElement;
+        e.parentNode.insertBefore(s, e.nextSibling);
+      });
+    </script>
+    <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>Table of Contents</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">Keyword</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    
+<div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> <br> Enjoy sharing! <br> <span id="runtime_span"></span> <script type="text/javascript">function show_runtime(){if(window.__rtTimer)clearTimeout(window.__rtTimer);window.__rtTimer=window.setTimeout(show_runtime,1000);var X=new Date("3/19/2021 00:00:00");var Y=new Date();var T=Y.getTime()-X.getTime();var M=24*60*60*1000;var a=T/M;var A=Math.floor(a);var b=(a-A)*24;var B=Math.floor(b);var c=(b-B)*60;var C=Math.floor(c);var D=Math.floor((c-C)*60);var el=document.getElementById("runtime_span");if(!el)return;if(document.documentElement.getAttribute("data-blog-lang")==="en"){el.textContent="Site uptime: "+A+"d "+B+"h "+C+"m "+D+"s";}else{el.textContent="小站已运行"+A+"天"+B+"小时"+C+"分"+D+"秒";}}show_runtime();</script> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        Views: 
+        <span id="busuanzi_value_site_pv"></span>
+        
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        Visitors: 
+        <span id="busuanzi_value_site_uv"></span>
+        
+      </span>
+    
+    
+
+  
+
+</div>
+
+  
+  
+  
+  <div class="site-summary">
+    <span>共 170 篇文章</span><span class="mx-1">·</span><span>共 52.6 万字</span>
+    <span class="mx-1">|</span>
+    <a href="https://cloud.umami.is/share/0bfYbtyDX4FH3sYt" target="_blank" rel="nofollow noopener">访问统计详情</a>
+  </div>
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.0/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script  src="https://lib.baomitu.com/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.js" ></script>
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.10/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://cn.vercount.one/js" ></script>
+
+
+
+
+  
+<script src="/js/spoiler.js"></script>
+<script src="/js/bilingual.js"></script>
+<script src="//fastly.jsdelivr.net/gh/bynotes/texiao/source/js/caidai.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">Blog works best with JavaScript enabled</div>
+  </noscript>
+</body>
+</html>
